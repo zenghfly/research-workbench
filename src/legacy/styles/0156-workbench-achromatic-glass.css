@@ -1,0 +1,275 @@
+
+/* Shared achromatic materials. Scientific artwork and its inline colors are separate. */
+:root {
+  color-scheme: light;
+  --glass-ink: #1d1d1d;
+  --glass-muted: #565656;
+  --glass-accent: #252525;
+  --glass-focus: #494949;
+  --glass-line: rgb(25 25 25 / .16);
+  --glass-solid: #fafafa;
+  --glass-surface: rgb(255 255 255 / .64);
+  --glass-soft: rgb(250 250 250 / .70);
+  --glass-float: #f5f5f5;
+  --glass-selected: rgb(35 35 35 / .08);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / .045), 0 8px 28px rgb(0 0 0 / .06);
+  --glass-elevation: 0 14px 36px rgb(0 0 0 / .14), inset 0 1px 0 rgb(255 255 255 / .88);
+  --glass-backdrop: radial-gradient(ellipse at 10% 0%, #fff, transparent 55%),
+    radial-gradient(ellipse at 92% 18%, #dedede, transparent 53%),
+    linear-gradient(136deg, #efefef, #e4e4e4 56%, #f2f2f2);
+  --glass-sheen: linear-gradient(155deg, rgb(255 255 255 / .79), rgb(248 248 248 / .42));
+  --glass-control: linear-gradient(150deg, rgb(255 255 255 / .86), rgb(244 244 244 / .44));
+  --glass-control-hover: linear-gradient(150deg, rgb(255 255 255 / .96), rgb(232 232 232 / .63));
+  --glass-control-active: linear-gradient(150deg, rgb(241 241 241 / .86), rgb(224 224 224 / .64));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / .84), inset 0 -1px 0 rgb(255 255 255 / .32);
+  --glass-inset: clamp(17px, 2.5vw, 32px);
+  --research-paper: #f1f1f1;
+  --research-line-strong: #aaa;
+  --line: var(--glass-line);
+  --blue: var(--glass-accent);
+  accent-color: #4c4c4c;
+  background: #efefef;
+}
+
+/* Body can be unframed or embedded, with a separate startup presentation. */
+html body {
+  background-color: #efefef !important;
+  color: var(--glass-ink) !important;
+  accent-color: #4c4c4c;
+}
+body .arc-progress { background: #555; }
+body .edition-side { scrollbar-color: #b4b4b4 transparent; }
+body .ux-nav-search {
+  padding: 9px 12px;
+  box-shadow: 0 3px 11px rgb(0 0 0 / .09);
+}
+body .edition-nav a {
+  padding-inline-end: 10px !important;
+}
+body .edition-nav a[aria-current="page"],
+body .edition-nav a[aria-current="page"]:hover {
+  background: var(--glass-control-active) !important;
+  border-color: rgb(0 0 0 / .14) !important;
+  box-shadow: var(--glass-edge), 0 1px 4px rgb(0 0 0 / .05);
+}
+body .edition-brand > .edition-symbol { box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+body .edition-top {
+  background: var(--glass-float) !important;
+  box-shadow: 0 1px 15px rgb(0 0 0 / .07);
+}
+body .edition-side,
+body .ux-toolbar {
+  background: var(--glass-float) !important;
+  border-color: var(--glass-line) !important;
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+body .ux-toolbar {
+  padding-inline: clamp(12px, 1.5vw, 18px);
+}
+body :is(.edition-dialog, .re-dialog) {
+  color: var(--glass-ink);
+  padding: var(--glass-inset);
+}
+body .edition-results {
+  padding: 3px;
+}
+body .edition-results a {
+  color: var(--glass-ink);
+  padding: 10px 13px;
+}
+body :is(.edition-dialog, .re-dialog)::backdrop {
+  background: rgb(0 0 0 / .29);
+}
+
+body .result-page-head,
+body #home > .result-page-head {
+  background: var(--glass-sheen);
+  border-color: var(--glass-line);
+  border-top-color: rgb(255 255 255 / .88);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+}
+body .result-page-head {
+  padding-inline: var(--glass-inset);
+}
+body #home > .result-page-head { padding-inline: clamp(20px, 5vw, 58px); }
+body .layout-home-index .result-workflows > a {
+  background: var(--glass-control);
+}
+body .layout-home-index .result-workflows > a:hover {
+  border-color: #999;
+  background: var(--glass-control-hover);
+}
+body #home .u-home h3 { color: var(--glass-ink) !important; }
+body .result-related > a {
+  padding: 6px 12px;
+  border-color: var(--glass-line);
+  background: var(--glass-control);
+}
+body .result-related > a:hover { border-color: #969696; background: var(--glass-control-hover); }
+body .result-related { gap: 7px 8px; }
+
+body :is(main, .edition-dialog, .re-dialog) :is(
+  button:not(.md-node, .vc-icon-button, .fc-icon-button, .mfx-node),
+  .pill, .layout-options > summary
+),
+body :is(main, .edition-dialog, .re-dialog) input::file-selector-button {
+  max-width: 100%;
+  border-color: var(--glass-line) !important;
+  background: var(--glass-control) !important;
+  background-color: transparent !important;
+  box-shadow: var(--glass-edge);
+  color: var(--glass-ink) !important;
+}
+body :is(main, .edition-dialog, .re-dialog) :is(
+  button:not(.md-node, .vc-icon-button, .fc-icon-button, .mfx-node),
+  .pill, .layout-options > summary
+):hover:not(:disabled) {
+  border-color: #888 !important;
+  background: var(--glass-control-hover) !important;
+  color: var(--glass-ink) !important;
+}
+body :is(main, .edition-dialog, .re-dialog) :is(
+  button[aria-pressed="true"]:not(.md-node, .mfx-node),
+  button[aria-selected="true"],
+  .layout-options[open] > summary
+) {
+  border-color: #8e8e8 !important;
+  background: var(--glass-control-active) !important;
+  box-shadow: var(--glass-edge), inset 0 0 0 1px rgb(0 0 0 / .08);
+}
+body #home .arc-stage-switch button[data-arc-stage][aria-pressed="true"] {
+  background-color: transparent !important;
+}
+body :is(main, .edition-dialog, .re-dialog) :is(
+  button.primary, a.primary, .te-primary, button[data-primary], .research-primary,
+  .fc-primary, .vc-primary, .wbc-primary, .re-apply
+) {
+  background: var(--glass-control) !important;
+  border-color: #888 !important;
+  color: var(--glass-ink) !important;
+  box-shadow: var(--glass-edge), 0 2px 6px rgb(0 0 0 / .09);
+}
+body :is(main, .edition-dialog, .re-dialog) :is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+  textarea, select
+) {
+  background: rgb(255 255 255 / .73) !important;
+  color: var(--glass-ink) !important;
+  min-width: 0;
+  max-width: 100%;
+}
+body :is(main, .edition-dialog, .re-dialog) ::placeholder {
+  color: #606060;
+  opacity: 1;
+}
+body main details > summary {
+  color: var(--glass-ink) !important;
+}
+body main details[open] > summary {
+  border-color: var(--glass-line);
+}
+body main :is(.wbl-truth tr, .ux-table-wrap tr, .te-table-wrap tr) > th {
+  border-color: var(--glass-line) !important;
+}
+body main th {
+  background: #ebebeb !important;
+  color: var(--glass-ink) !important;
+}
+body main tbody tr:hover td { background: rgb(30 30 30 / .038); }
+
+body main :is(a[href]:not(svg *, .md-node, .mfx-node),
+  .section-title, .page-intro .lead, .note, .layout-table-label) { color: var(--glass-accent); }
+body main :is(.er-section, .wb-fields > div, .file-row, .u-topic-card, .u-slice,
+  .md-panel, .ol-view, .ol-list, .sd-panel, .coverage-row) {
+  border-color: var(--glass-line);
+}
+body main :is(.rc-chips, .er-project, .sd-stages > li, .wb-fields > div, .bp-answer,
+  .u-topic-card, .u-slice, .md-result-card) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body main > :is(section[data-panel], .edition-section) :is(
+  .review-section, .result-purpose, .layout-home-index, .workbook-inset, .u-home,
+  .te-card, .wbc-panel, .re-card, .fc-card, .vc-card
+) {
+  padding: var(--glass-inset);
+}
+body main :is(.nested-card, .er-project, .bp-answer, .u-topic-card, .sd-stages > li) {
+  padding-inline: clamp(14px, 2vw, 22px);
+}
+body main > section[data-panel] > .card:not(details) {
+  padding: var(--glass-inset) !important;
+}
+body main > section[data-panel] > :is(details.card, details.layout-disclosure):not([open]) {
+  padding-inline: clamp(13px, 1.7vw, 21px) !important;
+}
+body main :is(.mfx-logic-overview, .mfx-b1-card, .mfx-logic-card, .md-panel, .te-path-item)
+  > :is(h2, h3, h4):first-child {
+  margin-block-start: 0;
+}
+body main :is(.source-note, .note-box, .warning-box, pre) { overflow-wrap: anywhere; }
+body main :is(.ux-table-wrap, .te-table-wrap, .scientific-scroll, .md-dose-scroll) {
+  overscroll-behavior-inline: contain;
+}
+body .edition-search:active,
+body .ux-menu:active,
+body .ux-backtop:active { box-shadow: inset 0 1px 4px rgb(0 0 0 / .12); }
+
+/* Only floating functional layers use a live backdrop blur. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body :is(.edition-top, .edition-side, .ux-toolbar, .layout-options-list, .edition-dialog,
+    .re-dialog, #workbench-music-controls, .ux-backtop) {
+    background: var(--glass-sheen) !important;
+    -webkit-backdrop-filter: blur(19px) !important;
+    backdrop-filter: blur(19px) !important;
+  }
+  body :is(.edition-dialog, .re-dialog, .layout-options-list) {
+    background: linear-gradient(151deg, rgb(255 255 255 / .93), rgb(239 239 239 / .80)) !important;
+  }
+  body :is(.edition-dialog, .re-dialog)::backdrop {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@media (max-width: 760px) {
+  :root { --glass-inset: clamp(15px, 4vw, 19px); }
+  body .edition-shell > main {
+    padding-inline-start: max(12px, env(safe-area-inset-left, 0px)) !important;
+    padding-inline-end: max(12px, env(safe-area-inset-right, 0px)) !important;
+  }
+  body .edition-side { top: calc(var(--layout-header) + 8px) !important; }
+  body.ux-menu-open .ux-shade { background: rgb(0 0 0 / .29); }
+  body .result-page-head, body #home > .result-page-head { padding-inline: 16px; }
+  body .result-related > a { padding: 5px 9px; }
+  body :is(.edition-dialog, .re-dialog) { padding: 14px; }
+  body .edition-results a { padding: 10px 9px; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  :root {
+    --glass-float: #f5f5f5;
+    --glass-surface: #fff;
+    --glass-soft: #f7f7f7;
+    --glass-line: #949494;
+    --glass-backdrop: #efefef;
+    --glass-sheen: #fafafa;
+    --glass-control: #fafafa;
+    --glass-control-hover: #ededed;
+    --glass-control-active: #e4e4e4;
+  }
+  body :is(.edition-top, .edition-side, .ux-toolbar, .layout-options-list, .edition-dialog,
+    .re-dialog, #workbench-music-controls, .ux-backtop) {
+    background: var(--glass-float) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  body :is(.edition-dialog, .re-dialog)::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media print {
+  html body, body .result-page-head, body #home > .result-page-head,
+  body main :is(.card, .review-section) { background: #fff !important; box-shadow: none !important; }
+}

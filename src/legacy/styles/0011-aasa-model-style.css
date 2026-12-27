@@ -1,0 +1,28 @@
+
+#sc-view-models .aasa-model-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin:16px 0 0}
+#sc-view-models .aasa-model-controls label{min-width:0}
+#sc-view-models .aasa-model-controls :is(input,select){width:100%;margin-top:5px}
+#sc-view-models .aasa-model-prompts{margin-top:14px}
+#sc-view-models #aasa-prompt-topic {display:block;width:100%;margin:.3rem 0 .8rem;padding:.55rem .7rem;font:inherit;border:1px solid var(--lg-edge,#ccc);border-radius:8px;color:inherit;background:var(--lg-reading,#fff);box-sizing:border-box}
+.sc-all-targets {margin:.8rem 0;padding:.65rem .8rem;border:1px solid var(--lg-edge,#ddd);border-radius:.65rem}
+.sc-all-targets summary{cursor:pointer;font-weight:600}
+.sc-target-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.55rem .8rem;margin:.7rem 0}
+.sc-target-row [hidden]{display:none!important}
+.sc-target-row label{display:grid;gap:.25rem;min-width:0;flex:1 1 11em}
+.sc-target-row :is(input,select){width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:.4rem .55rem}
+.sc-combined{width:100%;display:flex;gap:.5rem .8rem;align-items:center;flex-wrap:wrap}
+#sc-combined-items{width:100%;padding:0;margin:0;list-style:none}
+#sc-combined-items:empty{display:none}
+#sc-combined-items li{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin:.35rem 0}
+#sc-combined-status{color:inherit;font-size:.9em}
+#sc-gene-status:empty,#sc-gene-result:empty{display:none}
+#sc-gene-result {padding:0;list-style:none}
+#sc-gene-result li{display:flex;align-items:center;gap:.45rem .8rem;flex-wrap:wrap;margin:.35rem 0}
+.sc-node-links{display:grid;justify-items:start;gap:.35rem}
+#sc-input-filter{display:inline-flex;gap:.4em;align-items:center;font:inherit}#sc-input-filter[hidden]{display:none}#sc-input-filter input{width:auto;min-width:0}
+#sc-view-models .aasa-prompt-label{display:block;margin-top:12px}
+#sc-view-models textarea{box-sizing:border-box;width:100%;min-height:184px;resize:vertical;padding:12px;margin:5px 0;background:var(--lg-reading,#fff);color:inherit;border:1px solid var(--lg-edge,#d4d4d4);border-radius:8px;font:inherit;line-height:1.55}
+#sc-view-models .sc-record :is(h4,p){margin:0}
+#sc-view-models .sc-record .aasa-model-state{margin-top:3px}
+#sc-view-models .sc-actions{flex-wrap:wrap;row-gap:8px}
+@media(max-width:570px){#sc-view-models .aasa-model-controls{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,29 @@
+
+#sc-local-evidence {margin-block: .75rem}
+#sc-local-evidence summary {cursor:pointer;font-weight:600;overflow-wrap:anywhere}
+#sc-local-evidence .sc-source-card-list details{padding:.55rem 0;border-block-end:1px solid var(--lg-edge,#d6d6d4)}
+#sc-local-evidence dl{display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);gap:.3rem .8rem;margin:.65rem 0}
+#sc-local-evidence dt{font-weight:600}#sc-local-evidence dd{margin:0;overflow-wrap:anywhere}
+#sc-local-evidence button{margin:.65rem 0}#sc-local-evidence details>ul{padding-inline-start:1.3rem}
+
+.sc-comparison-scroll{max-inline-size:100%;overflow:auto;overscroll-behavior-inline:contain;margin-block:.8rem}
+.sc-comparison-scroll table{border-collapse:collapse;width:100%;min-width:49rem;font:inherit;line-height:1.55;text-align:start}
+#sc-joint-comparisons table{min-width:64rem}
+.sc-comparison-scroll caption{text-align:start;font-weight:650;padding:.2rem 0 .65rem}
+.sc-comparison-scroll :is(td,th){padding:.62rem .7rem;vertical-align:top;border-bottom:1px solid var(--lg-edge,#d6d6d4);text-align:start;overflow-wrap:anywhere}
+.sc-comparison-scroll thead th{white-space:nowrap;background:var(--lg-reading,#f5f5f3)}
+.sc-comparison-scroll :is(td,th):first-child{min-width:7rem}
+.sc-comparison-scroll td:last-child{min-width:8rem;max-width:16rem}
+.sc-comparison-scroll td:last-child :is(span,a){display:block}
+.sc-proof,.sc-comparison-edit{margin-block:.85rem}.sc-proof summary,.sc-comparison-edit summary{cursor:pointer;font-weight:650}
+.sc-comparison-edit fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:.6rem;padding:.85rem;margin-block:.65rem;border:1px solid var(--lg-edge,#d6d6d4)}
+.sc-comparison-edit label{display:grid;gap:.3rem;min-inline-size:0}.sc-comparison-edit input{width:100%;min-width:0;box-sizing:border-box}.sc-match-passage{margin:.4rem 0;line-height:1.6;overflow-wrap:anywhere}
+
+#sc-dusp6-evidence{margin-top:14px;scroll-margin-top:110px}
+#sc-dusp6-evidence :is(h3,h4){margin:0 0 7px}
+#sc-dusp6-evidence .sc-signal-label{margin:0 0 6px}
+#sc-dusp6-evidence .sc-signal-grid{display:grid;gap:0;margin-top:15px}
+#sc-dusp6-evidence .sc-signal-row{padding:13px 0;border-top:1px solid var(--lg-edge,#ddd)}
+#sc-dusp6-evidence .sc-signal-row p{margin:0 0 7px}
+#sc-dusp6-evidence .sc-actions{flex-wrap:wrap;gap:8px 14px;margin-block:8px 0}
+#sc-dusp6-evidence .sc-signal-scope{margin:5px 0 0;padding-top:12px;border-top:1px solid var(--lg-edge,#ddd)}

@@ -1,0 +1,208 @@
+
+/* Preview startup: the existing scripts still own authentication and phase changes. */
+html[data-gp]:is([data-ui-loading],[data-ui-locked]) {
+  background-color: #efeeed;
+}
+
+html[data-gp] #workbench-startup.wb-startup-layer {
+  --wb-entry-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", system-ui, sans-serif;
+  --wb-entry-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", Georgia, serif;
+  --wb-startup-surface: radial-gradient(ellipse at 35% 19%, #faf9f8 0%, #efeeed 72%);
+  --wb-motion-overlay: 260ms;
+  --wb-motion-ease: cubic-bezier(.22, .61, .36, 1);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100svh;
+}
+
+html[data-gp][data-ui-locked] #workbench-startup.wb-startup-login {
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: auto;
+  background: #eeeded;
+}
+
+html[data-gp] #workbench-startup .wb-startup-card {
+  inline-size: min(100%, 296px);
+  block-size: 184px;
+  gap: 15px;
+  border-radius: 26px;
+}
+
+html[data-gp] #workbench-startup .wb-startup-intro {
+  background: var(--wb-startup-surface);
+  transition: opacity var(--wb-motion-overlay) var(--wb-motion-ease);
+}
+
+/* The renderer may choose right, bottom or flow using these stable card dimensions. */
+html[data-gp] #workbench-startup.wb-startup-login #workbench-login-form.login-card {
+  --gp-entry-card-max: 280px;
+  inline-size: min(clamp(222px, 21vw, var(--gp-entry-card-max)), calc(100% - 2 * var(--wb-login-edge)));
+  block-size: 326px;
+  min-inline-size: 0;
+  container-type: normal;
+  box-sizing: border-box;
+  grid-template-rows: 34px 18px 18px 48px 32px 44px 40px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+  gap: 4px;
+  padding: 19px 17px;
+  border-radius: 24px;
+}
+
+@layer wbOpticalSkin {
+  html[data-gp] #workbench-startup.wb-startup-login #workbench-login-form.login-card {
+    --glass-paper: #f9f8f7;
+    --glass-face: rgb(252 251 250 / .82);
+    --glass-shadow: 0 20px 46px rgb(53 47 43 / .13), 0 3px 9px rgb(53 47 43 / .05);
+  }
+}
+
+@layer workbenchTypography {
+  html[data-gp] #workbench-startup #login-title {
+    font-family: var(--wb-entry-serif) !important;
+    font-size: 27px !important;
+    line-height: 34px !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+  }
+
+  html[data-gp] #workbench-startup #workbench-password {
+    font-size: 16px !important;
+    line-height: 22px !important;
+    letter-spacing: 0 !important;
+  }
+
+  html[data-gp] #workbench-startup :is(#login-status, label[for="workbench-password"]) {
+    font-size: 13px !important;
+    line-height: 18px !important;
+  }
+
+  html[data-gp] #workbench-startup #login-submit {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+
+  html[data-gp] #workbench-startup :is(#login-reveal, #login-music, #login-error, #login-video-note) {
+    font-size: 12px !important;
+    line-height: 15px !important;
+  }
+}
+
+html[data-gp] #workbench-startup.wb-startup-login .login-field {
+  min-block-size: 48px;
+  block-size: 48px;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  align-items: center;
+  padding-inline-end: 4px;
+  background: rgb(255 255 255 / .75);
+}
+
+html[data-gp] #workbench-startup.wb-startup-login #workbench-password {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  block-size: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  appearance: none;
+}
+
+html[data-gp] #workbench-startup.wb-startup-login .wb-login-feedback {
+  min-block-size: 0;
+  block-size: 32px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+html[data-gp] #workbench-startup.wb-startup-login :is(#login-reveal,#login-submit,#login-music) {
+  align-self: stretch;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  transform: none;
+  scale: none;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+html[data-gp] #workbench-startup.wb-startup-login #login-reveal {
+  align-self: center;
+  block-size: 36px;
+}
+
+html[data-gp] #workbench-startup.wb-startup-login .login-card button:active {
+  transform: none !important;
+  scale: none !important;
+}
+
+@media (max-width: 640px), (max-height: 565px) {
+  html[data-gp] #workbench-startup.wb-startup-login .wb-login-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    box-sizing: border-box;
+    block-size: auto;
+    min-block-size: 100%;
+    gap: 12px;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+
+  html[data-gp] #workbench-startup.wb-startup-login .wb-login-frame :is(.wb-login-media, #workbench-login-form.login-card) {
+    position: static;
+    transform: none;
+    flex: none;
+  }
+
+  html[data-gp] #workbench-startup.wb-startup-login .wb-login-frame .wb-login-media {
+    inline-size: min(100%, 410px, max(140px, calc(100svh - 342px)));
+  }
+
+  html[data-gp] #workbench-startup.wb-startup-login #workbench-login-form.login-card {
+    inline-size: min(100%, 320px);
+    block-size: 306px;
+    padding: 13px 16px;
+  }
+}
+
+html[data-gp][data-wb-less-motion] #workbench-startup .wb-login-media,
+html[data-gp][data-wb-less-motion] #workbench-startup .wb-startup-orbit::before {
+  animation: none;
+}
+
+html[data-gp][data-wb-less-motion] #workbench-startup .wb-login-media {
+  display: none;
+}
+
+html[data-gp][data-wb-less-motion] #workbench-startup :is(.wb-startup-intro, #login-reveal, #login-submit, #login-music) {
+  transition: none;
+}
+
+html[data-gp][data-wb-less-motion][data-ui-leaving] #workbench-startup {
+  animation-duration: .001ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-gp] #workbench-startup .wb-startup-orbit::before {
+    animation: none;
+  }
+
+  html[data-gp] #workbench-startup :is(.wb-startup-intro, #login-reveal, #login-submit, #login-music) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  html[data-gp] #workbench-startup.wb-startup-layer,
+  html[data-gp] #workbench-startup.wb-startup-login .login-field,
+  html[data-gp] #workbench-startup .wb-startup-intro {
+    background: Canvas;
+    color: CanvasText;
+  }
+}
+

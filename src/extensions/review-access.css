@@ -1,0 +1,30 @@
+/* Use the same type roles across the shell, exportable tables and new panels. */
+@layer workbenchTypography {
+  :root {
+    --wb-font-ui: var(--font-body) !important;
+    --wb-font-title: var(--font-display) !important;
+    --wb-font-mono: var(--font-mono) !important;
+  }
+  :where(.vr-four-cell strong, .wpp-facts dd, .dv-table td, .vr-matrix td) {
+    font-variant-numeric: tabular-nums;
+  }
+}
+#platform-maintenance :is(a,button,summary):focus-visible,
+#edition-search-dialog :is(a,button,input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #compact-toolbar, .edition-side, #edition-search-dialog, .wb-outline-panel,
+  #platform-maintenance, .layout-options-list, #vr-network-sheet {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+  }
+  #compact-toolbar::after, .edition-side::after, #platform-maintenance::after {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+

@@ -1,0 +1,302 @@
+
+.tc-evidence-card > header {
+  padding-block-end:var(--wb-box-gap);
+  margin-block-end:var(--wb-box-gap);
+  border-block-end:1px solid var(--wb-box-edge);
+}
+.tc-evidence-card .tc-heading {
+  gap:.55rem;
+  margin-block:1.1rem .6rem;
+  color:var(--wb-box-ink);
+  line-height:1.4;
+}
+.tc-evidence-card .tc-heading > span {
+  flex:none;
+  min-inline-size:1.35em;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.tc-evidence-card .tc-zone {
+  padding:var(--wb-box-inset);
+  border-radius:var(--wb-box-radius);
+}
+.tc-evidence-card .tc-group {
+  padding:var(--wb-box-inset);
+  border-radius:10px;
+}
+.tc-evidence-card .tc-group h5 {
+  margin-block-end:.6rem;
+  color:var(--wb-box-ink);
+  font-size:.94rem;
+  line-height:1.42;
+}
+.tc-evidence-card .tc-group + .tc-group,
+.tc-evidence-card .tc-response-comparisons {margin-block-end:var(--wb-box-gap)}
+.tc-evidence-card .tc-group:last-child {margin-block-end:0}
+.tc-evidence-card :is(.tc-flow,.tc-domain-scroll,.tc-table-scroll) {
+  min-inline-size:0;
+  overscroll-behavior-inline:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#9fa9a2 transparent;
+}
+.tc-evidence-card .tc-flow-list {
+  padding-block:2px;
+  align-items:stretch;
+}
+.tc-evidence-card .tc-flow-list > .tc-node {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:.68rem .66rem;
+  min-block-size:4.4rem;
+  text-align:center;
+  line-height:1.38;
+}
+.tc-evidence-card .tc-flow-list > .tc-node small {margin-block-end:.35rem}
+.tc-evidence-card .tc-flow-list > .tc-node strong {max-inline-size:100%}
+.tc-evidence-card .tc-response-note {line-height:1.62;color:var(--wb-box-muted)}
+.tc-evidence-card .tc-audit-record {
+  gap:var(--wb-box-gap);
+  margin-block:.7rem .9rem;
+}
+.tc-evidence-card .tc-audit-record > div {padding:var(--wb-box-inset)}
+.tc-evidence-card .tc-audit-record dd {margin-block-start:.35rem;line-height:1.56}
+.tc-evidence-card .tc-structure {
+  padding:var(--wb-box-inset);
+  border-radius:var(--wb-box-radius);
+}
+.tc-evidence-card .tc-structure summary {min-block-size:36px;padding-block:.43rem}
+.tc-evidence-card .tc-table-scroll :is(th,td) {
+  padding:.63rem .76rem;
+  line-height:1.5;
+}
+.tc-evidence-card .tc-table-scroll thead th {background:#eff0ec}
+.tc-evidence-card .tc-audit-index {gap:.42rem .55rem}
+.tc-evidence-card .tc-audit-index a {
+  display:inline-flex;
+  min-block-size:34px;
+  align-items:center;
+  padding:.28rem .62rem;
+  border:1px solid var(--wb-box-edge);
+  border-radius:8px;
+  color:var(--wb-box-ink);
+  background:var(--wb-box-fill);
+  text-decoration:none;
+  line-height:1.4;
+  font-size:.86em;
+}
+.tc-evidence-card .tc-audit-index a:hover {background:#e8ece7;border-color:#aeb8ae}
+.tc-evidence-card .tc-audit-links {
+  gap:.45rem .85rem;
+  margin-block-start:.68rem;
+}
+.tc-evidence-card .tc-audit-links a {text-underline-offset:.19em}
+.tc-evidence-card .tc-audit-gap {padding:var(--wb-box-inset);line-height:1.6}
+
+body.compact-workspace #exogenous-dose-evidence :is(.ep-reference,.ep-details,.ep-alleles,.ep-input-fact) {
+  padding:var(--wb-box-inset);
+  border-radius:var(--wb-box-radius);
+}
+#exogenous-dose-evidence :is(.ep-objective,.ep-summary) > div {padding:var(--wb-box-inset)}
+#exogenous-dose-evidence .ep-pill {
+  max-inline-size:100%;
+  font-variant-numeric:tabular-nums;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#exogenous-dose-evidence .ep-reference dl {
+  column-gap:1rem;
+  row-gap:0;
+  grid-template-columns:minmax(7.4rem,.4fr) minmax(0,1.6fr);
+  margin-block:.55rem .85rem;
+}
+#exogenous-dose-evidence .ep-reference :is(dt,dd) {
+  min-inline-size:0;
+  padding-block:.44rem;
+  line-height:1.55;
+}
+#exogenous-dose-evidence .ep-reference :is(dt,dd):nth-child(n+3) {
+  border-block-start:1px solid var(--wb-box-edge);
+}
+#exogenous-dose-evidence .ep-links a {min-block-size:36px}
+body.compact-workspace #exogenous-dose-evidence .ep-table-scroll {
+  max-inline-size:100%;
+  border:1px solid var(--wb-box-edge);
+  border-radius:var(--wb-box-radius);
+}
+#exogenous-dose-evidence .ep-table-scroll :is(td,th) {vertical-align:top}
+
+body main .nm-widget .nm-notes {
+  padding:var(--wb-box-inset);
+  border-color:var(--wb-box-edge);
+  border-radius:var(--wb-box-radius);
+}
+body main .nm-widget .cm-step-card {
+  padding:0;
+  border-radius:15px;
+  box-shadow:var(--wb-box-shadow);
+  scrollbar-width:thin;
+}
+.nm-widget .cm-step-card .cm-step-heading {
+  position:sticky;
+  inset-block-start:0;
+  z-index:1;
+  padding:.65rem var(--wb-box-inset);
+  border-block-end:1px solid var(--wb-box-edge);
+  background:var(--wb-box-paper);
+}
+.nm-widget .cm-step-card .cm-step-heading h4 {
+  min-inline-size:0;
+  line-height:1.35;
+}
+.nm-widget .cm-step-card .cm-evidence-list {
+  margin:0;
+  padding:var(--wb-box-inset);
+}
+.nm-widget .cm-step-card .cm-evidence-row {overflow-wrap:anywhere}
+body #edition-search-dialog {box-shadow:var(--wb-box-shadow)}
+#edition-search-dialog .wb-search-scroll {
+  min-block-size:0;
+  scrollbar-gutter:stable;
+}
+#edition-search-dialog .research-search-hit {
+  transition:var(--wb-motion-control-transition);
+}
+#edition-search-dialog .research-search-meta {-webkit-line-clamp:2}
+body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) {
+  box-shadow:var(--wb-box-shadow);
+}
+
+@media(max-width:760px) {
+  .tc-evidence-card .tc-audit-index a {min-block-size:42px}
+  #exogenous-dose-evidence .ep-reference dl {grid-template-columns:minmax(0,1fr)}
+  #exogenous-dose-evidence .ep-reference dt {padding-block:.55rem .1rem}
+  #exogenous-dose-evidence .ep-reference dd:nth-child(n) {
+    padding-block:.08rem .55rem;
+    margin:0;
+    border-block-start:0;
+  }
+}
+@media(max-width:560px) {
+  body main .nm-widget .cm-step-card {
+    inset-inline-end:max(8px,env(safe-area-inset-right));
+    inset-block-end:max(8px,env(safe-area-inset-bottom));
+    inline-size:calc(100vw - 16px);
+    max-block-size:min(27rem,58dvh);
+  }
+  body main .nm-widget .cm-step-card [data-cm-dismiss] {min-block-size:44px}
+  #edition-search-dialog .research-search-hit {
+    gap:3px 8px;
+    padding:.64rem .55rem!important;
+  }
+}
+body.compact-workspace #compact-toolbar .layout-options-list {
+  max-block-size:min(55dvh,28rem);
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+@media(max-width:560px) {
+  .tc-evidence-card .tc-zone {padding:.55rem}
+  #exogenous-dose-evidence .ep-details form {grid-template-columns:minmax(0,1fr)}
+  #edition-search-dialog .research-search-hit .research-search-type {
+    max-inline-size:min(25vw,7rem);
+    white-space:normal;
+  }
+  #edition-search-dialog :is(#wb-search-close,[data-wb-scope]) {min-block-size:44px}
+}
+
+/* Use the same four text roles for the older reading panels and overlays. */
+body main :is(.tc-evidence-card,.nm-widget,#exogenous-dose-evidence) {
+  --wb-ink:var(--wb-box-title);
+  --wb-muted:var(--wb-box-muted);
+  --glass-ink:var(--wb-box-title);
+  --glass-accent:var(--wb-box-link);
+}
+body main .nm-widget {
+  --nm-ink:var(--wb-box-ink);
+  --nm-muted:var(--wb-box-muted);
+  --cm-ink:var(--wb-box-ink);
+}
+.tc-evidence-card {
+  --tc-tone:var(--wb-box-title);
+  color:var(--wb-box-ink);
+}
+.tc-evidence-card :is(h3,.tc-heading,.tc-group h5,.tc-zone-title,.tc-audit-record dt,.tc-node strong,summary,th) {
+  color:var(--wb-box-title);
+}
+.tc-evidence-card :is(.tc-audit-status,.tc-audit-record dd,.tc-structure details p,.tc-audit-gap,td) {
+  color:var(--wb-box-ink);
+}
+.tc-evidence-card > header p,
+.tc-evidence-card :is(.tc-heading span,.tc-input span,.tc-node small,.tc-swipe,.tc-shared-records,.tc-structure p.tc-structure-note,.tc-response-note,figcaption) {
+  color:var(--wb-box-muted);
+}
+.tc-evidence-card :is(.tc-audit-links,.tc-audit-index,.tc-atlas-links,.tc-links,.tc-table-scroll) a,
+.tc-evidence-card .tc-case-link {
+  color:var(--wb-box-link);
+}
+.tc-evidence-card .tc-audit-map svg text {fill:var(--wb-box-ink)}
+
+body.compact-workspace :is(#adcy7-evidence,#exogenous-dose-evidence) {
+  --evidence-ink:var(--wb-box-title);
+  --evidence-muted:var(--wb-box-muted);
+  --evidence-link:var(--wb-box-link);
+}
+#adcy7-evidence {
+  --te-ink:var(--wb-box-title);
+  --te-muted:var(--wb-box-muted);
+}
+#exogenous-dose-evidence {
+  --ep-ink:var(--wb-box-title);
+  --ep-quiet:var(--wb-box-muted);
+  color:var(--wb-box-ink);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact,
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact[data-type="group"],
+body.compact-workspace #exogenous-dose-evidence :is(.ep-objective,.ep-summary,.ep-alleles) p,
+#exogenous-dose-evidence .ep-reference dd,
+#exogenous-dose-evidence .ep-table-scroll td {color:var(--wb-box-ink)}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact b,
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact[data-type="group"] b,
+#exogenous-dose-evidence .ep-reference > p {color:var(--wb-box-muted)}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact strong,
+#exogenous-dose-evidence :is(.ep-head h3,.ep-selection [data-ep-node],.ep-reference dt,.ep-table-scroll th,summary) {
+  color:var(--wb-box-title);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-pill,
+body.compact-workspace #exogenous-dose-evidence .ep-pill[data-kind="limited"] {color:var(--wb-box-title)}
+body.compact-workspace #exogenous-dose-evidence :is(.ep-tools,.ep-links,.ep-table-scroll) a {
+  color:var(--wb-box-link);
+}
+#exogenous-dose-evidence [data-ep-view] svg text {fill:var(--wb-box-ink)}
+
+body main .nm-widget :is(.nm-notes,.cm-step-card,.cm-all,.cm-evidence-row) {
+  color:var(--wb-box-ink);
+}
+body main .nm-widget :is(.nm-notes h4,.cm-step-heading h4,.cm-evidence-row strong,.cm-event,[data-cm-dismiss]) {
+  color:var(--wb-box-title);
+}
+body main .nm-widget :is(.cm-condition,.cm-legend,.nm-scroll-note,.cm-keyboard-hint) {
+  color:var(--wb-box-muted);
+}
+body main .nm-widget :is(.nm-notes,.cm-step-card,.cm-all) a {color:var(--wb-box-link)}
+.cm-diagram :is(.cm-node-text,.cm-step-token text) {fill:var(--wb-box-title)}
+.cm-diagram :is(.cm-location,.cm-zone-title,.cm-branch-title) {fill:var(--wb-box-muted)}
+
+body #edition-search-dialog {
+  --glass-ink:var(--wb-box-title);
+  --glass-muted:var(--wb-box-muted);
+  --wb-search-ink:var(--wb-box-ink);
+  --wb-search-muted:var(--wb-box-muted);
+}
+body #edition-search-dialog .research-search-hit strong {color:var(--wb-box-title)}
+body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) {
+  --nav-ink:var(--wb-box-ink);
+  --nav-muted:var(--wb-box-muted);
+  color:var(--wb-box-ink);
+}
+body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) :is(h3,h4,strong,label) {
+  color:var(--wb-box-title);
+}
+#target-evidence .tc-evidence-card a {color:var(--wb-box-link)}

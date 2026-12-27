@@ -1,0 +1,88 @@
+#evidence-crosswalk {
+  scroll-margin-block-start: var(--wb-scroll-offset, 90px);
+}
+#evidence-crosswalk-content {
+  --ecw-line: var(--line, rgba(98,100,102,.28));
+  --ecw-ink: var(--ink, currentColor);
+  --ecw-muted: var(--muted, currentColor);
+  color:var(--ecw-ink);
+  overflow-wrap:anywhere;
+  min-inline-size:0;
+}
+#evidence-crosswalk-content :where(h4,h5,p,dl,ul) { margin:0; }
+#evidence-crosswalk-content .ecw-intro { max-inline-size:70ch; line-height:1.65; }
+#evidence-crosswalk-content .ecw-controls {
+  display:grid;
+  grid-template-columns:minmax(11rem,2fr) minmax(8rem,1fr) minmax(9rem,1.1fr) auto;
+  gap:.6rem .8rem;
+  align-items:end;
+  margin-block:1rem .55rem;
+}
+#evidence-crosswalk-content .ecw-controls label {
+  display:grid; min-inline-size:0; gap:.28rem;
+  font-family:inherit; font-size:.88em; font-weight:600;
+}
+#evidence-crosswalk-content .ecw-controls :is(input,select), #evidence-crosswalk-content .ecw-btn {
+  box-sizing:border-box;
+  min-block-size:2.65rem;
+  max-inline-size:100%;
+  min-inline-size:0;
+  padding:.44rem .7rem;
+  border:1px solid var(--ecw-line);
+  border-radius:.7rem;
+  background:var(--paper,Canvas);
+  color:inherit;
+  font:inherit;
+}
+#evidence-crosswalk-content .ecw-controls :is(input,select) { inline-size:100%; }
+#evidence-crosswalk-content .ecw-btn { cursor:pointer; }
+#evidence-crosswalk-content .ecw-btn:disabled { opacity:.63; cursor:default; }
+#evidence-crosswalk-content .ecw-count, #evidence-crosswalk-content .ecw-meta {
+  color:var(--ecw-muted);
+  font-size:.88em;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+#evidence-crosswalk-content .ecw-count { margin-block:.25rem 1rem; }
+#evidence-crosswalk-content .ecw-detail {
+  display:grid; gap:.72rem; min-inline-size:0;
+  padding-block-start:.85rem;
+  border-block-start:1px solid var(--ecw-line);
+}
+#evidence-crosswalk-content .ecw-detail :is(h4,h5) {
+  line-height:1.35; max-inline-size:75ch; font-family:inherit; color:inherit;
+}
+#evidence-crosswalk-content .ecw-detail h4 {font-size:1.15em;}
+#evidence-crosswalk-content .ecw-detail :is(h4,a[href^="#"]) {scroll-margin-block-start:var(--wb-scroll-offset,90px);}
+#evidence-crosswalk-content .ecw-detail h5 {font-size:1em; margin-top:.35rem;}
+#evidence-crosswalk-content .ecw-detail a {width:fit-content; max-width:100%; text-underline-offset:.14em;}
+#evidence-crosswalk-content .ecw-detail .ecw-btn { justify-self:start; }
+#evidence-crosswalk-content .ecw-list {
+  display:grid; list-style:none;
+  padding:0; min-inline-size:0;
+}
+#evidence-crosswalk-content .ecw-list > li {min-inline-size:0; padding:.58rem 0; border-bottom:1px solid var(--ecw-line);}
+#evidence-crosswalk-content .ecw-list > li > a {display:inline-block; padding:.12rem 0;}
+#evidence-crosswalk-content .ecw-list .ecw-meta {margin-top:.16rem;}
+#evidence-crosswalk-content .ecw-links {display:flex; flex-wrap:wrap; gap:.4rem 1.1rem;}
+#evidence-crosswalk-content .ecw-fields {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 1.4rem; min-inline-size:0;
+}
+#evidence-crosswalk-content .ecw-fields>div {min-inline-size:0; border-block-start:1px solid var(--ecw-line); padding:.5rem 0;}
+#evidence-crosswalk-content .ecw-fields dt {font-weight:600; font-size:.85em; color:var(--ecw-muted);}
+#evidence-crosswalk-content .ecw-fields dd {margin:.18rem 0 0; line-height:1.6; white-space:pre-line;}
+#evidence-crosswalk-content .ecw-note, #evidence-crosswalk-content .ecw-empty {line-height:1.6;}
+#evidence-crosswalk-content .ecw-related {padding:.55rem .7rem; border:1px solid var(--ecw-line); border-radius:.65rem;}
+#evidence-crosswalk-content .ecw-related summary {font-weight:600; cursor:pointer;}
+#evidence-crosswalk-content .ecw-related[open] summary {margin-bottom:.4rem;}
+#evidence-crosswalk-content :is(input,select,button,a,summary,h4):focus-visible {outline:2px solid currentColor;outline-offset:2px;}
+@media(max-width:850px){
+  #evidence-crosswalk-content .ecw-controls {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:550px){
+  #evidence-crosswalk-content .ecw-controls {grid-template-columns:minmax(0,1fr);}
+  #evidence-crosswalk-content .ecw-controls .ecw-btn {justify-self:start;}
+  #evidence-crosswalk-content .ecw-fields {grid-template-columns:minmax(0,1fr);}
+}
+

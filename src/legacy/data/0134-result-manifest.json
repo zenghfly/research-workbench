@@ -1,0 +1,309 @@
+{
+  "edition": "01",
+  "date": "2026-12-11",
+  "pages": [
+    {
+      "id": "home",
+      "category": "项目总览",
+      "title": "科学目标与成果导航",
+      "description": "本课题在同一正常细胞背景中筛选种子肽变体。给药后，以细胞存活初筛可能同时满足多项通路功能要求的小肽，再逐项验证通路效应。",
+      "nav_group": "研究工作流",
+      "nav_title": "总览与科学目标",
+      "keywords": "研究 首页 01版",
+      "icon_path": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"
+    },
+    {
+      "id": "biopharm",
+      "category": "研究基础",
+      "title": "生物制药基础与证据判读",
+      "description": "辨认外加物质、受试产品和读出。材料身份、功能效力、体内暴露和患者获益分别对应不同证据。跨批次与跨人群比较均注明适用范围。",
+      "nav_group": "研究工作流",
+      "nav_title": "生物制药基础",
+      "keywords": "生物制药基础 产品 药理 PK PD 质量 免疫原性 临床终点 暴露 依泊汀 胰岛素"
+    },
+    {
+      "id": "evidence-resources",
+      "category": "研究基础",
+      "title": "证据资源与开源工具",
+      "description": "在下方查原文、复核 CSV 字段并归档。绘图前还需核对样本、参照组、单位及终点定义，确认两组数据是否适合放在一起。",
+      "nav_group": "研究工作流",
+      "nav_title": "证据资源与开源工具",
+      "keywords": "证据资源 开源工具 GitHub PubMed Crossref CSV Chart.js Frictionless RO-Crate"
+    },
+    {
+      "id": "research",
+      "category": "关联研究",
+      "title": "按主题串联全部资料",
+      "description": "按研究问题查找资料。先确定外源输入、比较组和待解释的终点，再沿主题查看同一研究中的图表。同一论文在多个主题出现时，证据计一次。",
+      "nav_group": "研究工作流",
+      "nav_title": "按主题研究",
+      "keywords": "主题研究 机制 文献 响应 原图 元件 核验 关联"
+    },
+    {
+      "id": "skill-center",
+      "category": "研究与探索",
+      "title": "科研技能与检索",
+      "description": "查询公开论文、数据集和项目，整理证据与研究任务。",
+      "nav_group": "研究工作流",
+      "nav_title": "科研技能与检索",
+      "keywords": "科研技能 skills 论文 文献 DOI PMID citation literature PubMed Crossref 核查 检索"
+    },
+    {
+      "id": "tp53-myc",
+      "category": "研究与探索",
+      "title": "TP53 突变与 MYC",
+      "description": "TP53 变异表型、MYC 调控、内源通路交叉与原始文献证据。",
+      "nav_group": "研究工作流",
+      "nav_title": "TP53 突变与 MYC",
+      "keywords": "TP53 p53 mut mutant MYC 肿瘤 信号 通路 WNT ARF MDM2"
+    },
+    {
+      "id": "protein-interactions",
+      "category": "蛋白互作与功能证据",
+      "title": "AI 互作蛋白设计",
+      "description": "从期望功能、受体状态和细胞区室出发，比较状态依赖的解遮蔽、解离及药物诱导组装。循原始实验区分结合、共占位和功能响应。",
+      "nav_group": "研究工作流",
+      "nav_title": "AI 互作蛋白设计",
+      "keywords": "AI 互作蛋白设计 蛋白互作 蛋白质相互作用 PPI 蛋白结合 binder protein interaction 受体 状态 细胞区室 共占位 解遮蔽 解离 药物诱导组装 M1 M2 M3"
+    },
+    {
+      "id": "target-evidence",
+      "category": "研究与探索",
+      "title": "靶点通路与证据",
+      "description": "以公开数据库核对靶点身份、通路成员、共享实体、读出证据及方向适用范围，并查看蛋白序列推断的公开研究。",
+      "nav_group": "研究工作流",
+      "nav_title": "靶点通路与证据",
+      "keywords": "UniProt Reactome 靶点 通路 网络 下游 节点 证据 蛋白 RNA"
+    },
+    {
+      "id": "atlas",
+      "category": "通路条件",
+      "title": "核心通路与响应背景",
+      "description": "把通路活性当作可能改变响应的背景。比较有无外源输入的差异是否随背景改变，并保留每个比较所用的细胞群、测量时点和基线。",
+      "nav_group": "研究工作流",
+      "nav_title": "核心通路",
+      "keywords": "生死逻辑 12 路线 JNK p38 Wnt NF-κB NLRP3",
+      "icon_path": "M6 5v14m12-14v14M6 8h5l2 4h5M6 16h5l2-4"
+    },
+    {
+      "id": "data-validation",
+      "category": "实验数据与验证",
+      "title": "数据导入与验证",
+      "description": "支持服务器 HTTPS 部署和离线使用，统一归档项目工件并执行数值作业。",
+      "nav_group": "研究工作流",
+      "nav_title": "数据导入与验证",
+      "keywords": "数据导入与验证 CSV 控制对照 模型提效 泛化 过拟合 欠拟合 产率 工作台报告 机器学习 模型训练 模型迭代 MLflow 平台交接 上游模型 开源软件 版本维护 兼容回滚 变更台账 服务器 华中农业大学 超算 智算 A800 GPU 作业复现 电信 息壤 开发机 配置 脚本 对象存储 服务器代码 模型复用 推理 运行清单 配对 ScientistTwo Google Cloud AI Research 研究迭代 证据复核 本机后端 API 工件归档 SQLite 数值作业 备份 恢复 服务器部署 HTTPS Caddy 网关身份"
+    },
+    {
+      "id": "signal-network",
+      "category": "通路机制",
+      "title": "信号通路网络",
+      "description": "从通路全网定位共享节点，点开具体关系查看机制、上下文与原始证据。",
+      "nav_group": "研究工作流",
+      "nav_title": "信号通路网络",
+      "keywords": "信号通路网络 全通路网络 网络图 通路总览 共享节点 相同节点 交叉通路 network Flourish"
+    },
+    {
+      "id": "multifactor",
+      "category": "逻辑关系",
+      "title": "多因素与多通路逻辑",
+      "description": "项目主模型以同一小肽变体的多项通路功能为联合条件。在给药压力下，通过 AND 规则展示预期存活或死亡。各通路读出和实际细胞表型需分别核查。",
+      "nav_group": "研究工作流",
+      "nav_title": "外源多输入逻辑",
+      "keywords": "多因素 多通路 逻辑 串联 并联 AND OR"
+    },
+    {
+      "id": "mechanisms",
+      "category": "机制解析",
+      "title": "元件角色与机制链条",
+      "description": "沿机制图查每条关系的依据。报告信号标明所测分子事件，细胞命运另查同一背景下的表型和对照。跨论文连接列为假设。",
+      "nav_group": "机制与构建",
+      "nav_title": "机制完整目录",
+      "keywords": "逐元件 子页 结构 相对位置 电路 交互 真值表",
+      "icon_path": "M3 5h5v5H3zM16 14h5v5h-5zM8 7.5h4v9h4"
+    },
+    {
+      "id": "systems",
+      "category": "执行系统",
+      "title": "死亡与清除体系",
+      "description": "按论文测到的结局阅读。膜完整性变化、活力下降、血液中标记细胞减少和组织体积变化各自回答不同的问题。",
+      "nav_group": "机制与构建",
+      "nav_title": "死亡系统",
+      "keywords": "凋亡 焦亡 DCK BVdU Caspase PRSIM Raspase",
+      "icon_path": "M3 12h4l3-6 4 12 3-6h4"
+    },
+    {
+      "id": "coupling",
+      "category": "耦合机制",
+      "title": "信号与生死输出的关联",
+      "description": "检查从分子事件到细胞表型的证据是否来自同一模型。分别标出直接观测、作者解释和工作台推断，并写清尚缺哪一次比较。",
+      "nav_group": "机制与构建",
+      "nav_title": "扩展耦联方式",
+      "keywords": "信号门控 表达门控 recCaspase split intein optoCDE AID2 DTR sCAR"
+    },
+    {
+      "id": "vector-editor",
+      "category": "绘图工具",
+      "title": "载体示意图编辑器",
+      "description": "绘制线形和环形示意图，编辑元件、图注与来源，保存工程或导出图片。",
+      "nav_group": "机制与构建",
+      "nav_title": "载体示意图编辑器",
+      "keywords": "载体 示意图 绘图 编辑 SVG PNG"
+    },
+    {
+      "id": "protein-viewer",
+      "title": "靶点三维结构",
+      "category": "结构证据",
+      "description": "按靶点查看实验结构、预测结构、表面与配体记录，核对数据来源及适用范围。",
+      "nav_group": "机制与构建",
+      "nav_title": "靶点三维结构",
+      "keywords": "蛋白质 蛋白结构 三维 3D 序列 PDB UniProt AlphaFold",
+      "icon_path": "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM4 7.5l8 4.5 8-4.5M12 12v9"
+    },
+    {
+      "id": "sequence",
+      "category": "元件资源",
+      "title": "序列记录与来源索引",
+      "description": "以序列记录追溯材料身份，核对来源、版本和覆盖范围。细胞中的功能主张另须对应论文、模型与终点。",
+      "nav_group": "机制与构建",
+      "nav_title": "元件序列",
+      "keywords": "DNA FASTA GenBank 序列 基序 适配体",
+      "icon_path": "M4 3c0 8 16 10 16 18M20 3c0 8-16 10-16 18M7 7h10M7 17h10"
+    },
+    {
+      "id": "addgene",
+      "category": "载体资源",
+      "title": "公开载体与存档记录",
+      "description": "用存档编号和版本核对材料身份。引用用途时注明登记者说明。引用功能时定位原文中实际使用该材料的模型与图号。",
+      "nav_group": "机制与构建",
+      "nav_title": "Addgene",
+      "keywords": "质粒图谱 246914 226230 22053 35104 20672",
+      "icon_path": "M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9Zm0 4v5l4 3"
+    },
+    {
+      "id": "erk",
+      "category": "专题资料",
+      "title": "ERK 载体与机制专题",
+      "description": "pERK 信号达到预期下降要求，是本项目多通路联合筛选的一项示例条件。给药后存活用于初筛候选变体。pERK 和其他已选通路的功能读出需逐项复核。",
+      "nav_group": "机制与构建",
+      "nav_title": "ERK 载体",
+      "keywords": "MAPK FIRE GCV HSVtk 启动子 LTR CMV",
+      "icon_path": "M12 3a9 9 0 1 1-9 9m9-9v4m-9 5h4m10 5-3-3"
+    },
+    {
+      "id": "abcb",
+      "category": "专题资料",
+      "title": "ABCB1 与地高辛电路",
+      "description": "把外加地高辛、细胞外排背景与分子功能条件分开阅读。Feng 等在 K562 细胞测量 EGFP 报告响应，页面真值表呈现模型预测。",
+      "nav_group": "机制与构建",
+      "nav_title": "ABCB1 电路",
+      "keywords": "Gal4 DIG VP16 地高辛 外排",
+      "icon_path": "M3 8h5m-5 8h5m0-11h4a7 7 0 0 1 0 14H8Zm11 7h2"
+    },
+    {
+      "id": "response-audit",
+      "category": "证据定位",
+      "title": "外加输入与响应核查",
+      "description": "这里统计外源输入与图表定位的索引记录。同一论文可被多个条件引用，一条记录也可能指向多个面板。核查具体主张时回到原图与对照。",
+      "nav_group": "证据与核查",
+      "nav_title": "输入响应核查",
+      "keywords": "外加输入 浓度 响应 核查 速览 Fig 文献"
+    },
+    {
+      "id": "quantitative",
+      "category": "定量证据",
+      "title": "浓度、时间与观测结果",
+      "description": "每张图先核对样本、比较组、纵轴、分母和时间。ATP、细胞计数与影像面积分别保留原量纲，重复引用的同一面板按同一证据解读。",
+      "nav_group": "证据与核查",
+      "nav_title": "定量证据",
+      "keywords": "浓度 剂量 时间 曲线 EC50 IC50 定量 误差"
+    },
+    {
+      "id": "figures",
+      "category": "图谱索引",
+      "title": "科研机制与证据图集",
+      "description": "读机制图时查看箭头对应的文献依据。读实验图时核对样本、纵轴及误差线。示意、估读和源表数值按各自来源引用。",
+      "nav_group": "证据与核查",
+      "nav_title": "科研机制图库",
+      "keywords": "科研机制图 生死 信号 载体 图库"
+    },
+    {
+      "id": "source-studio",
+      "category": "图版核查",
+      "title": "文献原图与证据标注",
+      "description": "保存文献图号、原图选框及核查笔记，将原文明示、据图推断或待核实的判断关联到具体图元与观察记录。",
+      "nav_group": "证据与核查",
+      "nav_title": "文献原图与证据标注",
+      "keywords": "文献原图与证据标注 标注文献 图号 DOI Fig. 证据 原图"
+    },
+    {
+      "id": "figure-composer",
+      "category": "科研制图",
+      "title": "科研组图排版",
+      "description": "排列载体图、逻辑图与曲线，在组图中保留图注、图号及依据，导出 SVG 或 PNG。",
+      "nav_group": "证据与核查",
+      "nav_title": "科研组图排版",
+      "keywords": "科研组图排版 组图 面板 排版 图例 SVG PNG"
+    },
+    {
+      "id": "credibility-audit",
+      "category": "可信度",
+      "title": "来源与主张的核查边界",
+      "description": "书目身份、发表状态与具体结论分别判断。引用每项主张时，指明原文面板、直接观测、比较对象及仍可能成立的其他解释。",
+      "nav_group": "证据与核查",
+      "nav_title": "可信度审核",
+      "keywords": "可信度 来源 文献 备注 审核 勘误 待核实"
+    },
+    {
+      "id": "audit",
+      "category": "外部线索",
+      "title": "来稿与外部资料核查",
+      "description": "把来稿中的每个主张对照到可定位的原文。论文、预印本、材料存档和二次摘要各自注明身份，同一研究的多个入口合并判读。",
+      "nav_group": "证据与核查",
+      "nav_title": "外部线索核查",
+      "keywords": "原始证据 预印本 专利 DeepSeek VIPbody Raspase Nomura EAPVp",
+      "icon_path": "M4 4h16v16H4zM8 12l3 3 5-6"
+    },
+    {
+      "id": "library",
+      "category": "离线资料",
+      "title": "全文、附件与资源库",
+      "description": "用内嵌附件复核版本、页码和图表，联网入口用于追溯来源。归档了文件之后，具体结论仍须按终点和比较组核查。",
+      "nav_group": "来源与归档",
+      "nav_title": "离线资料库",
+      "keywords": "文献 PDF 补表 源码 下载 DEFUSE Culler Senn",
+      "icon_path": "M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"
+    },
+    {
+      "id": "new-evidence",
+      "category": "资料归档",
+      "title": "补充资料与更新记录",
+      "description": "按版本阅读新增证据和更正。对预印本、后续正式版及勘误记录出处，并标明哪些图号或结论需要重审。",
+      "nav_group": "来源与归档",
+      "nav_title": "导入记录与归档",
+      "keywords": "新增资料 文献 核验 纠错 RACK L7Ae p53 perceptein AND"
+    },
+    {
+      "id": "workbook",
+      "category": "原始记录",
+      "title": "原表与评价框架",
+      "description": "原表保留提出时的设想和目标。阅读“零泄漏”等目标词时，另查观测背景、检测限、随访窗口和不确定性。",
+      "nav_group": "来源与归档",
+      "nav_title": "原表与评价",
+      "keywords": "原始 Excel 14 项 评价指标 PSI 剂量 动力学",
+      "icon_path": "M3 4h18v16H3zM3 9h18M3 14h18M10 9v11"
+    },
+    {
+      "id": "coverage",
+      "category": "完整性",
+      "title": "内容收录与资料缺口",
+      "description": "分别看已收录的材料、可定位的读出和仍缺的直接比较。每条资料缺口注明范围，例如图版未取得、作者未报告或独立复核待完成。",
+      "nav_group": "来源与归档",
+      "nav_title": "收录与完整性",
+      "keywords": "完整性 收录 清单 原始数据 核对"
+    }
+  ],
+  "source": "01版_研究工作台_Threejs独立预览.html",
+  "scope": "外源输入与细胞结局的文献证据、适用范围和后续研究方向",
+  "schema": "workbench.pages/v1"
+}

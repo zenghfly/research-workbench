@@ -1,0 +1,46 @@
+
+/* Display surfaces shared by the main document and embedded modules. */
+:root {
+  --wb-box-inset:clamp(.76rem,1.45vw,1.12rem);
+  --wb-box-gap:clamp(.6rem,1.2vw,.9rem);
+  --wb-box-radius:12px;
+  --wb-box-edge:#dcded9;
+  --wb-box-paper:#fff;
+  --wb-box-fill:#f5f5f2;
+  --wb-box-title:#202020;
+  --wb-box-ink:#333333;
+  --wb-box-muted:#555555;
+  --wb-box-link:#3b3b3b;
+  --wb-box-shadow:0 12px 36px rgb(28 32 29 / .14),0 2px 8px rgb(28 32 29 / .07);
+}
+:where(.table-wrap,.md-table-wrap,.scientific-scroll,.main-vector-scroll) {
+  min-inline-size:0;
+  max-inline-size:100%;
+  overscroll-behavior-inline:contain;
+}
+:where(html:has(#workbench-module-prepaint)) :where(main) :is(.panel,.file-card,.category-card) {
+  overflow-wrap:anywhere;
+}
+:where(main) :is([data-nm-view],[data-ep-view],.tc-flow,.tc-domain-scroll,.tc-table-scroll):focus-visible {
+  outline:2px solid var(--wb-focus,#4c6258);
+  outline-offset:-2px;
+}
+
+html:has(> head > #workbench-module-prepaint) {
+  --glass-frame-ink:var(--wb-box-ink);
+  --glass-frame-muted:var(--wb-box-muted);
+  --glass-frame-accent:var(--wb-box-link);
+}
+/* Embedded reading cards share the same palette as the main workspace. */
+:where(html:has(> head > #workbench-module-prepaint)) main :is(.card,.panel,.file-card,.category-card) {
+  color:var(--wb-box-ink);
+}
+:where(html:has(> head > #workbench-module-prepaint)) main :is(.card,.panel,.file-card,.category-card) :is(h2,h3,h4,th,summary) {
+  color:var(--wb-box-title);
+}
+:where(html:has(> head > #workbench-module-prepaint)) main :is(.card,.panel,.file-card,.category-card) :is(.muted,.note,figcaption) {
+  color:var(--wb-box-muted);
+}
+:where(html:has(> head > #workbench-module-prepaint)) main :is(.card,.panel,.file-card,.category-card) a {
+  color:var(--wb-box-link);
+}

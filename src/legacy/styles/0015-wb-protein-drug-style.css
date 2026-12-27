@@ -1,0 +1,89 @@
+
+#protein-viewer .pv-drug-research > h3 {margin:0 0 .7rem}
+#protein-viewer .pv-drug-trail {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+#protein-viewer .pv-drug-trail li {
+  padding:.36em .64em;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:var(--wb-surface);
+  color:var(--wb-muted);
+  overflow-wrap:anywhere;
+}
+#protein-viewer #pv-medicine-search {margin-top:.85rem;max-width:760px}
+#protein-viewer #pv-medicine-from-pocket {margin-top:.45rem}
+#protein-viewer #pv-medicine-from-pocket[hidden] {display:none}
+#protein-viewer .pv-medicine-chooser,
+#protein-viewer .pv-medicine-compare form {max-width:760px}
+#protein-viewer :is(#pv-medicine-choice,#pv-medicine-second) {width:100%;max-width:100%;margin-block:4px}
+#protein-viewer #pv-medicine-second {flex:1 1 14rem;width:auto}
+#protein-viewer .pv-medicine-detail {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(150px,27%);
+  gap:.85rem;
+  padding:clamp(.75rem,1.4vw,1rem);
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-panel);
+  margin-block:.7rem;
+  background:var(--wb-surface);
+  overflow-wrap:anywhere;
+}
+#protein-viewer :is(.pv-medicine-detail,#pv-medicine-results,.pv-medicine-detail figure)[hidden] {display:none}
+#protein-viewer .pv-medicine-detail h4 {margin:0 0 .45rem}
+#protein-viewer .pv-medicine-detail dl {
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  gap:.32rem .65rem;
+  margin:.5rem 0;
+}
+#protein-viewer .pv-medicine-detail dt {font-weight:650}
+#protein-viewer .pv-medicine-detail dd {margin:0}
+#protein-viewer .pv-medicine-detail figure {margin:0;min-width:0;align-self:start}
+#protein-viewer .pv-medicine-detail img {
+  width:100%;
+  height:clamp(120px,17vw,210px);
+  object-fit:contain;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:white;
+}
+#protein-viewer .pv-medicine-detail figcaption {font-size:.87em;color:var(--wb-muted)}
+#protein-viewer .pv-medicine-sources {display:flex;flex-wrap:wrap;gap:.4em .75em;margin:.7em 0 0}
+#protein-viewer .pv-medicine-compare {
+  padding:.65rem .78rem;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:var(--wb-surface);
+}
+#protein-viewer .pv-medicine-compare summary {cursor:pointer}
+#protein-viewer .pv-medicine-compare form {margin:.65rem 0 0}
+#protein-viewer #pv-medicine-compare-result {color:var(--wb-ink);margin:.6rem 0 0}
+#protein-viewer #pv-medicine-compare-result:empty {display:none}
+#protein-viewer .pv-medicine-chain summary {cursor:pointer;margin:.5rem 0}
+#protein-viewer .pv-medicine-chain-row {margin:.4rem 0}
+#protein-viewer .pv-medicine-chain-bar {
+  display:block;
+  height:8px;
+  margin:.2rem 0 .55rem;
+  border-radius:6px;
+  background:#7e6e5b;
+}
+#protein-viewer .pv-medicine-chain pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-block-size:155px;
+  overflow:auto;
+  margin:.3rem 0 .6rem;
+  font-family:var(--wb-font-mono);
+}
+@media (max-width:650px) {
+  #protein-viewer .pv-medicine-detail {grid-template-columns:minmax(0,1fr)}
+  #protein-viewer .pv-medicine-detail figure {width:min(100%,230px)}
+}
+

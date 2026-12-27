@@ -1,0 +1,87 @@
+name: workbench-server
+
+services:
+  gateway:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      WORKBENCH_DOMAIN: ${WORKBENCH_DOMAIN:?Set WORKBENCH_DOMAIN in .env}
+      WORKBENCH_WEB_USER: ${WORKBENCH_WEB_USER:?Set WORKBENCH_WEB_USER in .env}
+      WORKBENCH_WEB_PASSWORD_HASH: ${WORKBENCH_WEB_PASSWORD_HASH:?Set the bcrypt hash in .env}
+      WORKBENCH_GATEWAY_TOKEN: ${WORKBENCH_GATEWAY_TOKEN:?Set the private gateway token in .env}
+    ports:
+      - target: 80
+        published: "80"
+        protocol: tcp
+        host_ip: "${WORKBENCH_BIND_IP:-}"
+      - target: 443
+        published: "443"
+        protocol: tcp
+        host_ip: "${WORKBENCH_BIND_IP:-}"
+    networks:
+      - edge
+      - backend
+    volumes:
+      - type: bind
+        source: ./Caddyfile
+        target: /etc/caddy/Caddyfile
+        read_only: true
+        bind:
+          create_host_path: false
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+
+  app:
+    build: .
+    user: "10001:10001"
+    command: ["/bin/sh", "-c", "umask 077 && exec python -B server_app.py"]
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 65s
+    environment:
+      WORKBENCH_PUBLIC_ORIGIN: https://${WORKBENCH_DOMAIN:?Set WORKBENCH_DOMAIN in .env}
+      WORKBENCH_GATEWAY_TOKEN: ${WORKBENCH_GATEWAY_TOKEN:?Set the private gateway token in .env}
+      WORKBENCH_HTML: /srv/workbench/index.html
+      WORKBENCH_DATA_DIR: /var/lib/workbench
+    networks:
+      - backend
+    volumes:
+      - workbench_data:/var/lib/workbench
+      - type: bind
+        source: ./html
+        target: /srv/workbench
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).close()
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  edge: {}
+  backend:
+    internal: true
+
+volumes:
+  workbench_data: {}
+  caddy_data: {}
+  caddy_config: {}

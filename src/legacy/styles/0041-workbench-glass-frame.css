@@ -1,0 +1,88 @@
+
+:root {
+  --glass-frame-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --glass-frame-ink: #1d2840;
+  --glass-frame-muted: #50607a;
+  --glass-frame-line: rgba(79, 106, 151, .23);
+  --glass-frame-white: #fbfcff;
+  --glass-frame-accent: #254c89;
+  --research-ink: var(--glass-frame-ink);
+  --research-muted: var(--glass-frame-muted);
+  --research-line: var(--glass-frame-line);
+  --research-surface: var(--glass-frame-white);
+}
+html:root body {
+  background: linear-gradient(150deg, #f9fcff, #edf3fd) !important;
+  color: var(--glass-frame-ink) !important;
+  font-family: var(--glass-frame-font) !important;
+  accent-color: var(--glass-frame-accent);
+}
+html body main > header {
+  border-color: var(--glass-frame-line);
+}
+html body main > header h1 { color: var(--glass-frame-ink); }
+html body :is(button, input, select, textarea) {
+  border-radius: 10px !important;
+  border-color: var(--glass-frame-line);
+}
+html body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #3267b8 !important;
+  outline-offset: 2px;
+}
+html body :is(.card, .panel, .file-card, .category-card, .metric, .sidebar, details) {
+  border-color: var(--glass-frame-line);
+  border-radius: 15px;
+}
+html body :is(.card, .panel, .file-card, .category-card, .metric) {
+  background: var(--glass-frame-white);
+  box-shadow: 0 4px 16px rgba(50, 71, 121, .07);
+}
+html body :is(th, td) { border-color: var(--glass-frame-line); }
+html body thead th { color: #32496e; background: #e9effa; }
+html body a:not([class]) { color: var(--glass-frame-accent); }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), print {
+  html body { background: #fff !important; }
+}
+
+/* Shared achromatic chrome for embedded workspaces. Artwork is not filtered. */
+:root {
+  --glass-frame-ink: #1d1d1d;
+  --glass-frame-muted: #565656;
+  --glass-frame-line: rgb(0 0 0 / .17);
+  --glass-frame-white: #fafafa;
+  --glass-frame-accent: #2d2d2d;
+  --glass-frame-control: linear-gradient(150deg, rgb(255 255 255 / .87), rgb(238 238 238 / .52));
+  --blue: #2d2d2d;
+  --research-paper: #efefef;
+  --line: var(--glass-frame-line);
+  background: #f0f0f0;
+}
+html:root body {
+  color: var(--glass-frame-ink) !important;
+  background: linear-gradient(151deg, #fafafa, #eeeeee) !important;
+  accent-color: #4c4c4c;
+}
+html body main > header { padding-inline: clamp(8px, 1.6vw, 20px); }
+html body main :is(.card, .panel, .file-card, .category-card, .metric) {
+  background: rgb(255 255 255 / .69);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .06);
+  border-color: var(--glass-frame-line);
+}
+html body :is(button, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea) {
+  color: var(--glass-frame-ink);
+  border-color: var(--glass-frame-line);
+  background: var(--glass-frame-control);
+}
+html body :is(button, a, input, select, textarea, summary):focus-visible {
+  outline-color: #474747 !important;
+}
+html body thead th { background: #ebebeb; color: var(--glass-frame-ink); }
+html body :is(.map-jumps a, .mechanism-jump) {
+  color: var(--glass-frame-ink);
+  border-color: var(--glass-frame-line);
+  background: var(--glass-frame-control);
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), print {
+  html:root body { background: #fff !important; }
+  :root { --glass-frame-control: #fafafa; }
+}

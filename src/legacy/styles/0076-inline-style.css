@@ -1,0 +1,139 @@
+
+#ppi-design-engine {
+  --engine-paper:#fffdf9;
+  --engine-soft:#f6f3ee;
+  --engine-ink:#302e2a;
+  --engine-muted:#635f57;
+  --engine-rule:#dcd7cf;
+  --engine-accent:#904a32;
+  --engine-dark:#743d2b;
+  min-width:0;color:var(--engine-ink);
+}
+#ppi-design-engine [hidden]{display:none!important}
+#ppi-design-engine :is(form,fieldset,div,section,textarea,select,input){min-width:0;box-sizing:border-box}
+#ppi-design-engine :is(button,input,textarea,select){font:inherit;max-width:100%}
+#ppi-design-engine :is(button,a,select,textarea,input,summary):focus-visible{outline:2px solid var(--engine-accent);outline-offset:3px}
+#ppi-design-engine :is(h4,h5,h6,li,p,dd,a,button,summary){overflow-wrap:anywhere}
+#ppi-design-engine .engine-intro h3{margin-block:0 .35rem}
+#ppi-design-engine .engine-intro p{margin:0;line-height:1.55;color:var(--engine-muted)}
+#ppi-design-engine form{margin:1.1rem 0 0}
+#ppi-design-engine label.engine-label,#ppi-design-engine legend{font-weight:650}
+#ppi-design-engine :is(textarea,select,.engine-subject input){width:100%;background:var(--engine-paper);border:1px solid var(--engine-rule);border-radius:.45rem;padding:.55rem .68rem;color:inherit}
+#ppi-design-engine textarea{display:block;resize:vertical;line-height:1.55}
+#ppi-design-engine select,#ppi-design-engine .engine-subject input{min-height:44px;margin-top:.32rem}
+#ppi-design-engine .engine-composer{margin:.44rem 0 .35rem;border:1px solid #bcb6ad;border-radius:.72rem;background:var(--engine-paper);padding:.2rem .65rem .5rem}
+#ppi-design-engine .engine-composer:focus-within{border-color:var(--engine-accent)}
+#ppi-design-engine .engine-composer textarea{min-height:5.5rem;background:transparent!important;border:0!important;box-shadow:none!important;padding:.56rem .13rem;outline-offset:-2px}
+#ppi-design-engine .engine-compose-actions,#ppi-design-engine .engine-examples,#ppi-design-engine .engine-actions,#ppi-design-engine .engine-alternatives,#ppi-design-engine .engine-links,#ppi-design-engine .engine-result-nav{display:flex;align-items:center;gap:.3rem .6rem;flex-wrap:wrap}
+#ppi-design-engine .engine-compose-actions{justify-content:space-between;border-top:1px solid var(--engine-rule);padding-top:.34rem}
+#ppi-design-engine button{min-height:40px;max-width:100%;border:1px solid var(--engine-rule);border-radius:.43rem;background:var(--engine-paper);color:var(--engine-ink);padding:.38rem .68rem;font-size:.9em;line-height:1.36;cursor:pointer;white-space:normal}
+#ppi-design-engine button:hover{border-color:#a69b8f;background:var(--engine-soft)}
+#ppi-design-engine button:disabled{opacity:.52;cursor:default}
+#ppi-design-engine button.engine-primary{background:var(--engine-accent)!important;border-color:var(--engine-accent)!important;color:#fff!important;font-weight:650;padding-inline:1.1rem}
+#ppi-design-engine button.engine-primary:hover{background:var(--engine-dark)!important}
+#ppi-design-engine .engine-toggle,#ppi-design-engine .engine-asset-list label{display:inline-flex;align-items:center;gap:.38rem;min-height:40px;line-height:1.4;cursor:pointer}
+#ppi-design-engine .engine-toggle input,#ppi-design-engine .engine-asset-list input{inline-size:1.05rem;block-size:1.05rem;flex:none;margin:0;accent-color:var(--engine-accent)}
+#ppi-design-engine :is(.engine-help,.engine-related,.engine-message){font-size:.91em;color:var(--engine-muted);line-height:1.5}
+#ppi-design-engine .engine-help{margin:.24rem 0 .45rem}
+#ppi-design-engine .engine-examples{gap:.18rem .35rem;margin:.5rem 0}
+#ppi-design-engine .engine-examples>span{font-size:.88em;color:var(--engine-muted);margin-right:.12rem}
+#ppi-design-engine .engine-examples button{font-size:.87em;min-height:34px;padding:.26rem .55rem;background:var(--engine-soft)}
+#ppi-design-engine .engine-settings{border-width:1px 0;border-style:solid;border-color:var(--engine-rule);padding:.12rem 0}
+#ppi-design-engine summary{cursor:pointer;line-height:1.45}
+#ppi-design-engine .engine-settings>summary{font-weight:600;padding:.55rem .05rem}
+#ppi-design-engine .engine-settings>summary small{font-size:.85em;font-weight:400;color:var(--engine-muted);margin-inline-start:.55rem}
+#ppi-design-engine .engine-options,#ppi-design-engine .engine-input-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem 1.4rem}
+#ppi-design-engine .engine-options{padding:.5rem .15rem .85rem}
+#ppi-design-engine .engine-options fieldset{margin:0;padding:0;border:0;grid-row:span 2}
+#ppi-design-engine legend{padding:0}
+#ppi-design-engine .engine-asset-list{display:flex;flex-wrap:wrap;align-content:start;column-gap:.9rem;margin-top:.18rem}
+#ppi-design-engine .engine-message{margin:.35rem 0 0}
+#ppi-design-engine .engine-message:empty{margin:0}
+#ppi-design-engine .engine-result{margin:1.25rem 0 0;border-top:2px solid var(--engine-ink);padding-top:1rem}
+#ppi-design-engine .engine-result h4{font-size:1.22em;line-height:1.38;margin:0 0 .3rem}
+#ppi-design-engine .engine-result :is(h4,h5){scroll-margin-block-start:calc(var(--ppi-bar-height,90px) + 12px)}
+#ppi-design-engine .engine-result h5{font:inherit;font-weight:675;margin:1rem 0 .4rem;color:var(--engine-ink)}
+#ppi-design-engine .engine-result :is(p,ul,ol,dl){margin-block:.3rem .5rem}
+#ppi-design-engine .engine-result :is(ul,ol){padding-inline-start:1.35rem}
+#ppi-design-engine .engine-results-head{border-bottom:1px solid var(--engine-rule);padding-bottom:.6rem}
+#ppi-design-engine .engine-results-head>p{line-height:1.6}
+#ppi-design-engine .engine-result-nav{gap:.15rem .8rem}
+#ppi-design-engine .engine-result-nav button{border:0;border-radius:0;background:transparent!important;padding:.2rem 0;min-height:34px;color:var(--engine-accent)!important;text-align:left;text-decoration:underline;text-underline-offset:.19em}
+#ppi-design-engine .engine-actions{margin-top:.45rem}
+#ppi-design-engine .engine-actions button{font-size:.88em}
+#ppi-design-engine .engine-alternatives{margin:.4rem 0}
+#ppi-design-engine details textarea{margin-top:.45rem}
+#ppi-design-engine .engine-prompt-box{margin:.5rem 0}
+#ppi-design-engine .engine-copy-field{margin-top:.45rem}
+#ppi-design-engine .engine-request{margin:.2rem 0 .35rem;padding:0;border:0;border-top:1px solid var(--engine-rule)}
+#ppi-design-engine .engine-request>summary{padding:.62rem .12rem;font-weight:650}
+#ppi-design-engine .engine-request-body{display:grid;gap:.7rem;padding:.15rem .15rem .75rem}
+#ppi-design-engine .engine-request-fields,#ppi-design-engine .engine-target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem .85rem}
+#ppi-design-engine .engine-request-body label{display:grid;align-content:start;gap:.27rem;line-height:1.5;font-weight:600}
+#ppi-design-engine .engine-request-body :is(input,select){width:100%;min-height:44px;margin:0;border:1px solid var(--engine-rule);border-radius:.45rem;background:var(--engine-paper);color:var(--engine-ink);padding:.43rem .55rem;font-weight:400}
+#ppi-design-engine #ppi-engine-target-rows{display:grid;gap:.55rem}
+#ppi-design-engine #ppi-engine-target-rows:empty{display:none}
+#ppi-design-engine #ppi-engine-target-rows>:is(fieldset,section,div){min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.45rem .85rem;margin:0;padding:.65rem .78rem .75rem;background:var(--engine-soft);border:1px solid var(--engine-rule);border-radius:.5rem}
+#ppi-design-engine #ppi-engine-target-rows :is(legend,.engine-target-grid){grid-column:1/-1}
+#ppi-design-engine #ppi-engine-target-rows button{align-self:end;justify-self:start}
+#ppi-design-engine .engine-target-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+#ppi-design-engine #ppi-engine-design-delivery:empty{display:none}
+#ppi-design-engine #ppi-engine-design-delivery{min-width:0;overflow-wrap:anywhere}
+#ppi-design-engine #ppi-engine-design-delivery dl{margin:.5rem 0}
+#ppi-design-engine #ppi-engine-design-delivery dd{margin-inline-start:0}
+#ppi-design-engine #ppi-engine-code-box{margin-block:0 .85rem}
+#ppi-design-engine #ppi-engine-code-prompt{min-height:10rem;margin:.55rem 0;line-height:1.6;font-size:.95em}
+#ppi-design-engine .engine-evidence>summary{font-weight:650;padding:.65rem 0}
+#ppi-design-engine .engine-input-grid>section{min-width:0}
+#ppi-design-engine #ppi-engine-live:empty{display:none}
+#ppi-design-engine #ppi-engine-live:not(:empty){margin:.75rem 0;padding:.25rem .8rem .65rem;border-inline-start:2px solid var(--engine-rule);background:var(--engine-soft)}
+#ppi-design-engine #ppi-engine-live>h5{margin-top:.4rem}
+#ppi-design-engine #ppi-engine-live summary{padding-block:.35rem;font-weight:600}
+#ppi-design-engine .engine-source-card{margin:.45rem 0;padding:.55rem 0;border-top:1px solid var(--engine-rule)}
+#ppi-design-engine :is(.engine-source-card,.engine-workflow) h6{font:inherit;font-weight:650;margin:.08rem 0}
+#ppi-design-engine .engine-source-records li{margin:.35rem 0 .6rem}
+#ppi-design-engine :is(.engine-source-records small,.engine-query){display:block;overflow-wrap:anywhere}
+#ppi-design-engine .engine-source-records button{margin-top:.18rem}
+#ppi-design-engine .engine-source-records button[aria-pressed=true]{border-color:var(--engine-accent);color:var(--engine-accent)}
+#ppi-design-engine .engine-online-preview p,#ppi-design-engine .engine-phase-evidence p{font-size:.92em}
+#ppi-design-engine #ppi-engine-review .engine-workflow{margin:.35rem 0;padding:0;list-style:none;counter-reset:engine-step}
+#ppi-design-engine .engine-workflow>li{position:relative;counter-increment:engine-step;padding:.68rem 0 .67rem 2rem;border-top:1px solid var(--engine-rule)}
+#ppi-design-engine .engine-workflow>li::before{content:counter(engine-step);position:absolute;inset-inline-start:0;top:.74rem;font-variant-numeric:tabular-nums;font-weight:650;color:var(--engine-accent)}
+#ppi-design-engine .engine-workflow details{margin:0}
+#ppi-design-engine .engine-workflow summary{padding:.03rem 0}
+#ppi-design-engine .engine-workflow h6{display:inline;line-height:1.45}
+#ppi-design-engine .engine-workflow dl,#ppi-design-engine .engine-model dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem .8rem}
+#ppi-design-engine :is(.engine-model,.engine-workflow) dt{font-weight:600}
+#ppi-design-engine :is(.engine-model,.engine-workflow) dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+#ppi-design-engine .engine-phase-evidence{margin:.4rem 0 0;padding-inline-start:.55rem;border-inline-start:1px solid var(--engine-rule)}
+#ppi-design-engine .engine-model{padding:.55rem 0;border-top:1px solid var(--engine-rule)}
+#ppi-design-engine .engine-model>p:first-child{font-weight:650}
+#ppi-design-engine :is(.engine-links,.engine-related,.engine-phase-evidence) a{text-underline-offset:.17em}
+#ppi-design-engine .engine-related{padding-top:.55rem;margin:.35rem 0 0}
+#ppi-design-engine #ppi-engine-print-sheet{display:none}
+@media(max-width:680px){
+  #ppi-design-engine .engine-request>summary{min-height:44px}
+  #ppi-design-engine .engine-request-fields,#ppi-design-engine .engine-target-grid,#ppi-design-engine #ppi-engine-target-rows>:is(fieldset,section,div){grid-template-columns:minmax(0,1fr)}
+  #ppi-design-engine .engine-request-body :is(input,select){font-size:16px}
+  #ppi-design-engine .engine-options,#ppi-design-engine .engine-input-grid{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  #ppi-design-engine .engine-options fieldset{grid-row:auto}
+  #ppi-design-engine :is(button,.engine-examples button,.engine-toggle,.engine-asset-list label,.engine-result-nav button){min-height:44px}
+  #ppi-design-engine :is(textarea,select,.engine-subject input){font-size:16px}
+  #ppi-design-engine .engine-settings>summary,#ppi-design-engine #ppi-engine-live summary{min-height:44px;padding-block:.5rem}
+  #ppi-design-engine .engine-workflow dl{grid-template-columns:minmax(0,1fr);gap:0}
+  #ppi-design-engine .engine-workflow dt{margin-top:.42rem}
+  #ppi-design-engine .engine-workflow summary{min-height:44px;align-content:center}
+  #ppi-design-engine .engine-workflow>li::before{top:1.25rem}
+  #ppi-design-engine .engine-composer{padding-inline:.5rem}
+}
+@media(forced-colors:active){#ppi-design-engine button.engine-primary{border-color:ButtonText!important}}
+@media(max-height:520px){#ppi-design-engine .engine-result :is(h4,h5){scroll-margin-block-start:12px}}
+@media print{
+  #ppi-design-engine .engine-workflow li,#ppi-design-engine .engine-model{break-inside:avoid}
+  body.ppi-engine-print .edition-shell>main>:not(#protein-interactions),
+  body.ppi-engine-print #protein-interactions>:not(#ppi-design-engine),
+  body.ppi-engine-print #ppi-design-engine>:not(#ppi-engine-print-sheet),
+  body.ppi-engine-print :is(.edition-side,.edition-top,footer){display:none!important}
+  body.ppi-engine-print #ppi-design-engine{border:0!important;padding:0!important;margin:0!important}
+  body.ppi-engine-print #ppi-engine-print-sheet{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.5}
+}

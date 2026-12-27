@@ -1,0 +1,12 @@
+
+#biopharm{min-width:0}#biopharm .bp-toc{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.5rem}
+#biopharm .bp-toc a{font-size:.88rem;text-decoration:none;border:1px solid #d9d1c9;border-radius:6px;padding:.35rem .65rem;background:#faf5f2;color:var(--wb-text-black, #000)}
+#biopharm .bp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+#biopharm .bp-topic,#biopharm .bp-wide{min-width:0;background:#fffdfa;border:1px solid #d9d1c9;border-radius:12px;padding:clamp(1rem,2vw,1.55rem);scroll-margin-top:6.2rem}
+#biopharm .bp-wide{margin-top:1rem}#biopharm h3{margin:0 0 .65rem;color:var(--wb-text-black, #000);font-size:1.18rem;line-height:1.45}
+#biopharm p{line-height:1.75}#biopharm article p{margin:.55rem 0}#biopharm .bp-question{color:#64615e;font-weight:650}
+#biopharm .bp-cite,#biopharm .bp-go{font-size:.88rem}#biopharm .bp-cite{border-top:1px solid #d9d1c9;padding-top:.6rem}
+#biopharm a{color:var(--wb-text-black, #000);text-underline-offset:.17em}#biopharm a:focus-visible{outline:2px solid #276f61;outline-offset:2px}
+#biopharm .bp-table{overflow-x:auto;max-width:100%}#biopharm table{border-collapse:collapse;width:100%;min-width:600px;font-size:.9rem}
+#biopharm th,#biopharm td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid #d9d1c9}#biopharm thead{background:#f4f7f9}
+@media(max-width:1020px){#biopharm .bp-grid{grid-template-columns:1fr}}@media(max-width:620px){#biopharm .bp-topic,#biopharm .bp-wide{scroll-margin-top:7rem}#biopharm .bp-toc{gap:.4rem}}

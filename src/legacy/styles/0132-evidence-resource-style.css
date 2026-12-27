@@ -1,0 +1,29 @@
+
+#evidence-resources{min-width:0}
+#evidence-resources .bp-toc,#evidence-resources .er-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:1rem 0}
+#evidence-resources .bp-toc a{border:1px solid #d9d1c9;border-radius:6px;padding:.4rem .7rem;background:#faf5f2}
+#evidence-resources .bp-wide,#evidence-resources .er-project{min-width:0;background:#fffdfa;border:1px solid #d9d1c9;border-radius:12px;padding:clamp(.9rem,2vw,1.45rem)}
+#evidence-resources .bp-wide{margin-top:1rem;scroll-margin-top:7rem}
+#evidence-resources .er-project{background:#faf5f2}
+#evidence-resources .bp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+#evidence-resources .bp-table{overflow:auto;max-width:100%}
+#evidence-resources table{border-collapse:collapse;width:100%;min-width:620px}
+#evidence-resources th,#evidence-resources td{vertical-align:top;text-align:left;padding:.65rem .7rem;border-bottom:1px solid #d9d1c9}
+#evidence-resources th{background:#f4f7f9}
+#evidence-resources caption{caption-side:top;text-align:left;font-weight:650;padding:.65rem 0}
+#evidence-resources h3,#evidence-resources h4{color:var(--wb-text-black, #000);margin:0 0 .55rem}
+#evidence-resources p,#evidence-resources li{line-height:1.65}
+#evidence-resources a{color:var(--wb-text-black, #000)}
+#evidence-resources dt{font-weight:650}
+#evidence-resources dd{margin:0 0 .6rem;overflow-wrap:anywhere}
+#evidence-resources code{overflow-wrap:anywhere;white-space:normal}
+#evidence-resources button{border:1px solid #b7ada3;border-radius:6px;padding:.5rem .65rem;background:#e4eee8;color:var(--wb-text-black, #000);cursor:pointer}
+#evidence-resources button:disabled{opacity:.5;cursor:default}
+#evidence-resources button:focus-visible,#evidence-resources a:focus-visible{outline:2px solid #276f61;outline-offset:2px}
+#evidence-resources input[type="file"]{max-width:100%}
+#er-input{display:block;width:100%;box-sizing:border-box;resize:vertical;font:14px/1.55 ui-monospace,monospace;border:1px solid #b7ada3;border-radius:6px;padding:.65rem;background:white}
+#er-errors{color:#8d372b}
+#er-preview[hidden]{display:none}
+#er-chart{max-width:100%}
+#evidence-resources .er-chart{position:relative;height:300px;margin:1rem 0}
+@media(max-width:1040px){#evidence-resources .bp-grid{grid-template-columns:1fr}}

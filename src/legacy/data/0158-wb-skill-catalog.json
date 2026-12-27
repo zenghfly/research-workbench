@@ -1,0 +1,112 @@
+
+[
+  {
+    "title": "联网搜索公开资料",
+    "description": "输入靶点或研究问题查找信号状态与细胞结局的原始研究，核对外加条件、原句和图板。",
+    "mode": "工作台内 · 联网",
+    "skills": [
+      "surveying-prior-work",
+      "literature-review",
+      "research-lookup",
+      "paper-lookup",
+      "database-lookup"
+    ],
+    "view": "search",
+    "action": "打开检索"
+  },
+  {
+    "title": "登记出处并核对引用",
+    "description": "查看论文书目信息和引用文本。打开来源核对作者、年份及登记版本。",
+    "mode": "工作台内 · 联网或离线示例",
+    "skills": [
+      "citation-management",
+      "literature-review"
+    ],
+    "view": "search",
+    "action": "查文献编号"
+  },
+  {
+    "title": "逐项核对证据",
+    "description": "记录原文位置、待核对的主张与证据说明，查看漏填字段，保留人工判断。",
+    "mode": "流程卡 · 离线",
+    "skills": [
+      "scientific-critical-thinking",
+      "verifying-results-before-claiming",
+      "peer-review",
+      "ara-rigor-reviewer"
+    ],
+    "view": "queue",
+    "action": "打开核查清单"
+  },
+  {
+    "title": "按来源回看原图",
+    "description": "查看工作台已索引的文献、原图和图注，在面板上添加核查标记。",
+    "mode": "工作台内 · 离线",
+    "skills": [
+      "literature-review",
+      "ara-compiler",
+      "citation-management"
+    ],
+    "hash": "#source-studio",
+    "action": "打开文献证据标注"
+  },
+  {
+    "title": "浏览靶点通路证据",
+    "description": "查公开的 UniProt 和 Reactome 条目，按实体编号查看共享成员。",
+    "mode": "工作台内 · 联网或离线示例",
+    "skills": [
+      "database-lookup",
+      "pathway-enrichment"
+    ],
+    "hash": "#target-evidence",
+    "action": "打开靶点证据"
+  },
+  {
+    "title": "检查定量图表",
+    "description": "按来源定位图表，区分原始数据、复绘、概念示意和待获取记录。",
+    "mode": "工作台内 · 离线",
+    "skills": [
+      "scientific-visualization",
+      "academic-plotting",
+      "uncertainty-and-units"
+    ],
+    "hash": "#quantitative",
+    "action": "打开定量证据"
+  },
+  {
+    "title": "整理科研图版",
+    "description": "摆放现有图版、关联原文证据，输出 SVG 或 PNG。",
+    "mode": "工作台内 · 离线",
+    "skills": [
+      "scientific-visualization",
+      "academic-plotting",
+      "scientific-writing"
+    ],
+    "hash": "#figure-composer",
+    "action": "打开组图排版"
+  },
+  {
+    "title": "交接核查清单",
+    "description": "导出、导入核查记录。经 DOI 或 PMID 登记的条目带上数据库来源和核查备注。",
+    "mode": "工作台内 · 离线",
+    "skills": [
+      "reporting-and-archiving-findings",
+      "ara-research-manager",
+      "scientific-writing"
+    ],
+    "view": "queue",
+    "action": "打开清单导入与导出"
+  },
+  {
+    "title": "核对已有研究条目",
+    "description": "回到工作台已有的可信度审核，核对论断、来源类型及适用范围。",
+    "mode": "工作台内 · 离线",
+    "skills": [
+      "scientific-critical-thinking",
+      "verifying-results-before-claiming",
+      "receiving-critical-review"
+    ],
+    "hash": "#credibility-audit",
+    "action": "打开可信度审核"
+  }
+]

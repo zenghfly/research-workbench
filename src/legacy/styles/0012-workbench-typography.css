@@ -1,0 +1,122 @@
+
+/* Use standard headings, labels, tables and code elements for new sections.
+   The same offline faces and semantic roles are injected into embedded pages. */
+@layer workbenchTypography {
+  :root {
+    --wb-font-ui: var(--font-body, system-ui), "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif !important;
+    --wb-font-title: var(--font-display, system-ui), "Noto Serif SC", "Songti SC", SimSun, serif !important;
+    --wb-font-mono: var(--font-mono, ui-monospace), Consolas, monospace !important;
+    --research-font: var(--wb-font-ui) !important;
+    --arc-serif: var(--wb-font-title) !important;
+    --research-mono: var(--wb-font-mono) !important;
+    --wb-page-title: clamp(1.7rem,3.15vw,2.5rem);
+    --wb-section-title: 1.16rem;
+    --wb-body-size: 1rem;
+    --wb-reading-size: .94rem;
+    --wb-small-size: .86rem;
+    --wb-form-size: .94rem;
+    --wb-body-leading: 1.68;
+    font-size:var(--research-text-size,15px) !important;
+    font-variant-numeric:lining-nums;
+  }
+  :where(html,body) {
+    font-family:var(--wb-font-ui) !important;
+    font-weight:400 !important;
+    line-height:var(--wb-body-leading) !important;
+  }
+  :where(body) {font-size:var(--wb-body-size) !important}
+  :where(body *:not(math,math *)) {font-family:inherit !important}
+  :where(h1,h2,h3,.md-title,.section-title,.tile strong) {
+    font-family:var(--wb-font-title) !important;
+    font-weight:500 !important;
+  }
+  :where(h1,.section-title,.md-title,.page-intro h2) {
+    font-size:var(--wb-page-title) !important;
+    line-height:1.25 !important;
+    letter-spacing:0 !important;
+  }
+  :where(.result-page-head > h2,main > header h1,html:has(> head > #workbench-module-prepaint) main h1) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:var(--wb-page-title) !important;
+    font-weight:720 !important;
+    line-height:1.25 !important;
+    letter-spacing:-.025em !important;
+  }
+  :where(html:has(> head > #workbench-module-prepaint) main h1) {
+    font-size:clamp(1.45rem,3.5vw,2.2rem) !important;
+  }
+  :where(h2:not(.section-title,.page-intro h2,.result-page-head > h2),.tile strong) {
+    font-size:1.4rem !important;
+    line-height:1.48 !important;
+  }
+  :where(h3) {
+    font-size:var(--wb-section-title) !important;
+    line-height:1.5 !important;
+    letter-spacing:-.012em !important;
+  }
+  :where(h4,h5,h6) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:1rem !important;
+    font-weight:650 !important;
+    line-height:1.52 !important;
+  }
+  :where(.edition-brand) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:1rem !important;
+    font-weight:720 !important;
+    line-height:1.5 !important;
+  }
+  :where(.edition-nav a,.edition-nav a > span,.edition-crumb,#edition-current,.edition-search,.wb-section-entries a) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:.87rem !important;
+    font-weight:620 !important;
+    line-height:1.48 !important;
+  }
+  :where(.edition-nav a[aria-current="page"],.edition-nav a[aria-current="page"] > span) {font-weight:710 !important}
+  :where(.result-page-head > p) {
+    font-size:var(--wb-body-size) !important;
+    font-weight:400 !important;
+    line-height:var(--wb-body-leading) !important;
+  }
+  :where(.page-intro .lead,article > p,.card p,.review-section > p,.er-project > p,.bp-question,.mfx-logic-note,.result-purpose p) {
+    font-size:var(--wb-reading-size) !important;
+    font-weight:400 !important;
+    line-height:1.74 !important;
+  }
+  :where(.small,figcaption,caption,.audit-links,.review-source,.bp-cite,.metric span,.home-flow-scope,.ep-foot) {
+    font-size:var(--wb-small-size) !important;
+    font-weight:400 !important;
+    line-height:1.62 !important;
+  }
+  :where(th,td,button,input,select,textarea,option,label,summary,figcaption,caption,.pill,svg text,svg tspan,svg foreignObject,canvas) {
+    font-family:var(--wb-font-ui) !important;
+  }
+  :where(.metric b) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:clamp(1.65rem,2.7vw,2.48rem) !important;
+    font-weight:680 !important;
+    line-height:1.22 !important;
+  }
+  :where(th,td) {font-size:var(--wb-small-size) !important;line-height:1.62 !important}
+  :where(th) {font-weight:660 !important}
+  :where(td) {font-weight:400 !important}
+  :where(button,.pill) {font-size:var(--wb-small-size) !important;font-weight:620 !important;line-height:1.4 !important}
+  :where(input,select,textarea) {font-size:var(--wb-form-size) !important;line-height:1.45 !important}
+  :where(select) {font-weight:600 !important}
+  :where(label,summary) {font-size:.9rem !important;font-weight:640 !important;line-height:1.55 !important}
+  :where(.ux-nav-search,.layout-options > summary,.compact-related > summary,.edition-nav .compact-group > summary) {
+    font-size:.87rem !important;
+  }
+  :where(code,pre,kbd,samp,#er-input,.md-full-sequence,.md-section-index,.u-topic-id,.coupling-card h3 small,
+    .mfx-raw,.mfx-b1-raw,.no,.result-workflows small,.edition-tag) {font-family:var(--wb-font-mono) !important}
+  :where(.result-category,.kicker,.side-title) {
+    font-family:var(--wb-font-ui) !important;
+    font-size:.78rem !important;
+    font-weight:650 !important;
+    line-height:1.48 !important;
+  }
+  :where(.edition-tag) {font-size:.74rem !important;font-weight:620 !important;line-height:1.4 !important}
+  :where(table,.metric b,.md-chart-scale,.ep-reference dd,svg text,svg tspan) {font-variant-numeric:lining-nums tabular-nums !important}
+  :where(.hero h1) {font-size:clamp(2.1rem,3.7vw,3.5rem) !important;line-height:1.25 !important}
+  :where(.hero .lead) {font-size:1.05rem !important;line-height:1.8 !important}
+}

@@ -1,0 +1,5 @@
+.main-vector-scroll{max-width:100%;overflow-x:auto;margin:18px 0;border:1px solid #d9d1c9;border-radius:4px}
+.main-vector-scroll svg{display:block;width:100%;min-width:1240px;font-family:"Raleway","Noto Sans SC","Microsoft YaHei",sans-serif}
+.main-vector-feature{cursor:pointer}.main-vector-feature:focus rect,.main-vector-feature:focus path{stroke-width:2.2}
+.main-vector-inspector{padding:12px 16px;background:#edf0e8;color:var(--wb-text-black, #000);font-size:13px;line-height:1.8}
+@media print{.main-vector-scroll{overflow:visible}.main-vector-scroll svg{min-width:0}}

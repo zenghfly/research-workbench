@@ -1,0 +1,160 @@
+#sc-view-models :is(.aasa-title-row,.aasa-results-summary,.wbmo-progress,.aasa-jumps) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.4rem .85rem;
+}
+#sc-view-models .aasa-jumps {
+  justify-content:flex-start;
+  gap:.5rem;
+  padding:.35rem 0 .9rem;
+}
+#sc-view-models .aasa-jumps a {pointer-events:auto;white-space:normal;overflow-wrap:anywhere}
+#sc-view-models .aasa-title-row h4 {margin:0;overflow-wrap:anywhere}
+#sc-view-models .aasa-kind {
+  font-size:.8rem;
+  color:var(--gp-muted,var(--glass-muted,inherit));
+  font-weight:550;
+  letter-spacing:.015em;
+}
+#sc-view-models .aasa-results-summary {min-height:2.9rem}
+#sc-view-models :is(.wbmo-status,.aasa-results-summary .sc-status) {flex:1 1 13rem;margin:0}
+#sc-view-models :is(.aasa-results-summary,.wbmo-progress,.wbmo-filters) button[hidden] {display:none!important}
+#sc-view-models .wbmo-progress {min-height:2.6rem}
+#sc-view-models .wbmo-progress button {font-variant-numeric:tabular-nums}
+#sc-view-models .mdx-query[aria-busy=true] button {cursor:progress}
+#sc-view-models :is(#aasa-model-filter,#aasa-prompt-choice),#dv-archive-tool {scroll-margin-block-start:6rem}
+#wb-model-observatory {
+  --wbmo-edge: var(--gp-line, var(--glass-edge, #ccd3d1));
+  --wbmo-muted: var(--gp-muted, var(--glass-muted, #4c5855));
+  min-width: 0;
+  margin-block: 1rem;
+  scroll-margin-block-start: 5rem;
+  overflow-wrap: anywhere;
+}
+#wb-model-observatory .wbmo-kinome {
+  padding-block: .5rem 1.1rem;
+}
+#wb-model-observatory .wbmo-discovery {
+  min-width: 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--wbmo-edge);
+}
+#wb-model-observatory .wbmo-heading,
+#wb-model-observatory .wbmo-filters,
+#wb-model-observatory .mdx-query,
+#wb-model-observatory .mdx-links {
+  display: flex;
+  gap: .55rem .85rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#wb-model-observatory .wbmo-heading {
+  justify-content: space-between;
+}
+#wb-model-observatory .wbmo-filters label {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+#wb-model-observatory .wbmo-filters :is(select,input) {max-width:100%;min-width:0}
+#wb-model-observatory .wbmo-heading h4,
+#wb-model-observatory .wbmo-card h5 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+#wb-model-observatory .wbmo-meta,
+#wb-model-observatory .mdx-status {
+  color: var(--wbmo-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+#wb-model-observatory .wbmo-status {
+  margin-block: .8rem .25rem;
+  font-weight: 600;
+}
+#wb-model-observatory .wbmo-meta {
+  margin-block: .25rem .5rem;
+}
+#wb-model-observatory .wbmo-list {
+  margin-block-start: .7rem;
+}
+#wb-model-observatory .wbmo-card {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--wbmo-edge);
+}
+#wb-model-observatory .wbmo-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .45rem 1rem;
+  margin-block: .75rem;
+}
+#wb-model-observatory .wbmo-fields dt {
+  font-weight: 650;
+}
+#wb-model-observatory .wbmo-fields dd,
+#wb-model-observatory .wbmo-fields ul {
+  margin: 0;
+}
+#wb-model-observatory .wbmo-fields ul,
+#wb-model-observatory .wbmo-report ul {
+  padding-inline-start: 1.2rem;
+}
+#wb-model-observatory .wbmo-ref {
+  padding-block: .25rem;
+}
+#wb-model-observatory .wbmo-ref blockquote {
+  margin: .65rem 0 .3rem;
+  padding-inline-start: .85rem;
+  border-inline-start: 3px solid var(--wbmo-edge);
+  line-height: 1.65;
+}
+#wb-model-observatory summary {
+  width: fit-content;
+  max-width: 100%;
+  padding-block: .35rem;
+  cursor: pointer;
+}
+#wb-model-observatory .mdx-query {
+  align-items: flex-end;
+  margin-block: .9rem;
+}
+#wb-model-observatory .mdx-query input {
+  box-sizing: border-box;
+  padding-inline: .65rem;
+}
+#wb-model-observatory .mdx-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin-block: .65rem;
+}
+#wb-model-observatory .mdx-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+#wb-model-observatory .mdx-table :is(td, th) {
+  text-align: start;
+  vertical-align: top;
+  padding: .5rem .65rem;
+  border-block-end: 1px solid var(--wbmo-edge);
+}
+#wb-model-observatory :is(a, button, input, summary, h3, h5):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 560px) {
+  #wb-model-observatory .wbmo-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+  #wb-model-observatory .wbmo-fields dd + dt {
+    margin-block-start: .5rem;
+  }
+  #wb-model-observatory .mdx-query label,
+  #wb-model-observatory .mdx-query input {
+    max-width: 100%;
+  }
+}

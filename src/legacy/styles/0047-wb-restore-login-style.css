@@ -1,0 +1,295 @@
+
+html[data-ui-locked] body > :not(#workbench-startup) {
+  visibility:hidden !important;
+  opacity:0 !important;
+}
+html[data-ui-locked] {scrollbar-gutter:auto}
+#workbench-startup.wb-startup-login,
+html[data-ui-locked] #workbench-startup.wb-startup-login {
+  place-items:stretch;
+  place-content:stretch;
+  inline-size:100vw;
+  block-size:100dvh;
+  min-block-size:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:0 !important;
+  background:#eee;
+  color:#242428;
+}
+html[data-ui-locked] #workbench-startup.wb-startup-login {display:grid!important;cursor:auto}
+#workbench-startup .wb-login-frame {
+  --wb-login-edge:14px;
+  position:relative;
+  inline-size:100%;
+  block-size:100%;
+  min-block-size:100%;
+}
+#workbench-startup .wb-login-media {
+  position:absolute;
+  inset-inline-start:50%;
+  inset-block-start:50%;
+  transform:translate(-50%,-50%);
+  inline-size:var(--wb-login-video-size,min(100vw,100dvh));
+  aspect-ratio:1;
+}
+#workbench-startup .wb-login-media #login-video {
+  display:block;
+  position:static;
+  inline-size:100%;
+  block-size:100%;
+  aspect-ratio:1;
+  filter:none;
+  object-fit:contain;
+  pointer-events:none;
+  mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent),
+    linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);
+  mask-composite:intersect;
+}
+#workbench-startup.wb-startup-login .login-card {
+  display:grid;
+  box-sizing:border-box;
+  min-inline-size:0;
+  position:absolute;
+  z-index:1;
+  inset-block-end:var(--wb-login-edge);
+  inset-inline-start:50%;
+  transform:translateX(-50%);
+  inline-size:min(clamp(195px,21vw,270px),calc(100% - 2 * var(--wb-login-edge)));
+  --wb-entry-extra:clamp(0px,min(calc(24vw - 260px),calc(50dvh - 370px)),80px);
+  block-size:calc(258px + var(--wb-entry-extra));
+  container-type:inline-size;
+  align-content:space-between;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:30px 18px 18px 44px 28px 38px 32px;
+  overflow:auto;
+  gap:3px;
+  margin:0;
+  padding:calc(15px + var(--wb-entry-extra) * .0625) clamp(12px,1.6vw,18px);
+  border:1px solid rgb(255 255 255 / .96);
+  border-radius:var(--lg-panel-radius,24px);
+  background:linear-gradient(155deg,rgb(255 255 255 / .84),rgb(245 245 249 / .72));
+  color:#242428;
+  box-shadow:0 16px 44px rgb(21 22 31 / .11),inset 0 1px 0 #fff;
+  backdrop-filter:blur(14px);
+}
+#workbench-startup.wb-startup-login h1 {
+  color:inherit;
+  margin:0;
+}
+#workbench-startup.wb-startup-login #login-status {
+  overflow:auto;
+  margin:0;
+  color:#4c4d56;
+  font-size:13px;
+  line-height:18px;
+}
+#workbench-startup.wb-startup-login label {
+  margin:0;
+  font-size:13px;
+  font-weight:600;
+  line-height:18px;
+}
+#workbench-startup.wb-startup-login .login-field {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 48px;
+  align-items:center;
+  min-block-size:44px;
+  box-sizing:border-box;
+  gap:3px;
+  border:1px solid var(--lg-edge,#c7c7ce);
+  border-radius:11px;
+  background:rgb(255 255 255 / .76);
+  padding-inline-end:4px;
+}
+#workbench-startup.wb-startup-login .login-field:focus-within {
+  border-color:#5c5d6b;
+  outline:2px solid rgb(92 93 107 / .24);
+  outline-offset:1px;
+}
+#workbench-startup.wb-startup-login #workbench-password {
+  box-sizing:border-box;
+  min-inline-size:0;
+  block-size:42px;
+  padding:0 10px;
+  background:transparent;
+  border:0;
+  color:#242428;
+}
+@layer workbenchSkin {
+  #workbench-startup.wb-startup-login #workbench-password:focus-visible {outline:none !important}
+}
+@media(forced-colors:active) {
+  #workbench-startup.wb-startup-login .login-field:focus-within {outline-color:Highlight}
+}
+#workbench-startup.wb-startup-login #workbench-password::placeholder {color:#65666f;opacity:1}
+#workbench-startup.wb-startup-login .wb-login-feedback {
+  min-block-size:0;
+  overflow:auto;
+  scrollbar-width:thin;
+}
+#workbench-startup.wb-startup-login :is(#login-error,#login-video-note) {
+  min-block-size:0;
+  margin:0;
+  font-size:12px;
+  line-height:14px;
+  overflow-wrap:anywhere;
+}
+#workbench-startup.wb-startup-login #login-error {color:#8c2f2f}
+#workbench-startup.wb-startup-login #login-video-note {color:#4c4d56}
+#workbench-startup.wb-startup-login :is(#login-reveal,#login-submit,#login-music) {
+  border:1px solid var(--lg-edge,#c7c7ce);
+  border-radius:10px;
+  transition:var(--wb-motion-control-transition);
+}
+#workbench-startup.wb-startup-login :is(#login-reveal,#login-submit,#login-music) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  min-inline-size:0;
+  padding:0 6px;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+#workbench-startup.wb-startup-login #login-reveal {
+  inline-size:100%;
+  block-size:32px;
+  background:transparent;
+  color:#484953;
+  font-size:12px;
+}
+#workbench-startup.wb-startup-login #login-submit {
+  font-weight:650;
+  color:#fff;
+  background:#292a31;
+  font-size:15px;
+}
+#workbench-startup.wb-startup-login #login-submit:not(:disabled):hover {background:#41424d}
+#workbench-startup.wb-startup-login #login-submit:disabled {opacity:.56}
+#workbench-startup.wb-startup-login #login-music {
+  min-inline-size:0;
+  margin:0;
+  color:#464752;
+  background:transparent;
+  font-size:12px;
+}
+#workbench-startup.wb-startup-login :is(#login-reveal,#login-music):hover {background:rgb(255 255 255 / .7)}
+#workbench-startup.wb-startup-login :is(input,button):focus-visible {
+  outline:2px solid #5c5d6b;
+  outline-offset:-2px;
+}
+#workbench-startup .wb-login-frame[data-dock="right"] .login-card {
+  inset-block-start:50%;
+  inset-block-end:auto;
+  inset-inline-start:auto;
+  inset-inline-end:var(--wb-login-edge);
+  transform:translateY(-50%);
+}
+#workbench-startup .wb-login-frame[data-dock="flow"] {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:safe center;
+  gap:.75rem;
+  box-sizing:border-box;
+  block-size:auto;
+  padding:var(--wb-login-edge);
+}
+#workbench-startup .wb-login-frame[data-dock="flow"] :is(.wb-login-media,.login-card) {
+  position:static;
+  transform:none;
+}
+#workbench-startup .wb-login-frame[data-dock="flow"] .login-card {flex:none}
+#workbench-startup .wb-login-frame[data-dock="flow"] .wb-login-media {
+  inline-size:min(100%,100dvh);
+  flex:none;
+}
+#workbench-startup.wb-startup-login .login-card button:active {scale:1}
+@media(orientation:portrait) {
+  #workbench-startup.wb-startup-login .login-card {
+    inline-size:min(270px,calc(100% - 2 * var(--wb-login-edge)));
+    block-size:248px;
+    padding-block:10px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #workbench-startup .wb-login-media {display:none}
+}
+@media(prefers-reduced-transparency:reduce) {
+  #workbench-startup.wb-startup-login .login-card {backdrop-filter:none;background:#fafafa}
+}
+@media(forced-colors:active) {
+  #workbench-startup.wb-startup-login .login-card {border-color:CanvasText;background:Canvas;color:CanvasText}
+  #workbench-startup.wb-startup-login #login-submit {color:ButtonText;background:ButtonFace;border-color:ButtonText}
+}
+#workbench-startup .wb-startup-intro {
+  position:fixed;
+  inset:0;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  padding:clamp(16px,5vw,36px);
+  background:var(--wb-startup-surface);
+  cursor:progress;
+  transition:opacity var(--wb-motion-overlay,255ms) var(--wb-motion-ease,ease-out);
+}
+#workbench-startup[data-startup-phase="login"] .wb-startup-intro {
+  opacity:0;
+  pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  #workbench-startup .wb-startup-intro {transition:none}
+}
+@media (forced-colors:active) {
+  #workbench-startup .wb-startup-intro {background:Canvas}
+}
+#workbench-startup.wb-startup-layer {
+  --wb-entry-sans:"Noto Sans SC","Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+  --wb-entry-serif:"Noto Serif SC","Songti SC",SimSun,serif;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+@layer workbenchTypography {
+  #workbench-startup :is(.wb-startup-card,.login-card) {
+    font-family:var(--wb-entry-sans) !important;
+    font-size:15px !important;
+  }
+  #workbench-startup :is(.wb-startup-card strong,.wb-startup-label,.login-card p,.login-card label,.login-card input,.login-card button) {
+    font-family:var(--wb-entry-sans) !important;
+  }
+  #workbench-startup .wb-startup-card strong {
+    font-size:18px !important;
+    font-weight:600 !important;
+    line-height:25px !important;
+  }
+  #workbench-startup .wb-startup-label {
+    font-size:13px !important;
+    line-height:19px !important;
+  }
+  #workbench-startup #login-title {
+    font-family:var(--wb-entry-serif) !important;
+    font-size:28px !important;
+    font-size:clamp(16px,16cqw,28px) !important;
+    font-weight:500 !important;
+    line-height:30px !important;
+  }
+  #workbench-startup :is(#login-status,label[for="workbench-password"]) {
+    font-size:13px !important;
+    line-height:18px !important;
+  }
+  #workbench-startup #workbench-password {
+    font-size:16px !important;
+    line-height:22px !important;
+  }
+  #workbench-startup #login-submit {
+    font-size:15px !important;
+    font-weight:650 !important;
+    line-height:20px !important;
+  }
+  #workbench-startup :is(#login-reveal,#login-music,#login-error,#login-video-note) {
+    font-size:12px !important;
+    line-height:15px !important;
+  }
+}

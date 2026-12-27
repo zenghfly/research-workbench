@@ -1,0 +1,218 @@
+
+/* Reuse the workbench font roles and common card and control tokens. */
+#protein-viewer {
+  --pv-view:#f2efe9;
+  --pv-active:#ebe5da;
+  --pv-heading:#3d342b;
+}
+#protein-viewer .pv-finder h3,
+#protein-viewer .pv-card > h3 {margin:0 0 .8rem}
+#protein-viewer .wb-section-entries a[href^="#protein-viewer/"]::after {content:"↓"}
+#protein-viewer .pv-muted {margin:.45rem 0;color:var(--wb-muted);font-size:.9em}
+#protein-viewer #pv-target-search {max-width:740px}
+#protein-viewer #pv-protein-choice {min-width:min(100%,25rem);max-width:100%;margin-block:4px}
+#protein-viewer .pv-identity {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.25rem .9rem;
+  margin-block:9px;
+}
+#protein-viewer .pv-identity p {margin:0;overflow-wrap:anywhere}
+#protein-viewer #pv-sequence {
+  padding:9px 11px;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:var(--wb-surface);
+}
+#protein-viewer #pv-sequence summary {cursor:pointer}
+#protein-viewer #pv-fasta {
+  margin:8px 0 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  max-block-size:220px;
+  overflow:auto;
+  font-family:var(--wb-font-mono);
+}
+#protein-viewer .pv-structure-groups {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-block-start:12px;
+}
+#protein-viewer .pv-structure-groups > section {
+  display:block;
+  min-width:0;
+  padding:12px;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:var(--wb-surface);
+}
+#protein-viewer .pv-structure-groups h4 {margin:0 0 .45rem}
+#protein-viewer .pv-structure-groups ul {list-style:none;padding:0;margin:0;display:grid;gap:8px}
+#protein-viewer .pv-structure-groups li {
+  padding:9px;
+  border-radius:var(--wb-radius-control);
+  border:1px solid var(--wb-border);
+  background:#fff;
+  overflow-wrap:anywhere;
+}
+#protein-viewer .pv-structure-groups li small {display:block;color:var(--wb-muted);margin-block:3px 6px}
+#protein-viewer .pv-structure-groups .pv-inline {justify-content:space-between}
+#protein-viewer .pv-more-results {margin-top:8px}
+#protein-viewer .pv-more-results summary {cursor:pointer;padding-block:5px}
+#protein-viewer .pv-loaders {
+  display:grid;
+  grid-template-columns:minmax(12rem,1fr) minmax(12rem,1fr) auto;
+  gap:12px;
+  align-items:end;
+}
+#protein-viewer .pv-field {
+  display:grid;
+  gap:5px;
+  min-inline-size:0;
+  font-weight:650;
+}
+#protein-viewer .pv-inline,
+#protein-viewer .pv-selection-tools,
+#protein-viewer .pv-source-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#protein-viewer .pv-inline input {flex:1; min-inline-size:4rem; width:100%}
+#protein-viewer .pv-field select,
+#protein-viewer .pv-stage-tools select {max-inline-size:100%;min-height:36px}
+#protein-viewer .pv-import,
+#protein-viewer button {
+  min-block-size:36px;
+  padding:5px 10px;
+  border:1px solid var(--wb-control-border);
+  border-radius:var(--wb-radius-control);
+  background:#fff;
+  color:var(--wb-ink);
+  font:inherit;
+  cursor:pointer;
+}
+#protein-viewer button[aria-pressed="true"] {background:var(--pv-active);border-color:#ac9b81}
+#protein-viewer button:disabled {opacity:.55;cursor:default}
+#protein-viewer .pv-import {
+  display:grid;
+  position:relative;
+  align-items:center;
+  justify-items:center;
+  min-block-size:var(--wb-field-size);
+  font-weight:650;
+}
+#protein-viewer .pv-import input {
+  position:absolute;
+  inset:0;
+  inline-size:100%;
+  block-size:100%;
+  opacity:0;
+  cursor:pointer;
+}
+#protein-viewer .pv-import:focus-within {outline:2px solid var(--wb-focus);outline-offset:2px}
+#protein-viewer .pv-status {
+  color:var(--wb-muted);
+  margin:11px 0 13px;
+  min-block-size:1.5em;
+}
+#protein-viewer .pv-status[data-error="true"] {color:#83442b}
+#protein-viewer .pv-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(15rem,27%);
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-panel);
+}
+#protein-viewer .pv-stage {min-inline-size:0; background:var(--pv-view);border-radius:var(--wb-radius-panel) 0 0 var(--wb-radius-panel)}
+#protein-viewer .pv-stage-tools {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  padding:10px 13px;
+  background:#fbfaf7;
+  border-bottom:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-panel) 0 0 0;
+}
+#protein-viewer #pv-reset {margin-inline-start:auto}
+#pv-viewport {
+  position:relative;
+  block-size:clamp(340px,42vw,600px);
+  min-inline-size:0;
+  background:var(--pv-view);
+}
+#pv-viewport canvas {touch-action:none}
+#protein-viewer .pv-loading {
+  position:absolute;
+  inset:0;
+  display:grid;
+  margin:0;
+  padding:1rem;
+  place-items:center;
+  text-align:center;
+  color:var(--wb-muted);
+}
+#protein-viewer :is(.pv-loading,.pv-source-links a)[hidden] {display:none}
+#protein-viewer .pv-viewport-caption {
+  margin:0;
+  padding:8px 13px;
+  border-top:1px solid var(--wb-border);
+  color:var(--wb-muted);
+  background:#fbfaf7;
+  border-radius:0 0 0 var(--wb-radius-panel);
+  font-size:.87em;
+}
+#protein-viewer .pv-inspector {
+  min-inline-size:0;
+  padding:clamp(12px,1.5vw,21px);
+  border-inline-start:1px solid var(--wb-border);
+  background:#fbfaf7;
+  border-radius:0 var(--wb-radius-panel) var(--wb-radius-panel) 0;
+  overflow-wrap:anywhere;
+}
+#protein-viewer .pv-record h3 {
+  margin:0 0 .35rem;
+  color:var(--pv-heading);
+}
+#protein-viewer :is(.pv-meta,.pv-note,.pv-selection p) {font-size:.92em;line-height:1.65}
+#protein-viewer .pv-meta {color:var(--wb-muted);margin:.3rem 0}
+#protein-viewer .pv-note {margin:.45rem 0}
+#protein-viewer .pv-source-links {font-size:.87em;margin:.65rem 0 0}
+#protein-viewer :is(.pv-locate,.pv-selection) {
+  display:grid;
+  gap:.68rem;
+  margin-block-start:.92rem;
+  padding-block-start:.86rem;
+  border-block-start:1px solid var(--wb-border);
+}
+#protein-viewer .pv-selection p {margin:0;color:var(--wb-muted)}
+#protein-viewer .pv-guide ul {padding-inline-start:1.35em}
+#protein-viewer .pv-guide li + li {margin-block-start:.45rem}
+@media(hover:hover) {
+  #protein-viewer :is(button:not(:disabled),.pv-import):hover {background:var(--wb-hover)}
+}
+@media(max-width:1000px) {
+  #protein-viewer .pv-loaders {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #protein-viewer .pv-import {justify-self:start}
+}
+@media(max-width:760px) {
+  #protein-viewer :is(.pv-loaders,.pv-layout,.pv-structure-groups) {grid-template-columns:minmax(0,1fr)}
+  #protein-viewer .pv-layout > * {border-radius:0}
+  #protein-viewer .pv-inspector {border-inline-start:0;border-block-start:1px solid var(--wb-border);border-radius:0 0 var(--wb-radius-panel) var(--wb-radius-panel)}
+  #protein-viewer .pv-stage-tools {border-radius:var(--wb-radius-panel) var(--wb-radius-panel) 0 0}
+  #protein-viewer .pv-viewport-caption {border-radius:0}
+  #pv-viewport {block-size:320px}
+}
+@media(max-width:420px) {
+  #protein-viewer #pv-target-search .pv-inline {
+    align-items:stretch;
+    flex-direction:column;
+  }
+}
+
+
+#pv-results[data-awaiting-choice] > :not(label):not(select) { display: none !important; }

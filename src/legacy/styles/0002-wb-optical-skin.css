@@ -1,0 +1,507 @@
+
+@layer wbOpticalSkin {
+/* Shared LiquidGlass face. The builder supplies the original component's
+   regular/frosted optical stacks and optional SVG rim, once per surface. */
+:root {
+  --glass-paper:rgb(249 249 250);
+  --glass-ink:var(--wb-text-black, #000);
+  --glass-shadow:0 7px 24px rgb(30 31 36 / .075),0 1px 4px rgb(30 31 36 / .08);
+  --glass-edge:inset 0 1px 0 rgb(255 255 255 / .95),inset 0 -1px 0 rgb(85 86 92 / .12);
+  --glass-ease:cubic-bezier(.20,.76,.28,1);
+}
+@media screen {
+  html:not([data-ui-locked]) body.compact-workspace {
+    background-image:radial-gradient(ellipse at 12% 4%,#fff 0%,transparent 41%),radial-gradient(ellipse at 94% 18%,#e9e9ed 0%,transparent 56%) !important;
+    background-color:#f5f5f6 !important;
+    background-attachment:fixed !important;
+  }
+  :is(body.compact-workspace #compact-toolbar,
+body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace #protein-interactions .ppi-chapterbar,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="glass"],
+[data-liquid-glass="frost"]) {
+    --rmu-sat:105;
+    --rmu-bright:1.012;
+    --glass-face:rgb(250 250 251 / .74);
+    color:var(--glass-ink);
+    background:var(--glass-paper) !important;
+    border-color:rgb(66 68 74 / .17) !important;
+    box-shadow:var(--glass-edge),var(--glass-shadow) !important;
+  }
+  :is(body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="frost"]) {--glass-face:rgb(249 249 250 / .85)}
+  @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+    :is(body.compact-workspace #compact-toolbar,
+body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace #protein-interactions .ppi-chapterbar,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="glass"],
+[data-liquid-glass="frost"]) {
+      background:linear-gradient(150deg,rgb(255 255 255 / .34),transparent 48%) var(--glass-face) !important;
+      --rmu-clear-stack:blur(var(--rmu-clear-blur,2px)) saturate(calc(var(--rmu-sat) * 1%)) brightness(var(--rmu-bright));
+      -webkit-backdrop-filter:var(--rmu-clear-stack) !important;
+      backdrop-filter:var(--rmu-clear-stack) var(--rmu-lens,) !important;
+    }
+    :is(body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="frost"],#compact-toolbar .layout-options-list,#compact-toolbar .wb-outline-panel) {
+      --rmu-frost-stack:blur(var(--rmu-frost-blur,14px)) saturate(var(--rmu-frost-sat,170%)) brightness(var(--rmu-bright,1));
+      -webkit-backdrop-filter:var(--rmu-frost-stack) !important;
+      backdrop-filter:var(--rmu-frost-stack) var(--rmu-lens,) !important;
+    }
+  }
+  #workbench-sidebar .edition-nav:has(>.wb-selection-plate) {position:relative;isolation:isolate;}
+  .wb-selection-plate {
+    position:absolute;inset:0 auto auto 0;z-index:-1;pointer-events:none;
+    display:block;border-radius:10px;background:rgb(52 53 60 / .095);
+    box-shadow:inset 0 0 0 1px rgb(45 46 50 / .1);
+  }
+  .wb-selection-plate[hidden] {display:none !important}
+  body.compact-workspace #workbench-sidebar .edition-nav[data-liquid-selection] a[aria-current="page"] {
+    background:transparent !important;box-shadow:none !important;
+  }
+  #compact-toolbar .wb-glass-prefs {
+    display:grid;gap:2px;margin:.3rem 0;padding:.4rem 0 0;border:0;border-block-start:1px solid #d4d4d6;
+  }
+  #compact-toolbar .wb-glass-prefs label {
+    display:flex;align-items:center;gap:10px;min-height:36px;padding:0 .45rem;color:var(--glass-ink);
+    font:inherit;cursor:pointer;
+  }
+  #compact-toolbar .wb-glass-prefs input {
+    appearance:auto;width:1rem;height:1rem;flex:none;margin:0;accent-color:#47484b;
+  }
+  html[data-wb-less-transparency] :is(body.compact-workspace #compact-toolbar,
+body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace #protein-interactions .ppi-chapterbar,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="glass"],
+[data-liquid-glass="frost"]),
+  :is(body.compact-workspace #compact-toolbar,
+body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace #protein-interactions .ppi-chapterbar,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="glass"],
+[data-liquid-glass="frost"]) :is([data-liquid-glass="glass"],[data-liquid-glass="frost"]) {
+    background:var(--glass-paper) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  }
+  html[data-wb-less-motion] :is(#compact-toolbar,#workbench-sidebar,#edition-search-dialog,.ppi-chapterbar,.pv-toolbar),
+  html[data-wb-less-motion] :is(#compact-toolbar,#workbench-sidebar,#edition-search-dialog,.ppi-chapterbar,.pv-stage-tools,.nm-widget,#exogenous-dose-evidence,#ppi-design-engine) *,
+  html[data-wb-less-motion] .nm-widget .cm-modes::before {
+    transition-duration:0s !important;animation-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  :is(body.compact-workspace #compact-toolbar,
+body.compact-workspace #workbench-sidebar,
+body #edition-search-dialog,
+#workbench-startup.wb-startup-login #workbench-login-form.login-card,
+body.compact-workspace main .nm-widget .cm-step-card,
+body.compact-workspace #protein-interactions .ppi-chapterbar,
+body.compact-workspace main .nm-widget .nm-controls,
+body.compact-workspace #exogenous-dose-evidence .ep-controls,
+body.compact-workspace #protein-viewer .pv-stage-tools,
+#edition-search-dialog,
+[data-liquid-glass="glass"],
+[data-liquid-glass="frost"]) {
+    background:Canvas !important;color:CanvasText !important;border-color:GrayText !important;
+    backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important;
+  }
+}
+@media (forced-colors:active){
+  .wb-selection-plate {outline:1px solid Highlight}
+}
+/* The host owns all pane geometry, typography, dock selection and scroll containers. */
+body.compact-workspace,
+#workbench-startup.wb-startup-login {
+  --wb-shell-text:#252629;
+  --wb-shell-muted:#535458;
+  --wb-shell-line:rgba(45,47,54,.17);
+  --wb-shell-inset:rgba(38,39,43,.055);
+  --wb-shell-hot:rgba(38,39,43,.095);
+  --wb-shell-selected:rgba(38,39,43,.12);
+  --wb-shell-menu:#f9f9fa;
+  --wb-shell-focus:#505258;
+}
+
+body.compact-workspace #compact-toolbar {
+  border-radius:22px !important;
+  overflow:visible;
+}
+body.compact-workspace #compact-toolbar :is(.ux-menu,.edition-search,.wb-page-trigger,.layout-options > summary) {
+  color:var(--wb-shell-text) !important;
+  border:1px solid transparent !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body.compact-workspace #compact-toolbar .edition-search {
+  background:var(--wb-shell-inset) !important;
+  border-color:var(--wb-shell-line) !important;
+}
+body.compact-workspace #compact-toolbar :is(.layout-options,.wb-page-outline)[open] > summary {
+  background:var(--wb-shell-selected) !important;
+}
+body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) {
+  --lg-glass:none;
+  background:var(--wb-shell-menu) !important;
+  border:1px solid var(--wb-shell-line) !important;
+  border-radius:18px !important;
+  box-shadow:0 8px 24px rgba(25,25,29,.12) !important;
+}
+body.compact-workspace #workbench-sidebar {
+  border-radius:22px !important;
+}
+body.compact-workspace #workbench-sidebar .ux-nav-search,
+body.compact-workspace #edition-search-dialog .wb-search-field {
+  background:var(--wb-shell-inset) !important;
+  border-color:var(--wb-shell-line) !important;
+  box-shadow:none !important;
+}
+body.compact-workspace #workbench-sidebar .edition-nav a {
+  border-radius:10px !important;
+}
+body.compact-workspace #workbench-sidebar .edition-nav a[aria-current="page"],
+body.compact-workspace #edition-search-dialog :is([data-wb-scope][aria-pressed="true"],.research-search-hit[aria-selected="true"]) {
+  color:var(--wb-shell-text) !important;
+  background:var(--wb-shell-selected) !important;
+  box-shadow:inset 0 0 0 1px var(--wb-shell-line) !important;
+}
+body.compact-workspace #edition-search-dialog {
+  border-radius:24px !important;
+  color:var(--wb-shell-text);
+}
+body.compact-workspace #edition-search-dialog .wb-search-field:focus-within,
+#workbench-startup.wb-startup-login .login-field:focus-within {
+  outline:2px solid var(--wb-shell-focus) !important;
+  outline-offset:1px;
+}
+
+/* Keep the fixed feedback rows and JS docking offsets during login. */
+#workbench-startup.wb-startup-login #workbench-login-form.login-card {
+  color:var(--wb-shell-text);
+  border-radius:22px;
+}
+#workbench-startup.wb-startup-login .login-field {
+  color:var(--wb-shell-text);
+  background:rgba(255,255,255,.72);
+  border-color:var(--wb-shell-line);
+}
+#workbench-startup.wb-startup-login #login-music {
+  background:var(--wb-shell-inset);
+  color:var(--wb-shell-muted);
+}
+@media (hover:hover) and (pointer:fine) {
+  body.compact-workspace #compact-toolbar :is(.ux-menu,.edition-search,.wb-page-trigger,.layout-options > summary):hover,
+  body.compact-workspace #workbench-sidebar .edition-nav a:not([aria-current="page"]):hover {
+    background:var(--wb-shell-hot) !important;
+  }
+}
+@media (max-width:760px) {
+  body.compact-workspace #compact-toolbar {border-radius:18px !important}
+  body.compact-workspace:not(.ux-menu-open) #workbench-sidebar {
+    transform:translateX(calc(-100% - 2 * var(--lg-inset,8px))) !important;
+  }
+  body.compact-workspace.ux-menu-open #workbench-sidebar {transform:none !important}
+}
+@media (pointer:coarse) {
+  body.compact-workspace #workbench-sidebar .edition-nav a {min-block-size:44px !important}
+}
+@media (forced-colors:active) {
+  body.compact-workspace,
+  #workbench-startup.wb-startup-login {
+    --wb-shell-text:CanvasText;
+    --wb-shell-muted:CanvasText;
+    --wb-shell-line:ButtonBorder;
+    --wb-shell-inset:Canvas;
+    --wb-shell-hot:ButtonFace;
+    --wb-shell-selected:ButtonFace;
+    --wb-shell-menu:Canvas;
+    --wb-shell-focus:Highlight;
+  }
+  body.compact-workspace #workbench-sidebar .edition-nav a[aria-current="page"],
+  body.compact-workspace #edition-search-dialog :is([data-wb-scope][aria-pressed="true"],.research-search-hit[aria-selected="true"]) {
+    outline:1px solid Highlight !important;
+    outline-offset:-2px;
+  }
+}
+@media screen {
+  body.compact-workspace main {
+    --wb-tool-ink:#222326;
+    --wb-tool-muted:#515258;
+    --wb-tool-line:rgba(46,47,55,.19);
+    --wb-tool-inset:rgba(46,47,55,.055);
+    --wb-tool-hover:rgba(46,47,55,.085);
+    --wb-tool-active:rgba(46,47,55,.13);
+  }
+
+  /* Each navigation level keeps its own type size, including focus and selection. */
+  body.compact-workspace #protein-interactions .ppi-chapterbar {
+    margin-block-end:1.1rem;
+    padding:.3rem .5rem;
+    border-radius:18px !important;
+    box-sizing:border-box;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar .ppi-views,
+  body.compact-workspace #protein-interactions .ppi-chapterbar #ppi-entries {
+    display:flex;
+    gap:.2rem;
+    align-items:center;
+    flex-wrap:wrap;
+    min-width:0;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar .ppi-views {
+    padding-bottom:.25rem;
+    border-bottom:1px solid var(--wb-tool-line);
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar #ppi-entries {
+    padding:.22rem 0 0;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a,
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a:is([aria-current],:hover,:focus,:active) {
+    min-height:38px;
+    box-sizing:border-box;
+    font-family:var(--wb-font-ui) !important;
+    font-size:.94rem !important;
+    font-weight:600 !important;
+    line-height:1.35 !important;
+    letter-spacing:normal !important;
+    padding:.38rem .72rem !important;
+    color:var(--wb-tool-muted) !important;
+    border:1px solid transparent !important;
+    border-radius:10px !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    transform:none !important;
+    scale:none !important;
+    transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease !important;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar #ppi-entries a,
+  body.compact-workspace #protein-interactions .ppi-chapterbar #ppi-entries a:is([aria-current],:hover,:focus,:active) {
+    min-height:34px;
+    font-size:.855rem !important;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar .ppi-views a[aria-current="page"]::after {
+    content:none;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a[aria-current="page"] {
+    background:var(--wb-tool-active) !important;
+    border-color:var(--wb-tool-line) !important;
+    color:var(--wb-tool-ink) !important;
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar #ppi-entries a[aria-current="page"] {
+    background:var(--wb-tool-inset) !important;
+  }
+
+  /* Material is supplied to toolbar parents by the shared theme. */
+  body.compact-workspace main .nm-widget .nm-controls,
+  body.compact-workspace #exogenous-dose-evidence .ep-controls {
+    padding:.65rem .8rem;
+    gap:.55rem .85rem;
+    border-radius:15px !important;
+  }
+  body.compact-workspace main .nm-widget .nm-controls label,
+  body.compact-workspace #exogenous-dose-evidence .ep-controls label {
+    min-width:0;
+    gap:.28rem;
+    line-height:1.4;
+    color:var(--wb-tool-muted);
+  }
+  body.compact-workspace main .nm-widget :is(.nm-step,.cm-map-tools),
+  body.compact-workspace #wb-curves :is(.wbc-io,.wbc-actions),
+  body.compact-workspace #protein-viewer :is(.pv-stage-tools,.pv-selection-tools) {
+    align-items:center;
+    gap:.4rem;
+  }
+  body.compact-workspace #protein-viewer .pv-stage-tools {
+    padding:.5rem .7rem;
+    border-radius:14px 14px 0 0 !important;
+  }
+  body.compact-workspace #protein-viewer .pv-stage-tools :is(label,#pv-surface-title) {
+    color:var(--wb-tool-muted) !important;
+    line-height:1.4;
+  }
+  body.compact-workspace main .nm-widget :is(.nm-controls,.cm-map-tools,.cm-modes) :is(button,select),
+  body.compact-workspace #exogenous-dose-evidence :is(.ep-tools,.ep-controls) :is(button,select),
+  body.compact-workspace #wb-curves :is(.wbc-actions,.wbc-io) :is(button,.wbc-file),
+  body.compact-workspace #protein-viewer :is(.pv-stage-tools,.pv-selection-tools) :is(button,select),
+  body.compact-workspace #ppi-design-engine :is(.engine-compose-actions,.engine-examples,.engine-target-actions,#ppi-engine-code-box) button {
+    box-sizing:border-box;
+    font-family:var(--wb-font-ui) !important;
+    font-weight:600 !important;
+    font-size:.875rem !important;
+    letter-spacing:normal !important;
+    line-height:1.4 !important;
+    min-height:38px !important;
+    padding:.39rem .66rem !important;
+    transform:none !important;
+    scale:none !important;
+    transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease !important;
+  }
+  body.compact-workspace main .nm-widget .nm-controls select,
+  body.compact-workspace #exogenous-dose-evidence .ep-controls select,
+  body.compact-workspace #protein-viewer .pv-stage-tools select {
+    max-inline-size:100%;
+    padding-inline-end:1.75rem !important;
+    color:var(--wb-tool-ink) !important;
+    background-color:#fff !important;
+    border:1px solid var(--wb-tool-line) !important;
+    border-radius:9px !important;
+    box-shadow:none !important;
+  }
+  body.compact-workspace main .nm-widget .cm-modes {
+    gap:0;
+    border-radius:12px !important;
+  }
+  body.compact-workspace main .nm-widget .cm-modes::before,
+  body.compact-workspace main .nm-widget .cm-modes > button[data-cm-mode] {
+    border-radius:9px !important;
+  }
+  body.compact-workspace main .nm-widget .cm-modes > button[data-cm-mode] {
+    color:var(--wb-tool-muted) !important;
+  }
+  body.compact-workspace main .nm-widget .cm-modes > button[data-cm-mode][aria-pressed="true"] {
+    color:var(--wb-tool-ink) !important;
+  }
+  body.compact-workspace #ppi-design-engine {
+    --engine-paper:#fff;
+    --engine-soft:#f5f5f6;
+    --engine-ink:var(--wb-tool-ink);
+    --engine-muted:var(--wb-tool-muted);
+    --engine-rule:#d8d8dc;
+    --engine-accent:#393a40;
+    --engine-dark:#26272c;
+  }
+  body.compact-workspace #ppi-design-engine #ppi-engine-code-prompt {
+    background:#fff !important;
+    color:var(--wb-tool-ink) !important;
+    border:1px solid var(--wb-tool-line) !important;
+    padding:.8rem .88rem !important;
+    box-shadow:none !important;
+  }
+  body.compact-workspace main .nm-widget .nm-scroll,
+  body.compact-workspace #exogenous-dose-evidence :is(.ep-viewport,.ep-table-scroll),
+  body.compact-workspace #wb-curves .wbc-preview {
+    background-color:#fff !important;
+    color:var(--wb-tool-ink);
+  }
+  body.compact-workspace main .nm-widget :is(.cm-summary,.nm-status,.nm-scroll-note,.cm-legend),
+  body.compact-workspace #exogenous-dose-evidence :is(.ep-foot,.ep-tools p),
+  body.compact-workspace #protein-viewer .pv-viewport-caption {
+    color:var(--wb-tool-muted) !important;
+  }
+  body.compact-workspace :is(#protein-interactions .ppi-chapterbar,main .nm-widget,#exogenous-dose-evidence .ep-controls,#wb-curves .wbc-actions,#protein-viewer .pv-stage-tools) :is(a,button,select):focus-visible {
+    outline:2px solid var(--wb-tool-ink) !important;
+    outline-offset:2px;
+  }
+}
+@media screen and (hover:hover) and (pointer:fine) {
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a:not([aria-current="page"]):hover {
+    color:var(--wb-tool-ink) !important;
+    background:var(--wb-tool-hover) !important;
+  }
+}
+@media screen and (max-width:680px) {
+  body.compact-workspace #protein-interactions .ppi-chapterbar .ppi-views {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a,
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a:is([aria-current],:hover,:focus,:active) {
+    min-height:44px !important;
+    padding-inline:.34rem !important;
+    text-align:center;
+    font-size:.875rem !important;
+  }
+  body.compact-workspace main .nm-widget .nm-controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  body.compact-workspace main .nm-widget .nm-controls .nm-step {grid-column:1/-1}
+  body.compact-workspace #exogenous-dose-evidence .ep-controls {grid-template-columns:minmax(0,1fr)}
+  body.compact-workspace main .nm-widget :is(.nm-controls,.cm-map-tools,.cm-modes) :is(button,select),
+  body.compact-workspace #exogenous-dose-evidence :is(.ep-tools,.ep-controls) :is(button,select),
+  body.compact-workspace #wb-curves :is(.wbc-actions,.wbc-io) :is(button,.wbc-file),
+  body.compact-workspace #protein-viewer :is(.pv-stage-tools,.pv-selection-tools) :is(button,select),
+  body.compact-workspace #ppi-design-engine :is(.engine-compose-actions,.engine-examples,.engine-target-actions,#ppi-engine-code-box) button {
+    min-height:44px !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.compact-workspace #protein-interactions .ppi-chapterbar a,
+  body.compact-workspace main .nm-widget .cm-modes::before {transition:none !important}
+}
+@media (forced-colors:active) {
+  body.compact-workspace main {--wb-tool-ink:CanvasText;--wb-tool-muted:CanvasText;--wb-tool-line:ButtonBorder}
+  body.compact-workspace #protein-interactions .ppi-chapterbar :is(.ppi-views,#ppi-entries) a[aria-current="page"],
+  body.compact-workspace main .nm-widget .cm-modes > button[data-cm-mode][aria-pressed="true"] {
+    outline:1px solid Highlight !important;
+    outline-offset:-3px;
+  }
+}
+body #edition-search-dialog::backdrop {
+  background:rgb(24 27 31 / .26);
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+#edition-search-dialog .wb-search-scroll {
+  min-block-size:0;
+  scroll-padding-block:.4rem;
+}
+#edition-search-dialog #edition-results .research-search-hit[aria-selected="true"] {
+  outline:1px solid currentColor;
+  outline-offset:-2px;
+}
+
+.wb-context-box :is(a,button):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:3px;
+}
+@media (max-width:560px) {
+  #edition-search-dialog .wb-search-scopes {
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    overscroll-behavior-inline:contain;
+  }
+  #edition-search-dialog .wb-search-scopes button { flex:none; }
+}
+@media (forced-colors:active) {
+  #edition-search-dialog #edition-results .research-search-hit[aria-selected="true"] {
+    outline:2px solid Highlight;
+  }
+}
+}

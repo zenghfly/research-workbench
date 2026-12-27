@@ -1,0 +1,9 @@
+
+.coupling-filters{display:flex;align-items:center;flex-wrap:wrap;gap:.85rem;margin:1.1rem 0}
+.coupling-filters label{display:flex;align-items:center;gap:.45rem}
+.coupling-filters select{font:inherit;color:inherit;padding:.4rem .6rem;border:1px solid #a3aeb9;border-radius:.55rem;background:var(--surface,#fff)}
+.coupling-card[hidden]{display:none}
+.coupling-card h3 small{font-size:.7em;color:var(--muted,#566477)}
+.coupling-flow{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}
+.coupling-flow li{padding:.28rem .5rem;border:1px solid #8298ad;border-radius:.45rem}
+.coupling-flow li + li::before{content:"→ ";margin-right:.15rem}

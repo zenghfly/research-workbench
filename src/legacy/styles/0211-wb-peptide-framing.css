@@ -1,0 +1,17 @@
+
+#scientific-goals {scroll-margin-block-start:3rem}
+.wb-peptide-outcomes {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap:.7rem;
+  margin-block:.65rem 1rem;
+}
+.wb-peptide-outcomes > section {
+  min-inline-size:0;
+  padding:var(--wb-box-inset,.8rem);
+  border:1px solid var(--wb-box-edge,#deded9);
+  border-radius:var(--wb-box-radius,12px);
+  background:var(--wb-box-fill,#f5f5f2);
+}
+.wb-peptide-outcomes h4 {margin:0 0 .35rem;color:var(--wb-box-title,#202020)}
+.wb-peptide-outcomes p {margin:0;color:var(--wb-box-ink,#333)}

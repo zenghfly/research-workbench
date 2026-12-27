@@ -1,0 +1,27 @@
+
+#nlrp3-research-update,#onco-research-update,#exogenous-death-evidence {scroll-margin-top:7rem}
+.de-card {min-width:0;color:inherit}
+.de-card .de-lead {margin-bottom:.8rem}
+.de-readout, .de-card .de-fig {color:var(--wb-text-black, #000)}
+.de-card .de-links {display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin:.55rem 0}
+.de-card .de-links a,.de-map-link {text-underline-offset:.2em}
+.de-card [hidden] {display:none!important}
+.de-card .de-controls {display:flex;flex-wrap:wrap;align-items:end;gap:.4rem .8rem;margin:.75rem 0}
+.de-card .de-controls label {display:grid;gap:.22rem;max-width:100%;font-size:.88em}
+.de-card .de-controls select {min-width:0;max-width:100%;padding:.4rem .52rem;font:inherit}
+.de-card .de-list {list-style:none;display:grid;gap:0;margin:0;padding:0}
+.de-card .de-list > li {min-width:0;padding:.7rem .18rem .85rem;border-top:1px solid #d7d7d4;overflow-wrap:anywhere}
+.de-card .de-list h4 {margin:.16rem 0 .25rem}
+.de-card .de-paper {font-size:.89em;line-height:1.45;color:var(--wb-text-black, #000);margin:.25rem 0 .48rem}
+.de-card .de-grade {margin:0;color:#53524f;font-size:.83em;font-weight:650}
+.de-card details > summary {font-weight:620;cursor:pointer;margin:.44rem 0}
+.de-card .de-dl {display:grid;grid-template-columns:minmax(6.8em, .19fr) minmax(0,1fr);column-gap:.85rem;row-gap:.33rem;margin:.6rem 0}
+.de-card .de-dl dt,.de-card .de-dl dd {margin:0;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.de-card .de-dl dt {font-weight:630}
+.de-card p[data-de-count] {font-size:.88em;color:var(--wb-text-black, #000)}
+.nm-widget .cm-summary .de-map-link {margin-inline-start:.85rem;display:inline-block}
+@media(max-width:640px){
+  .de-card .de-dl {grid-template-columns:minmax(0,1fr);row-gap:.22rem}
+  .de-card .de-dl dd {padding-bottom:.23rem}
+}
+

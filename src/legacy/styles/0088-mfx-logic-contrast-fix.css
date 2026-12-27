@@ -1,0 +1,9 @@
+
+#multifactor .mfx-logic-card{background:#fff!important;color:var(--wb-text-black, #000)!important;forced-color-adjust:none;color-scheme:light}
+#multifactor .mfx-logic-card svg{display:block;background:#fff!important;color-scheme:light;forced-color-adjust:none}
+#multifactor .mfx-logic-card svg text{fill:var(--wb-text-black, #000)!important;stroke:none!important;forced-color-adjust:none}
+#multifactor .mfx-logic-card svg rect.logic-node{fill:#f7f6f0!important;stroke:#c9d2c8!important;stroke-width:1.4!important}
+#multifactor .mfx-logic-card svg rect.logic-gate{fill:#e5f0e8!important;stroke:#6f9580!important;stroke-width:1.6!important}
+#multifactor .mfx-logic-card svg rect.logic-output{fill:#eaf2fa!important;stroke:#9eb5c8!important;stroke-width:1.5!important}
+#multifactor .mfx-logic-card svg path.logic-arrow{fill:none!important;stroke:#65776b!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#multifactor .mfx-logic-card svg marker path{fill:none!important;stroke:#65776b!important;stroke-width:1.4!important}

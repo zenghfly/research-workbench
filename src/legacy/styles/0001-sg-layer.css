@@ -1,0 +1,8 @@
+@layer studyGlassVariant;
+:root {
+  --wb-text-black: #000;
+  --font-body: Inter, system-ui, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-numeric: var(--font-mono);
+}

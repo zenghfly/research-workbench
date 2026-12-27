@@ -1,0 +1,7 @@
+#wb-xirang-stage1 { margin-block: 1rem; padding: clamp(.8rem, 2vw, 1.3rem); border: 1px solid #9b9da24d; border-radius: .85rem; }
+#wb-xirang-stage1 label { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; margin-block: .6rem; }
+#wb-xirang-stage1 label[hidden] { display: none; }
+#wb-xirang-stage1 input, #wb-xirang-stage1 select { max-width: 100%; min-width: 0; padding: .4rem; font: inherit; }
+#wb-xirang-stage1 details { margin-block: .8rem; }
+#wb-xirang-stage1 pre { overflow-x: auto; }
+#wb-xirang-stage1 [role="status"] { overflow-wrap: anywhere; }

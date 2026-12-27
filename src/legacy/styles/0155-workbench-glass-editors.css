@@ -1,0 +1,275 @@
+
+/* Work areas have a glass surround. Scientific figures retain their paper and artwork. */
+:is(#source-studio, #figure-composer, #vector-editor, #wb-curves, #wbl-editor, #multifactor, #target-evidence, .re-dialog, .re-bind, .vn-studio, [data-vd-workspace]) {
+  --editor-glass: var(--glass-surface, rgba(255, 255, 255, .78));
+  --editor-solid: var(--glass-solid, #fff);
+  --editor-line: var(--glass-line, rgba(37, 56, 84, .16));
+  --editor-ink: var(--glass-ink, #182538);
+  --editor-muted: var(--glass-muted, #536278);
+  --editor-accent: var(--glass-accent, #0758b2);
+  --editor-tint: #edf3fb;
+  --editor-shadow: var(--glass-shadow, 0 10px 30px rgba(36, 52, 84, .08));
+  --editor-control: color-mix(in srgb, var(--editor-solid) 86%, transparent);
+  --editor-tint: color-mix(in srgb, var(--editor-accent) 9%, var(--editor-solid));
+  color: var(--editor-ink);
+}
+
+:is(#source-studio, .re-dialog, .re-bind) {
+  --re-ink: var(--editor-ink);
+  --re-muted: var(--editor-muted);
+  --re-line: var(--editor-line);
+  --re-paper: var(--editor-glass);
+  --re-accent: var(--editor-accent);
+}
+
+#figure-composer .fc-studio {
+  --fc-ink: var(--editor-ink);
+  --fc-muted: var(--editor-muted);
+  --fc-line: var(--editor-line);
+  --fc-surf: var(--editor-glass);
+}
+
+#vector-editor .vc-studio {
+  --vc-paper: var(--editor-tint);
+  --vc-surface: var(--editor-glass);
+  --vc-ink: var(--editor-ink);
+  --vc-muted: var(--editor-muted);
+  --vc-line: var(--editor-line);
+  --vc-accent: var(--editor-accent);
+  --vc-tint: var(--editor-tint);
+}
+
+#wb-curves {
+  --wbc-ink: var(--editor-ink);
+  --wbc-muted: var(--editor-muted);
+  --wbc-line: var(--editor-line);
+  --wbc-accent: var(--editor-accent);
+}
+
+#wbl-editor {
+  --wbl-ink: var(--editor-ink);
+  --wbl-muted: var(--editor-muted);
+  --wbl-line: var(--editor-line);
+  --wbl-bg: var(--editor-glass);
+  --wbl-blue: var(--editor-accent);
+}
+
+.vn-studio {
+  --vn-ink: var(--editor-ink);
+  --vn-muted: var(--editor-muted);
+  --vn-line: var(--editor-line);
+  --vn-accent: var(--editor-accent);
+}
+
+#target-evidence {
+  --te-paper: var(--editor-glass);
+  --te-surface: var(--editor-tint);
+  --te-line: var(--editor-line);
+  --te-ink: var(--editor-ink);
+  --te-muted: var(--editor-muted);
+  --te-accent: var(--editor-accent);
+  --te-accent-deep: var(--editor-accent);
+}
+
+:is(
+  #source-studio :is(.re-toolbar, .re-card, .re-empty),
+  #figure-composer :is(.fc-tools, .fc-card, .fc-paper),
+  #vector-editor :is(.vc-toolbar, .vc-palette, .vc-card, .vc-figure),
+  #multifactor :is(.mfx-logic-overview, .mfx-b1-card),
+  #target-evidence :is(.te-card, #target-protein),
+  #wb-curves, #wbl-editor, .re-dialog
+) {
+  background: var(--editor-glass);
+  border: 1px solid var(--editor-line);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), var(--editor-shadow);
+}
+
+.re-dialog {
+  background: var(--editor-solid);
+  border-radius: 24px;
+  max-height: 88dvh;
+}
+
+.re-dialog::backdrop {
+  background: rgb(30 43 63 / .32);
+}
+
+@supports ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  :is(#source-studio .re-toolbar, #figure-composer .fc-tools, #vector-editor .vc-toolbar) {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+
+  .re-dialog::backdrop {
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+}
+
+:is(#vector-editor .vc-strand-fields, #wbl-editor .wbl-rows, #wbl-editor figure, [data-vd-workspace] :is(.vd-mark, .vd-stats > div), .vn-studio .vn-form-wrap, #vd-editor-context) {
+  background: var(--editor-glass, var(--glass-surface, #fff));
+  border: 1px solid var(--editor-line, var(--glass-line, #dce3ee));
+  border-radius: 14px;
+}
+
+:is(#vector-editor .vc-canvas-tools, #vector-editor .vc-figure figcaption, #vector-editor .vc-selection-bar) {
+  background: var(--editor-tint);
+  border-color: var(--editor-line);
+}
+
+:is(#source-studio .re-image-host, #figure-composer #fc-stage, #wb-curves .wbc-preview, #vector-editor .vc-canvas, #vector-editor #vp-page) {
+  background: #fff;
+  border-color: var(--editor-line);
+}
+
+:is(#source-studio .re-image-host, #figure-composer #fc-stage, #wb-curves .wbc-preview, #vector-editor #vp-page) {
+  border-radius: 12px;
+}
+
+#figure-composer #fc-stage,
+#vector-editor #vp-page svg.vp-paper {
+  box-shadow: 0 2px 12px rgb(34 52 82 / .12);
+}
+
+#vector-editor #vp-page {
+  background: var(--editor-tint);
+}
+
+:is([data-vd-workspace] .vd-nav, #vector-editor .vc-audit-nav) {
+  padding: 4px;
+  background: var(--editor-tint);
+  border-color: var(--editor-line);
+  border-radius: 12px;
+}
+
+[data-vd-workspace] .vd-nav button[aria-selected="true"] {
+  background: var(--editor-solid);
+  border-color: var(--editor-line);
+  border-radius: 9px;
+  color: var(--editor-accent);
+  box-shadow: 0 1px 4px rgb(34 52 82 / .12);
+}
+
+[data-vd-workspace] .vd-caption {
+  color: var(--editor-ink);
+  background: var(--editor-tint);
+  border-color: var(--editor-accent);
+  border-radius: 0 12px 12px 0;
+}
+
+:is(
+  #source-studio :is(input:not([type="file"]), select, textarea, button, .re-more > summary),
+  .re-dialog :is(input, select, button),
+  .re-bind button,
+  #figure-composer .fc-studio :is(input, select, textarea, button),
+  #vector-editor .vc-studio :is(input:not([type="checkbox"], [type="file"], [type="color"]), select, textarea, button),
+  #wb-curves :is(input:not([type="file"]), select, textarea, button, .wbc-file),
+  #wbl-editor :is(input, select, button),
+  #target-evidence :is(input, select, button),
+  .vn-studio :is(input:not([type="file"]), select, textarea, button),
+  [data-vd-workspace] :is(.vd-actions button, .vd-mark select)
+) {
+  background: var(--editor-control, var(--editor-solid));
+  border-color: var(--editor-line);
+  border-radius: 10px;
+  color: var(--editor-ink);
+  accent-color: var(--editor-accent);
+}
+
+:is(
+  #source-studio #re-new,
+  #source-studio #re-draw[aria-pressed="true"],
+  .re-dialog .re-apply,
+  #figure-composer .fc-studio button.fc-primary,
+  #vector-editor .vc-studio button.vc-primary,
+  #wb-curves button.wbc-primary,
+  #target-evidence button.te-primary,
+  .vn-studio button.vn-primary
+) {
+  background: var(--editor-accent);
+  border-color: var(--editor-accent);
+  color: #fff;
+}
+
+:is(
+  #source-studio #re-new,
+  #source-studio #re-draw[aria-pressed="true"],
+  .re-dialog .re-apply,
+  #figure-composer .fc-studio button.fc-primary,
+  #vector-editor .vc-studio button.vc-primary,
+  #wb-curves button.wbc-primary,
+  #target-evidence button.te-primary,
+  .vn-studio button.vn-primary
+):hover:not(:disabled) {
+  background: var(--editor-accent);
+  color: #fff;
+  box-shadow: inset 0 0 0 2rem rgb(255 255 255 / .08);
+}
+
+#vector-editor .vc-studio button[aria-pressed="true"]:not(.vc-primary),
+#wbl-editor tbody tr.wbl-active,
+#vector-editor #vc-audit-table tr[data-selected="true"] {
+  background: var(--editor-tint);
+  border-color: var(--editor-accent);
+  color: var(--editor-ink);
+}
+
+#vector-editor .vc-studio .vc-swatches button:hover:not(:disabled) {
+  background: var(--vc-swatch, var(--editor-control));
+}
+
+:is(#vector-editor #vc-audit-table th, #target-evidence table thead) {
+  background: var(--editor-tint);
+  color: var(--editor-ink);
+}
+
+#target-evidence table tbody tr:nth-child(even),
+#target-evidence [data-te-logic] {
+  background: var(--editor-tint);
+}
+
+:is(#source-studio, .re-dialog, #figure-composer, #vector-editor, #wb-curves, #wbl-editor, #target-evidence, .vn-studio, [data-vd-workspace])
+  :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 2px;
+}
+
+/* Replace older panel colors without modifying diagram artwork or dimensions. */
+#multifactor .mfx-logic-card {
+  background: var(--editor-glass) !important;
+  border: 1px solid var(--editor-line) !important;
+  border-radius: 18px !important;
+  padding: clamp(12px, 2.4vw, 24px) !important;
+  color: var(--editor-ink) !important;
+}
+
+#multifactor .mfx-logic-card svg {
+  border-radius: 12px;
+}
+
+#multifactor :is(.mfx-logic-head h3, .mfx-logic-card h4, .mfx-logic-foot strong, .mfx-b1-subcard h4, .mfx-b1-metrics strong) {
+  color: var(--editor-ink);
+}
+
+#multifactor :is(.mfx-logic-head p, .mfx-logic-kind, .mfx-logic-note, .mfx-logic-foot, .mfx-b1-card > p, .mfx-b1-subcard ul, .mfx-b1-metrics span) {
+  color: var(--editor-muted);
+}
+
+#multifactor :is(.mfx-b1-metrics > div, .mfx-b1-subcard, .mfx-b1-raw, .mfx-raw, .mfx-formula, .mfx-node) {
+  background: var(--editor-tint);
+  border-color: var(--editor-line);
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  :is(#source-studio, #figure-composer, #vector-editor, #wb-curves, #wbl-editor, #multifactor, #target-evidence, .re-dialog, .re-bind, .vn-studio, [data-vd-workspace]) {
+    --editor-glass: var(--editor-solid);
+    --editor-control: var(--editor-solid);
+  }
+  :is(#source-studio .re-toolbar, #figure-composer .fc-tools, #vector-editor .vc-toolbar),
+  .re-dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

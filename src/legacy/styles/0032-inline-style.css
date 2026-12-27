@@ -1,0 +1,11 @@
+.scientific-panel {scroll-margin-top:90px}
+.scientific-scroll {overflow-x:auto;max-width:100%;min-width:0;border:1px solid #dce3e9;border-radius:8px;margin:16px 0}
+.scientific-scroll svg {display:block;width:100%;font-family:"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif}
+.scientific-node {cursor:pointer}
+.scientific-node:hover rect,.scientific-node:focus rect {stroke-width:2.5}
+.scientific-inspector {padding:16px;background:#eef4f5;border-left:3px solid #205f69;font-size:14px;line-height:1.8}
+.scientific-gallery-card {margin-bottom:16px;min-width:0}
+.scientific-gallery-card>summary {cursor:pointer;font-weight:600;font-size:16px}
+.scientific-gallery-card[hidden] {display:none}
+.scientific-gallery-card .scientific-panel {margin-top:16px;border:0;padding:0}
+@media print {.scientific-scroll{overflow:visible}.scientific-scroll svg{min-width:0!important}}

@@ -1,0 +1,15 @@
+#wb-portable-draft label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+#wb-portable-draft input:not([type=file]), #wb-portable-draft select { min-width: 0; max-width: 100%; padding: .42rem .65rem; font: inherit; }
+#wb-portable-draft .wb-draft-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+#wb-portable-draft .wb-draft-preview fieldset { min-width: 0; margin-block: .7rem; border: 1px solid var(--wpp-edge); border-radius: .6rem; padding: .65rem .85rem; }
+#wb-portable-draft .wb-draft-preview :is(p,legend,pre) { overflow-wrap: anywhere; }
+#wb-portable-draft .wb-draft-preview pre { white-space: pre-wrap; max-height: 12rem; overflow: auto; }
+#wb-portable-draft .wb-draft-preview button { margin-inline-end: .5rem; }
+#wb-portable-draft :is(button,input)[hidden],button.wb-draft-badge[hidden] { display: none !important; }
+#compact-toolbar button.wb-draft-badge { color: #683f12; background: #fff3d9; border: 1px solid #c6a770; border-radius: 1.25rem; padding: .35rem .65rem; font-size: .8rem; white-space: nowrap; }
+@media (max-width: 740px) {
+  #compact-toolbar button.wb-draft-badge { position: absolute; inset-inline-end: .6rem; inset-block-start: calc(100% + .25rem); }
+}
+@media (forced-colors: active) {
+  #compact-toolbar button.wb-draft-badge { color: ButtonText; border-color: ButtonText; background: Canvas; }
+}

@@ -1,0 +1,114 @@
+
+.adcy7-overview {scroll-margin-top:calc(var(--layout-toolbar,56px) + 15px);min-width:0}
+.adcy7-overview .adcy7-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  border:1px solid #dce5df;background:#dce5df;border-radius:13px;overflow:hidden;margin:.7rem 0;
+}
+.adcy7-overview .adcy7-grid > div {padding:.8rem .95rem;background:#f5f9f6;min-width:0}
+.adcy7-overview .adcy7-grid h4 {margin:0 0 .4rem;color:var(--wb-text-black, #000)}
+.adcy7-overview .adcy7-grid p {margin:0 0 .4rem;color:var(--wb-text-black, #000)}
+.adcy7-overview :is(.adcy7-grid a,.adcy7-source) {font-size:.87rem}
+.adcy7-overview .adcy7-source {color:var(--wb-text-black, #000)}
+.adcy7-overview .adcy7-link {display:inline-block;margin:.28rem 0}
+#exogenous-dose-evidence .ep-input-fact {
+  display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.12rem .8rem;
+  align-items:baseline;margin:.2rem 0 .75rem;padding:.7rem .84rem;
+  border:1px solid #e5d3c0;border-radius:11px;background:#fbf5ed;color:#4e392d;
+}
+#exogenous-dose-evidence .ep-input-fact b {font-size:.83rem;color:#6d4b35}
+#exogenous-dose-evidence .ep-input-fact strong {font-weight:700;overflow-wrap:anywhere}
+#exogenous-dose-evidence .ep-input-fact p {grid-column:2;margin:0;font-size:.87rem;line-height:1.53}
+#exogenous-dose-evidence .ep-input-fact[data-type="group"] {background:#f4f6f4;border-color:#d9e1d9;color:var(--wb-text-black, #000)}
+#exogenous-dose-evidence .ep-input-fact[data-type="group"] b {color:var(--wb-text-black, #000)}
+#exogenous-dose-evidence .ep-pill {max-width:100%;flex:0 1 auto;overflow-wrap:anywhere}
+#exogenous-dose-evidence .ep-editor-note {margin:.4rem 0 0;color:var(--wb-text-black, #000);font-size:.85rem}
+@media(max-width:760px) {
+  .adcy7-overview .adcy7-grid {grid-template-columns:1fr}
+  #exogenous-dose-evidence .ep-input-fact {grid-template-columns:1fr}
+  #exogenous-dose-evidence .ep-input-fact p {grid-column:1}
+}
+
+#exogenous-dose-evidence {
+  --ep-ink:var(--wb-text-black, #000);
+  --ep-quiet:var(--wb-text-black, #000);
+  --ep-line:#e0e4e0;
+  --ep-panel:#f7f9f6;
+  min-width:0;
+  scroll-margin-top:calc(var(--layout-toolbar,56px) + 15px);
+}
+#exogenous-dose-evidence .ep-head h3 {margin:0 0 .4rem}
+#exogenous-dose-evidence .ep-head p {margin:.3rem 0 1rem;color:var(--ep-quiet)}
+#exogenous-dose-evidence .ep-objective {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  border:1px solid var(--ep-line);background:var(--ep-line);border-radius:14px;overflow:hidden;
+}
+#exogenous-dose-evidence .ep-objective > div {background:#fafbf9;padding:.9rem 1rem}
+#exogenous-dose-evidence .ep-objective h4,
+#exogenous-dose-evidence .ep-reference h4 {margin:0 0 .35rem;color:var(--ep-ink)}
+#exogenous-dose-evidence .ep-objective p {margin:0;color:var(--ep-quiet);font-size:.88rem;line-height:1.64}
+#exogenous-dose-evidence .ep-controls {
+  display:grid;gap:.7rem;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);margin:1.05rem 0 .75rem;
+}
+#exogenous-dose-evidence :is(.ep-controls,.ep-details form)>label {display:grid;min-width:0;gap:.28rem;font-size:.85rem;color:var(--ep-quiet)}
+#exogenous-dose-evidence :is(select,input) {
+  width:100%;min-width:0;min-height:39px;padding:.44rem .7rem;border:1px solid #cdd5cf;
+  background:#fdfefd;color:var(--ep-ink);border-radius:9px;
+}
+#exogenous-dose-evidence .ep-selection {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 15px;padding:.2rem 0 .65rem}
+#exogenous-dose-evidence .ep-selection p {margin:.13rem 0 0;font-size:.85rem;color:var(--ep-quiet)}
+#exogenous-dose-evidence .ep-pill {
+  flex:none;background:#edf3ef;padding:.27rem .65rem;border:1px solid #d6e0d7;
+  color:var(--wb-text-black, #000);border-radius:999px;font-size:.79rem;font-weight:680;
+}
+#exogenous-dose-evidence .ep-pill[data-kind="limited"] {background:#f6f2e9;color:#645239;border-color:#e1d6c2}
+#exogenous-dose-evidence .ep-summary {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.28fr);
+  gap:1px;margin:0 0 .85rem;border:1px solid var(--ep-line);border-radius:12px;
+  background:var(--ep-line);overflow:hidden;
+}
+#exogenous-dose-evidence .ep-summary > div {padding:.72rem .84rem;background:#fafbf9;min-width:0}
+#exogenous-dose-evidence .ep-summary > div:last-child {background:#edf5f1}
+#exogenous-dose-evidence .ep-summary h4 {font-size:.93rem;margin:0 0 .24rem;color:var(--wb-text-black, #000)}
+#exogenous-dose-evidence .ep-summary p {margin:0;color:var(--wb-text-black, #000);font-size:.87rem;line-height:1.6;overflow-wrap:anywhere}
+#exogenous-dose-evidence .ep-viewport {
+  overflow:auto;overscroll-behavior-inline:contain;border-radius:15px;background:#fbfcfa;
+  border:1px solid #dce4de;scrollbar-color:#a9bcb6 #eef2ee;
+}
+#exogenous-dose-evidence .ep-viewport > svg {
+  display:block;width:100%;min-width:920px;max-width:none!important;height:auto;
+}
+#exogenous-dose-evidence .ep-tools {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;padding:.48rem 0 .75rem}
+#exogenous-dose-evidence .ep-tools > div, #exogenous-dose-evidence .ep-links {display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+#exogenous-dose-evidence :is(.ep-tools p,.ep-foot) {font-size:.82rem;margin:0;color:var(--ep-quiet)}
+#exogenous-dose-evidence :is(.ep-tools,.ep-links) a {color:var(--wb-text-black, #000);text-underline-offset:3px}
+#exogenous-dose-evidence :is(button, summary, a, select, input, [tabindex]):focus-visible {outline:2px solid #456771;outline-offset:2px}
+#exogenous-dose-evidence .ep-details {margin:.5rem 0;background:#f9fbf8;border:1px solid var(--ep-line);border-radius:11px;padding:.55rem .75rem}
+#exogenous-dose-evidence .ep-details > summary {cursor:pointer}
+#exogenous-dose-evidence .ep-details form {
+  padding:.65rem 0 .2rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .8rem;
+}
+#exogenous-dose-evidence .ep-details form > button {justify-self:start}
+#exogenous-dose-evidence .ep-reference {
+  margin:1rem 0;background:var(--ep-panel);padding:.85rem 1rem;border:1px solid var(--ep-line);border-radius:13px;
+}
+#exogenous-dose-evidence .ep-reference > p {margin:.15rem 0 .7rem;font-size:.86rem;color:var(--ep-quiet)}
+#exogenous-dose-evidence .ep-reference dl {margin:.4rem 0 .8rem;display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.3rem .5rem}
+#exogenous-dose-evidence .ep-reference dt {font-weight:650;color:var(--wb-text-black, #000)}
+#exogenous-dose-evidence .ep-reference dd {margin:0;overflow-wrap:anywhere}
+#exogenous-dose-evidence .ep-links a {display:inline-flex;align-items:center;padding:.4rem .65rem;background:#fff;border:1px solid #d5e1da;border-radius:8px}
+#exogenous-dose-evidence .ep-table-scroll {overflow:auto;overscroll-behavior-inline:contain;margin:.45rem 0 0}
+#exogenous-dose-evidence .ep-table-scroll table {min-width:640px;margin:0}
+#exogenous-dose-evidence table:has([data-ep-table]) {min-width:940px}
+#exogenous-dose-evidence .ep-alleles {margin:1rem 0;padding:.9rem 1rem;border:1px solid #e4dbe9;border-radius:13px;background:#faf8fc}
+#exogenous-dose-evidence .ep-alleles h4 {margin:0 0 .35rem;color:#493d54}
+#exogenous-dose-evidence .ep-alleles p {font-size:.88rem;color:#55515b}
+#exogenous-dose-evidence .ep-alleles tbody th {white-space:nowrap}
+#exogenous-dose-evidence .ep-foot {margin-top:.9rem}
+@media(max-width:760px) {
+  #exogenous-dose-evidence .ep-objective {grid-template-columns:1fr}
+  #exogenous-dose-evidence .ep-summary {grid-template-columns:1fr}
+  #exogenous-dose-evidence .ep-controls {grid-template-columns:1fr}
+  #exogenous-dose-evidence .ep-viewport > svg {min-width:1020px}
+  #exogenous-dose-evidence .ep-reference dl {grid-template-columns:1fr;gap:.14rem}
+  #exogenous-dose-evidence .ep-reference dd {margin-bottom:.28rem}
+}

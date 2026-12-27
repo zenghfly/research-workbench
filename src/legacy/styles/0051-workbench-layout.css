@@ -1,0 +1,275 @@
+:root {
+  --layout-header: 64px;
+  --layout-toolbar: 58px;
+  --layout-gutter: clamp(22px, 3vw, 56px);
+}
+
+html {
+  scroll-padding-block-start: calc(var(--layout-header) + var(--layout-toolbar) + 14px);
+}
+
+body .edition-top-inner {
+  height: var(--layout-header);
+  padding-inline: clamp(14px, 2vw, 30px);
+}
+
+body .edition-shell {
+  grid-template-columns: 228px minmax(0, 1fr) !important;
+}
+
+body.ux-focus .edition-shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body .edition-side {
+  top: var(--layout-header) !important;
+  height: calc(100dvh - var(--layout-header)) !important;
+  max-height: calc(100dvh - var(--layout-header)) !important;
+  padding: 0 14px 18px !important;
+}
+
+body .ux-nav-search {
+  position: sticky;
+  top: 14px;
+  z-index: 1;
+  margin: 14px 0 8px;
+  box-shadow: 0 -7px 0 7px var(--edition-sidebar);
+}
+
+body .edition-nav .ux-group { margin-bottom: 12px; }
+body .edition-nav .side-title { margin: 18px 8px 7px !important; }
+body .edition-nav a {
+  position: relative;
+  min-height: 35px !important;
+  padding: 6px 8px 6px 34px !important;
+  gap: 0;
+}
+body .edition-nav a svg {
+  position: absolute;
+  inset-inline-start: 11px;
+  width: 14px;
+  height: 14px;
+}
+
+body .edition-shell > main {
+  width: 100%;
+  max-width: 1320px !important;
+  margin-inline: auto;
+  padding: 0 var(--layout-gutter) 84px !important;
+}
+
+body .ux-toolbar {
+  position: sticky;
+  top: var(--layout-header);
+  min-height: var(--layout-toolbar);
+  margin: 0;
+  padding: 9px 0;
+  justify-content: end;
+  flex-wrap: nowrap;
+  background: var(--research-paper);
+  border-bottom-color: var(--research-line);
+}
+body .ux-toolbar > strong { display: none; }
+body .ux-toolbar > select {
+  width: clamp(164px, 20vw, 250px);
+  margin: 0;
+}
+body .ux-toolbar .edition-crumb {
+  margin: 0 auto 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+body .edition-crumb .edition-mode { display: none; }
+body .layout-options { position: relative; margin: 0; }
+body .layout-options > summary,
+body .layout-options[open] > summary {
+  display: list-item;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--research-line);
+  border-radius: 8px;
+  background: var(--research-surface);
+  color: var(--research-ink);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.layout-options-list {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 6px);
+  display: grid;
+  min-width: 164px;
+  padding: 7px;
+  gap: 5px;
+  border: 1px solid var(--research-line);
+  border-radius: 9px;
+  background: var(--research-surface);
+  box-shadow: 0 8px 22px rgb(54 59 60 / 12%);
+}
+.layout-options-list > button {
+  color: var(--research-ink);
+  text-align: start;
+  background: var(--research-surface);
+}
+
+body .result-page-head {
+  margin: 0 0 20px;
+  padding: clamp(18px, 2vw, 30px) 0 18px;
+}
+body .result-page-head h2 {
+  margin: 5px 0 8px;
+  line-height: 1.32 !important;
+}
+body .result-page-head > p { margin: 0; }
+body .result-related {
+  margin-top: 12px;
+  gap: 6px 8px;
+}
+.result-related a:hover { text-decoration: underline; }
+body main :is([id], h2, h3, h4, details) { scroll-margin-block-start: 8px; }
+
+body main > section[data-panel] > .card,
+body main > section[data-panel] > .review-section,
+body main > section[data-panel] > .rs26-card { margin-block: 0 16px !important; }
+body main > section[data-panel] > details.card:not([open]),
+body main > section[data-panel] > .layout-disclosure:not([open]) {
+  padding: 0 14px !important;
+}
+body main > section[data-panel] > details.card > summary,
+body main > section[data-panel] > .layout-disclosure > summary {
+  line-height: 1.5;
+  padding: 12px 5px;
+}
+.layout-disclosure {
+  padding: 0 14px 14px;
+  margin: 0 0 16px;
+  border: 1px solid var(--research-line);
+  background: var(--research-surface);
+}
+.layout-disclosure > :last-child { margin-bottom: 0 !important; }
+body .layout-disclosure .hero {
+  min-height: auto;
+  padding-block: 20px;
+}
+
+.layout-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+body .layout-home-grid > .result-purpose {
+  margin: 0;
+  padding: 20px 22px;
+}
+.layout-home-grid h3 { margin: 0 0 8px; }
+body .layout-home-grid p { margin: 0 0 8px; }
+body .layout-home-grid .result-chain { margin: 12px 0; gap: 5px; }
+body .layout-home-grid .result-chain > span { padding: 5px 8px; }
+body .layout-home-index {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--research-line);
+  border-radius: 14px;
+  background: var(--research-surface);
+}
+body .layout-home-index .result-workflows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+body .layout-home-index .result-workflows > a {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.layout-home-index .result-workflows > a:hover {
+  border-color: var(--research-line-strong);
+  background: var(--research-paper);
+}
+.layout-home-index .result-workflows small { display: none; }
+html body #home .layout-home-index .result-workflows b {
+  margin: 0 0 4px;
+  white-space: normal;
+}
+
+.layout-table-scroll {
+  max-height: min(66dvh, 700px);
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.layout-table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.layout-table-label {
+  color: var(--research-muted);
+  font-size: .86rem;
+  margin: 0 0 4px;
+}
+body #response-audit .metrics { margin-block: 0 16px; }
+body #response-audit .metric { margin: 0 !important; padding: 14px 16px !important; }
+body .research-toolbar { align-items: center; align-content: start; gap: 8px; }
+body :is(.research-toolbar,.layout-options) :is(button,select,input) { margin-block: 0; }
+body #quantitative-results {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+body #quantitative-results .quantitative-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 16px !important;
+}
+body #quantitative-results .quantitative-card .research-link-list { margin-top: auto; padding-top: 8px; }
+.result-end { margin-block: 16px 0; }
+
+@media (max-width: 1100px) {
+  body .edition-shell { grid-template-columns: 206px minmax(0, 1fr) !important; }
+  body.ux-focus .edition-shell { grid-template-columns: minmax(0, 1fr) !important; }
+  .layout-home-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+  :root { --layout-header: 56px; --layout-toolbar: 51px; --layout-gutter: 14px; }
+  body .edition-top-inner { padding-inline: 10px; }
+  body.ux-menu-open .ux-shade { inset-block-start: var(--layout-header); }
+  body .edition-side { width: min(278px, 87vw) !important; }
+  body .ux-toolbar .edition-crumb { display: none; }
+  body .ux-toolbar > select { flex: 1; width: auto; max-width: none !important; }
+  body .result-page-head { padding-block: 15px 12px; margin-bottom: 14px; }
+  .layout-home-grid { gap: 10px; }
+  body .layout-home-grid > .result-purpose,
+  .layout-home-index { padding: 14px; }
+  body .layout-home-index { order: -1; }
+  body #response-audit .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body #response-audit .metric { padding: 8px 12px !important; }
+  body .layout-audit-filters > label {
+    display: grid;
+    gap: 3px;
+    flex: 1 1 calc(50% - 4px);
+  }
+  body .layout-audit-filters > label:first-child { flex-basis: 100%; }
+  body .layout-audit-filters :is(input,select) { width: 100%; min-width: 0; }
+  body .research-toolbar > input:not([type=checkbox]):not([type=radio]) { flex: 1 1 100%; width: 100%; }
+  body .research-toolbar > select { flex: 1 1 120px; min-width: 0; }
+  #evidence-resources .er-controls > label,
+  #evidence-resources #er-file { width: 100%; max-width: 100%; min-width: 0; }
+  body #workbench-music-controls { right: 57px !important; max-width: calc(100vw - 71px); }
+  .ux-backtop { right: 10px; bottom: 12px; width: 38px; height: 38px; }
+}
+
+@media print {
+  body .edition-shell > main { width: 100%; max-width: none !important; padding: 0 !important; }
+  .layout-table-scroll { max-height: none; overflow: visible; }
+  .layout-table-scroll th { position: static; }
+  .layout-table-label { display: none; }
+}

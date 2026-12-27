@@ -1,0 +1,13 @@
+{
+  "release": {
+    "schema": "workbench.release/v1",
+    "schema_version": 1,
+    "version": "1.7.0",
+    "released_at": "2026-12-15T15:23:56Z",
+    "notes": "更新液态玻璃导航、搜索浮层与磨砂概览，保留黑色文字。修复左栏滚动、专注阅读、紧凑排版与中文输入，支持内嵌专题全局搜索和焦点返回。",
+    "source_sha256": "d0d3ea8fe6b2efd1e7bee456e3aa149ca33da56dfc678e5ff5d2b240308a4a8a"
+  },
+  "artifact_sha256": "01901cee9f91670f85b2094ef763f539ef4d5f8247555f5e257e45883c71331a",
+  "bytes": 166984787,
+  "source_files_sha256": "eefca83a7cc4ec3b189f5d07983fc61fd52d24c89d715e889a3ce742853272e5"
+}

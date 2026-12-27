@@ -1,0 +1,626 @@
+
+/* Reuse the app's .card, forms and data tables for new content. Use .primary
+   for the one main action in a view. Diagram fills belong to the data. */
+@layer workbenchSkin {
+  :root {
+    --wb-surface:#fdfdfa;
+    --wb-raised:#fff;
+    --wb-fill:#f6f6f3;
+    --wb-hover:#eeefeb;
+    --wb-ink:var(--wb-text-black, #000);
+    --wb-muted:var(--wb-text-black, #000);
+    --wb-border:#dce0db;
+    --wb-control-border:#cfd5d0;
+    --wb-focus:#4c6258;
+    --wb-primary:#333b37;
+    --wb-primary-hover:#252e29;
+    --wb-radius-panel:14px;
+    --wb-radius-control:9px;
+    --wb-panel-inset:clamp(14px,2.1vw,25px);
+    --wb-panel-gap:clamp(13px,1.65vw,20px);
+    --wb-row-block:.63rem;
+    --wb-row-inline:.78rem;
+    --wb-field-size:40px;
+  }
+  :where(body.ux-compact) {--wb-panel-inset:clamp(11px,1.5vw,18px);--wb-panel-gap:12px;--wb-row-block:.44rem}
+  :where(body.compact-workspace) main > section[data-panel] > :is(.card,.te-card,.sc-surface,.review-section,.workbook-inset,.media-card) {
+    background:var(--wb-raised) !important;
+    border-color:var(--wb-border) !important;
+    border-radius:var(--wb-radius-panel) !important;
+    box-shadow:none !important;
+    padding:var(--wb-panel-inset) !important;
+    margin-block-end:var(--wb-panel-gap) !important;
+  }
+  :where(body.compact-workspace) main > section[data-panel] > :is(.subtle,.result-purpose) {
+    background:var(--wb-surface) !important;
+  }
+  :where(body.compact-workspace) main :is(.re-toolbar,.re-card,.re-empty,.fc-tools,.fc-card,
+    .vc-toolbar,.vc-palette,.vc-card,.wbc-panel,.sc-record,.sc-surface) {
+    background:var(--wb-raised) !important;
+    border-color:var(--wb-border) !important;
+    border-radius:var(--wb-radius-panel) !important;
+    box-shadow:none !important;
+  }
+  :where(body.compact-workspace) main > section[data-panel] > iframe[data-module] {
+    border-color:var(--wb-border) !important;
+    border-radius:var(--wb-radius-panel) !important;
+    background:var(--wb-surface) !important;
+  }
+  :where(html:has(> head > #workbench-module-prepaint)) body {
+    background:var(--wb-fill) !important;
+    color:var(--wb-ink) !important;
+  }
+  :where(html:has(> head > #workbench-module-prepaint)) main :where(.card,.panel,.file-card,.category-card,.metric) {
+    background:var(--wb-raised) !important;
+    border-color:var(--wb-border) !important;
+    border-radius:var(--wb-radius-panel) !important;
+    box-shadow:none !important;
+  }
+  :where(main,.edition-dialog,.re-dialog) :where(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file],[type=hidden],[type=image]),select,textarea) {
+    min-width:0;
+    color:var(--wb-ink);
+    border-color:var(--wb-control-border) !important;
+    border-radius:var(--wb-radius-control) !important;
+  }
+  :where(main) :where(input:is([type=search],[type=text],[type=url],[type=email],[type=number],:not([type])),select) {
+    min-block-size:var(--wb-field-size);
+    background-color:var(--wb-raised) !important;
+  }
+  :where(main) :where(button:not([role=switch],[role=tab],.vc-swatches button,.icon-button)) {border-radius:var(--wb-radius-control) !important}
+  :where(main) :where(button,a):is(.primary,.te-primary,.wbc-primary,.vc-primary,.fc-primary,.re-primary,.sc-primary,#re-new):not([disabled],[aria-disabled=true]) {
+    background:var(--wb-primary) !important;
+    color:#fff !important;
+    border-color:var(--wb-primary) !important;
+    box-shadow:none !important;
+  }
+  @media (hover:hover) {
+    :where(main) :where(button,a):is(.primary,.te-primary,.wbc-primary,.vc-primary,.fc-primary,.re-primary,.sc-primary,#re-new):not([disabled],[aria-disabled=true]):hover {
+      background:var(--wb-primary-hover) !important;
+    }
+  }
+  :where(body) :where(button,a,summary,input,select,textarea,[tabindex]):not(svg,svg *):focus-visible {
+    outline:2px solid var(--wb-focus) !important;
+    outline-offset:2px;
+  }
+  :where(main) :where(th,td) {
+    padding-block:var(--wb-row-block) !important;
+    padding-inline:var(--wb-row-inline) !important;
+    border-bottom-color:var(--wb-border) !important;
+  }
+  :where(main) :where(thead th) {
+    background:var(--wb-fill) !important;
+    color:var(--wb-ink) !important;
+  }
+  :where(main) :where(tr):hover > :where(td) {background-color:var(--wb-surface)}
+  :where(main) :where(.ux-table-wrap,.table-wrap,.ep-table-scroll,.nm-scroll) {scrollbar-color:#aab2ac #f3f4f0;scrollbar-width:thin}
+  @media (max-width:760px) {
+    :root {--wb-row-block:.54rem;--wb-row-inline:.62rem}
+    #recent-literature .ux-table-wrap > table {min-inline-size:620px}
+  }
+  @media (forced-colors:active) {
+    :where(body) :where(button,a,summary,input,select,textarea,[tabindex]):not(svg,svg *):focus-visible {outline-color:Highlight !important}
+  }
+  @media print {
+    :where(html:has(> head > #workbench-module-prepaint)) body {background:#fff !important}
+    :where(main) :where(thead th) {background:#fff !important;color:#000 !important}
+  }
+}
+
+/* The shell uses the existing type roles and the shared card and control tokens. */
+@layer workbenchSkin {
+  :root {
+    --wb-surface:#faf9f6;
+    --wb-fill:#f4f3ef;
+    --wb-hover:#efede8;
+    --wb-border:#dedbd3;
+    --wb-control-border:#d8d5cc;
+    --wb-ink:var(--wb-text-black, #000);
+    --wb-muted:var(--wb-text-black, #000);
+    --wb-focus:#575f57;
+    --wb-primary:#343831;
+    --wb-primary-hover:#282c26;
+    --wb-radius-panel:16px;
+    --wb-polish-shadow:0 1px 2px #26271e09,0 6px 20px #26271e06;
+    --wb-polish-glass:rgb(253 252 249 / .86);
+  }
+  body.compact-workspace {
+    background:
+      radial-gradient(ellipse 73% 440px at 100% 0%,#efede7 0%,#f7f6f2 63%,transparent 100%),
+      #f8f7f4 !important;
+  }
+  body.compact-workspace #workbench-sidebar {
+    background:linear-gradient(156deg,#fcfbf8 0%,#f1efea 80%) !important;
+    border-inline-end-color:#dedbd4 !important;
+  }
+  body.compact-workspace #workbench-sidebar .edition-brand {padding:5px 4px 8px}
+  body.compact-workspace #workbench-sidebar .edition-symbol {
+    border-color:#dad6cd;
+    box-shadow:0 0 0 3px #fff9,0 3px 7px #28272014;
+  }
+  body.compact-workspace #workbench-sidebar .ux-nav-search {
+    background:rgb(255 255 255 / .87) !important;
+    border-color:#dfdcd4;
+    box-shadow:0 1px 2px #3432290a;
+  }
+  body.compact-workspace .edition-nav a[aria-current="page"] {
+    background:#fff !important;
+    border-color:#d9d6ce !important;
+    box-shadow:0 2px 5px #26251b13 !important;
+  }
+  body.compact-workspace .edition-nav a:not([aria-current="page"]):hover,
+  body.compact-workspace .edition-nav .compact-group > summary:hover {background:#eae7e0 !important}
+  body.compact-workspace #compact-toolbar {
+    background:var(--wb-polish-glass) !important;
+    border-bottom-color:#dad7cebc !important;
+    box-shadow:0 1px 8px #2a272010;
+  }
+  body.compact-workspace #compact-toolbar .edition-search {
+    background:#fff !important;
+    border-color:#dedbd3 !important;
+    box-shadow:0 1px 2px #221f1810,inset 0 1px 0 #fff;
+  }
+  body.compact-workspace #compact-toolbar .edition-search:hover {background:var(--wb-fill) !important}
+  body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) {
+    background:#fdfcf9 !important;
+    border-color:#dfdcd4 !important;
+    box-shadow:0 12px 32px #28271d22,0 2px 6px #28271d12;
+  }
+  body.compact-workspace main > section[data-panel]:not(#home) > .result-page-head {
+    margin-block:clamp(16px,2.4vw,31px) clamp(14px,1.7vw,24px) !important;
+    padding:clamp(16px,2.4vw,29px) clamp(16px,2.6vw,32px) !important;
+    background:linear-gradient(126deg,#fff 0%,#fdfcf9 69%,#f7f5ef 100%) !important;
+    border:1px solid var(--wb-border) !important;
+    border-radius:calc(var(--wb-radius-panel) + 3px) !important;
+    box-shadow:var(--wb-polish-shadow);
+  }
+  body.compact-workspace main > section[data-panel] > .result-page-head .result-category {
+    color:#66665d;
+  }
+  body.compact-workspace main .wb-section-entries a {
+    background:rgba(255,255,255,.78);
+    border-color:#dedbd3;
+    color:var(--wb-text-black, #000) !important;
+  }
+  body.compact-workspace main .wb-section-entries a:first-child {
+    background:#f1eee7 !important;
+    border-color:#dcd7cc !important;
+  }
+  body.compact-workspace main .wb-section-entries a:hover {background:#e9e7df !important;border-color:#d1cdc1 !important}
+  body.compact-workspace main > section[data-panel] > :is(.card,.te-card,.sc-surface,.review-section,.workbook-inset,.media-card):not(.subtle,.result-purpose) {
+    box-shadow:var(--wb-polish-shadow) !important;
+  }
+  body.compact-workspace main :is(.re-toolbar,.fc-tools,.vc-toolbar,.wbc-panel,.sc-record) {
+    box-shadow:var(--wb-polish-shadow) !important;
+  }
+  body.compact-workspace #edition-search-dialog {
+    background:#fdfcf9 !important;
+    border-color:#ece9e1 !important;
+    box-shadow:0 24px 74px #28251c47,0 6px 22px #28251c28 !important;
+  }
+  body.compact-workspace #edition-search-dialog :is([data-wb-scope][aria-pressed="true"],.research-search-hit[aria-selected="true"]) {
+    background:#eae7df !important;
+    border-color:#d7d3c8 !important;
+  }
+  :where(html:has(> head > #workbench-module-prepaint)) main :where(.card,.panel,.file-card,.category-card,.metric) {
+    box-shadow:var(--wb-polish-shadow) !important;
+  }
+  @media(max-width:760px) {
+    body.compact-workspace main > section[data-panel]:not(#home) > .result-page-head {
+      margin-block:12px 14px !important;
+      padding:15px 14px !important;
+      border-radius:var(--wb-radius-panel) !important;
+    }
+    body.compact-workspace main .wb-section-entries a {max-width:100%}
+  }
+  @media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+    body.compact-workspace #compact-toolbar {
+      background:#fbfaf7 !important;
+      backdrop-filter:none !important;
+      -webkit-backdrop-filter:none !important;
+    }
+  }
+  @media print {
+    body.compact-workspace,
+    body.compact-workspace main > section[data-panel]:not(#home) > .result-page-head {background:#fff !important}
+    body.compact-workspace main > section[data-panel] > :is(.card,.te-card,.sc-surface,.review-section,.workbook-inset,.media-card,.result-page-head) {
+      box-shadow:none !important;
+    }
+  }
+}
+
+/* Keep the research landing page aligned with the compact workspace shell. */
+html body #home {
+  --home-ink:#292925;
+  --home-muted:#575753;
+  --home-line:#e2e0d9;
+  --home-paper:#fffefa;
+  --home-wash:#f6f5f1;
+  --home-hover:#eeece6;
+  --home-accent:#625744;
+  --home-focus:#615845;
+}
+
+html body.compact-workspace main > section#home > .result-page-head {
+  margin-block:clamp(12px,2vw,25px) 19px;
+  padding:clamp(21px,3vw,38px) var(--wb-panel-inset) clamp(16px,2.1vw,27px);
+  border:1px solid var(--home-line);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 92% 0%,#ebe9df 0%,transparent 47%),linear-gradient(120deg,#fffefa,#f8f7f3);
+  box-shadow:0 2px 3px #30332908,inset 0 1px #ffffffb0;
+}
+html body #home > .result-page-head > .result-category {
+  display:inline-flex;
+  align-items:center;
+  gap:.55rem;
+  color:var(--home-accent);
+}
+html body #home > .result-page-head > .result-category::before {
+  content:"";
+  width:1.05rem;
+  height:1px;
+  background:#8e8068;
+}
+html body.compact-workspace main > section#home > .result-page-head h2 {
+  margin-block:.42rem .55rem;
+  color:var(--home-ink);
+}
+html body.compact-workspace main > section#home > .result-page-head > p {
+  max-width:68ch;
+  color:var(--home-muted);
+}
+html body.compact-workspace #home > .result-page-head .compact-related { margin-top:.75rem; }
+html body.compact-workspace main > #home .result-page-head .compact-related > summary {
+  padding:.33rem .5rem;
+  border:1px solid #e0ddd3;
+  border-radius:8px;
+  background:#ffffff8c;
+  color:#494942;
+}
+html body.compact-workspace #home > .result-page-head .compact-related > summary:hover { background:#fff; }
+html body.compact-workspace #home > .result-page-head .compact-related .result-related a {
+  border-color:#e1dfd6;
+  background:#fffdf9;
+}
+html body.compact-workspace #home > .result-page-head .compact-related .result-related a:hover { background:var(--home-hover); }
+
+html body #home .home-research-flow {
+  margin-block:0 var(--wb-panel-gap);
+  padding:var(--wb-panel-inset);
+  border-color:var(--home-line);
+  border-radius:16px;
+  background:var(--home-paper);
+  box-shadow:0 2px 3px #30332907;
+}
+html body #home .home-research-flow > header { margin-bottom:clamp(14px,1.5vw,20px); }
+html body #home .home-research-flow > header h3 { margin-bottom:.3rem; color:var(--home-ink); }
+html body #home .home-research-flow > header p { color:var(--home-muted); }
+html body #home .home-flow-steps { gap:12px; }
+html body #home .home-flow-steps > li {
+  padding:.9rem .84rem .72rem;
+  border-color:#e7e5dd;
+  border-radius:12px;
+  background:linear-gradient(174deg,#f8f7f4,#fcfbf8);
+  box-shadow:inset 0 1px #ffffffb3;
+}
+html body #home .home-flow-steps > li:nth-child(2) {
+  border-color:#dcd8cd;
+  background:linear-gradient(174deg,#f1efe8,#faf9f5);
+}
+html body #home .home-flow-steps h4 { margin:0 0 .28rem; color:var(--home-ink); }
+html body #home .home-flow-steps .home-flow-scope {
+  margin:0 0 .38rem;
+  padding-bottom:.5rem;
+  border-bottom:1px solid #e4e0d7;
+  color:var(--home-muted);
+}
+html body #home .home-flow-steps ul { gap:.15rem; }
+html body #home .home-flow-steps a {
+  min-height:34px;
+  padding:.31rem .5rem;
+  border-radius:8px;
+  color:var(--wb-text-black, #000);
+  transition:var(--wb-motion-control-transition);
+}
+html body #home .home-flow-steps a::after { color:#726a59; transition:transform var(--wb-motion-feedback) var(--wb-motion-ease); }
+html body #home .home-flow-steps a:hover {
+  border-color:#dedbd1;
+  background:#fffefa;
+}
+html body #home .home-flow-steps a:hover::after { transform:translateX(2px) rotate(45deg); }
+html body #home .home-flow-steps a:focus-visible,
+html body #home .home-flow-related a:focus-visible,
+html body #home .home-references a:focus-visible,
+html body #home .home-references > summary:focus-visible {
+  outline:2px solid var(--home-focus);
+  outline-offset:2px;
+}
+html body #home .home-flow-related { gap:.25rem .65rem; margin:1rem 0 0; }
+html body #home .home-flow-related a {
+  padding:.33rem .56rem;
+  border:1px solid var(--home-line);
+  border-radius:8px;
+  background:#faf9f6;
+  color:#494942;
+  text-decoration:none;
+}
+html body #home .home-flow-related a:hover { background:var(--home-hover); }
+
+html body.compact-workspace main > #home > .result-purpose {
+  padding:var(--wb-panel-inset);
+  border:1px solid var(--home-line);
+  background:var(--home-paper);
+}
+html body #home .result-purpose > h3:first-child { margin-top:0; }
+html body #home .result-purpose .result-chain > span {
+  border-color:#e4dfd2;
+  background:var(--home-wash);
+  color:#3f3d35;
+}
+
+html body #home .home-references {
+  margin-block:clamp(16px,2vw,24px);
+  padding:.65rem var(--wb-panel-inset);
+  border:1px solid var(--home-line);
+  background:var(--home-paper);
+}
+html body #home .home-references > summary {
+  padding:.45rem 0;
+  color:#454239;
+}
+html body #home .home-references[open] > summary {
+  padding-bottom:.72rem;
+  border-bottom:1px solid var(--home-line);
+}
+html body #home .home-reference-catalog { gap:.75rem; margin:.8rem 0 1rem; }
+html body #home .home-reference-catalog section {
+  padding:.75rem .85rem;
+  border-color:var(--home-line);
+  background:#f9f8f4;
+}
+html body #home .home-reference-catalog a { padding:.18rem .22rem; border-radius:6px; color:#48463e; }
+html body #home .home-reference-catalog a:hover { background:#efede6; }
+
+@container workbench-home (min-width:720px) {
+  html body #home .home-flow-steps { gap:24px; }
+  html body #home .home-flow-steps > li + li::before {
+    top:1.35rem;
+    right:calc(100% + 10px);
+    border-color:#958878;
+  }
+  html body #home .home-flow-steps .home-flow-scope { min-block-size:calc(1lh + .5rem + 1px); }
+}
+
+@media (max-width:760px) {
+  html body.compact-workspace main > section#home > .result-page-head { margin-block:12px 14px; border-radius:14px; }
+  html body #home .home-flow-steps a { min-height:40px; }
+  html body #home .home-flow-related a { display:inline-flex; align-items:center; min-height:38px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html body #home .home-flow-steps a,
+  html body #home .home-flow-steps a::after { transition:none; }
+}
+
+/* Use the shared surface and type roles in the local evidence views. */
+body.compact-workspace :is(
+  #adcy7-evidence, #exogenous-dose-evidence, #tm-variants, #onco-research-update,
+  #recent-original-studies, #exogenous-death-evidence,
+  #retrieval-followup, #recent-literature
+) {
+  --evidence-paper:#fdfcf9;
+  --evidence-wash:#f6f4ef;
+  --evidence-selected:#eeebe3;
+  --evidence-ink:var(--wb-ink,#282a27);
+  --evidence-muted:var(--wb-muted,#5d6059);
+  --evidence-edge:var(--wb-border,#dedbd3);
+  --evidence-link:#584d40;
+  --evidence-inset:clamp(.78rem,1.6vw,1.12rem);
+}
+
+body.compact-workspace :is(#adcy7-evidence,#exogenous-dose-evidence) :is(.adcy7-grid,.ep-objective,.ep-summary) {
+  background:var(--evidence-edge);
+  border-color:var(--evidence-edge);
+  border-radius:var(--wb-radius-panel,16px);
+}
+body.compact-workspace :is(#adcy7-evidence,#exogenous-dose-evidence) :is(.adcy7-grid,.ep-objective,.ep-summary) > div {
+  padding:var(--evidence-inset);
+  background:var(--evidence-paper);
+}
+body.compact-workspace #adcy7-evidence .adcy7-grid {
+  margin-block:.9rem;
+}
+body.compact-workspace #adcy7-evidence .adcy7-grid p {
+  margin-block:0 .52rem;
+  line-height:1.65;
+}
+body.compact-workspace #adcy7-evidence .adcy7-source {
+  margin-block:.85rem .4rem;
+  color:var(--evidence-muted);
+}
+body.compact-workspace #adcy7-evidence .adcy7-link {
+  margin-block:.25rem 0;
+}
+body.compact-workspace :is(#adcy7-evidence,#exogenous-dose-evidence) :is(.adcy7-grid,.ep-objective,.ep-summary,.ep-reference,.ep-alleles) h4 {
+  color:var(--evidence-ink);
+}
+body.compact-workspace :is(#adcy7-evidence,#exogenous-dose-evidence) :is(.adcy7-grid,.ep-summary,.ep-alleles) p {
+  color:var(--evidence-muted);
+}
+
+body.compact-workspace #exogenous-dose-evidence {
+  --ep-ink:var(--evidence-ink);
+  --ep-quiet:var(--evidence-muted);
+  --ep-line:var(--evidence-edge);
+  --ep-panel:var(--evidence-paper);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-summary > div:last-child {
+  background:var(--evidence-selected);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-selection {
+  padding-block:.38rem .7rem;
+}
+body.compact-workspace #exogenous-dose-evidence .ep-pill {
+  background:var(--evidence-wash);
+  border-color:var(--evidence-edge);
+  color:var(--evidence-link);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-pill[data-kind="limited"] {
+  background:#f3ebe0;
+  border-color:#dfd2c0;
+  color:#634c37;
+}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact {
+  padding:var(--evidence-inset);
+  border-color:#e2d6c8;
+  background:#f6f0e7;
+  color:#4d4136;
+}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact[data-type="group"] {
+  border-color:var(--evidence-edge);
+  background:var(--evidence-wash);
+  color:var(--evidence-ink);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-input-fact b {
+  color:var(--evidence-link);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-viewport {
+  border-color:var(--evidence-edge);
+  scrollbar-color:#a9a49a #f0eee8;
+}
+body.compact-workspace #exogenous-dose-evidence :is(.ep-details,.ep-alleles) {
+  background:var(--evidence-wash);
+  border-color:var(--evidence-edge);
+}
+body.compact-workspace #exogenous-dose-evidence :is(.ep-reference,.ep-alleles) {
+  padding:var(--evidence-inset);
+  border-radius:var(--wb-radius-panel,16px);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-reference dl {
+  padding-block:.65rem;
+  border-block:1px solid var(--evidence-edge);
+}
+body.compact-workspace #exogenous-dose-evidence .ep-reference dt {
+  color:var(--evidence-ink);
+}
+
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-list {
+  gap:.7rem;
+  margin-block:.75rem 1rem;
+}
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-list > li {
+  padding:var(--evidence-inset);
+  background:var(--evidence-paper);
+  border:1px solid var(--evidence-edge);
+  border-radius:var(--wb-radius-panel,16px);
+}
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-list > li > details {
+  padding:.12rem .64rem;
+  border-radius:var(--wb-radius-control,9px);
+  background:var(--evidence-wash);
+}
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-list .de-links {
+  margin-block:.74rem 0;
+}
+body.compact-workspace #exogenous-death-evidence [data-de-method] {
+  padding:var(--evidence-inset);
+  background:var(--evidence-wash);
+  border:1px solid var(--evidence-edge);
+  border-radius:var(--wb-radius-panel,16px);
+}
+body.compact-workspace #retrieval-followup .gr-list > .gr-row {
+  padding:var(--evidence-inset);
+  background:var(--evidence-paper);
+  border:1px solid var(--evidence-edge);
+  border-radius:var(--wb-radius-panel,16px);
+  margin-block:.6rem;
+}
+body.compact-workspace #recent-original-studies .rs-topics {
+  gap:.6rem;
+}
+body.compact-workspace #recent-original-studies .rs-group {
+  padding:var(--evidence-inset);
+  background:var(--evidence-paper);
+  border-color:var(--evidence-edge);
+  border-radius:var(--wb-radius-panel,16px);
+}
+body.compact-workspace #recent-original-studies .rs-group[open] {
+  background:var(--evidence-wash);
+}
+body.compact-workspace #recent-original-studies .rs-study {
+  border-top-color:var(--evidence-edge);
+}
+
+body.compact-workspace :is(#tm-variants,#recent-literature) :is(.ux-table-wrap,.table-wrap),
+body.compact-workspace #exogenous-dose-evidence .ep-table-scroll {
+  border-radius:var(--wb-radius-control,9px);
+  scrollbar-color:#a9a49a #f0eee8;
+}
+body.compact-workspace :is(#tm-variants,#recent-literature) :is(th,td) {
+  vertical-align:top;
+}
+body.compact-workspace #recent-literature table caption {
+  margin-block:.25rem .4rem;
+  color:var(--evidence-muted);
+}
+body.compact-workspace #recent-literature td small {
+  color:var(--evidence-muted);
+}
+
+/* Source actions keep their existing labels and distinguish original and related material. */
+body.compact-workspace #adcy7-evidence :is(.adcy7-grid a,.adcy7-link),
+body.compact-workspace #exogenous-dose-evidence :is(.ep-tools a,.ep-links a),
+body.compact-workspace :is(#tm-variants,#recent-literature) td a,
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-links a,
+body.compact-workspace #recent-original-studies .rs-links a,
+body.compact-workspace #retrieval-followup .gr-links a {
+  color:var(--evidence-link);
+  text-decoration-thickness:1px;
+  text-underline-offset:.19em;
+}
+body.compact-workspace #adcy7-evidence .adcy7-link,
+body.compact-workspace #exogenous-dose-evidence .ep-links a,
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-links a,
+body.compact-workspace #recent-original-studies .rs-links a,
+body.compact-workspace #retrieval-followup .gr-links a {
+  display:inline-flex;
+  align-items:center;
+  min-block-size:32px;
+  max-inline-size:100%;
+  padding:.33rem .64rem;
+  border:1px solid var(--evidence-edge);
+  border-radius:var(--wb-radius-control,9px);
+  background:#fff;
+  line-height:1.38;
+  overflow-wrap:anywhere;
+}
+body.compact-workspace #adcy7-evidence .adcy7-link,
+body.compact-workspace #exogenous-dose-evidence .ep-links a:first-child,
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-links a[data-de-source] {
+  background:var(--evidence-selected);
+}
+body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-links,
+body.compact-workspace #recent-original-studies .rs-links,
+body.compact-workspace #retrieval-followup .gr-links {
+  gap:.4rem .5rem;
+}
+
+@media (hover:hover) {
+  body.compact-workspace #adcy7-evidence .adcy7-link:hover,
+  body.compact-workspace #exogenous-dose-evidence .ep-links a:hover,
+  body.compact-workspace :is(#onco-research-update,#exogenous-death-evidence) .de-links a:hover,
+  body.compact-workspace #recent-original-studies .rs-links a:hover,
+  body.compact-workspace #retrieval-followup .gr-links a:hover {
+    background:var(--wb-hover,#efede8);
+    text-decoration-line:underline;
+  }
+}
+@media print {
+  body.compact-workspace :is(
+    #adcy7-evidence, #exogenous-dose-evidence, #tm-variants, #onco-research-update,
+    #recent-original-studies, #exogenous-death-evidence,
+    #retrieval-followup, #recent-literature
+  ) {
+    --evidence-paper:#fff;
+    --evidence-wash:#fff;
+    --evidence-selected:#fff;
+  }
+}

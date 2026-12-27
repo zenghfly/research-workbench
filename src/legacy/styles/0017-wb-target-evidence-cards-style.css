@@ -1,0 +1,121 @@
+
+.tc-evidence-card {
+  --tc-signal:#edf1f4;
+  --tc-border:#cbd6dd;
+  --tc-tone:#405566;
+}
+.tc-evidence-card > header {margin-bottom:1rem}
+.tc-evidence-card > header h3 {margin:0 0 .45rem}
+.tc-evidence-card > header p {margin:.25rem 0;color:var(--wb-muted)}
+.tc-evidence-card :is(.tc-heading,.tc-group h5) {margin:.9rem 0 .5rem}
+.tc-evidence-card .tc-heading {
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+  font-size:1.07rem;
+}
+.tc-evidence-card .tc-heading span {color:var(--wb-muted);font-size:.82em}
+.tc-evidence-card .tc-input {
+  display:inline-flex;
+  gap:.55rem;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:.3rem 0 .65rem;
+  padding:.56rem .75rem;
+  background:#f4eee5;
+  border:1px solid #ddcfbc;
+  border-radius:var(--wb-radius-control);
+}
+.tc-evidence-card .tc-input span {color:#6d5642;font-size:.89em}
+.tc-evidence-card .tc-zone {
+  padding:clamp(.65rem,1.5vw,1rem);
+  border:1px solid var(--tc-border);
+  border-radius:var(--wb-radius-panel);
+  background:var(--tc-signal);
+}
+.tc-evidence-card .tc-zone-title {margin:0 0 .65rem;color:var(--tc-tone);font-weight:650}
+.tc-evidence-card .tc-group {
+  min-width:0;
+  padding:.7rem;
+  border:1px solid var(--tc-border);
+  border-radius:var(--wb-radius-control);
+  background:#fff;
+}
+.tc-evidence-card .tc-group + .tc-group {margin-top:.65rem}
+.tc-evidence-card .tc-group h5 {margin:0 0 .55rem;font-size:.93rem;color:var(--tc-tone)}
+.tc-evidence-card :is(.tc-flow,.tc-domain-scroll,.tc-table-scroll) {
+  max-width:100%;
+  overflow:auto;
+  scrollbar-width:thin;
+}
+.tc-evidence-card .tc-flow-list,
+.tc-evidence-card .tc-domains {
+  display:grid;
+  align-items:stretch;
+  gap:.6rem;
+  min-width:510px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.tc-evidence-card .tc-flow-list {grid-template-columns:repeat(var(--tc-columns),minmax(0,1fr))}
+.tc-evidence-card .tc-node {
+  padding:.64rem .78rem;
+  border:1px solid #ccd7df;
+  border-radius:var(--wb-radius-control);
+  background:#f4f6f8;
+  overflow-wrap:anywhere;
+}
+.tc-evidence-card .tc-node + .tc-node {position:relative;margin-left:1em}
+.tc-evidence-card .tc-node + .tc-node strong::before {
+  position:absolute;
+  left:-1.35em;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--tc-tone);
+  content:"→";
+}
+.tc-evidence-card .tc-node small {display:block;color:var(--tc-tone);margin-bottom:.24rem}
+.tc-evidence-card .tc-node strong {display:block}
+.tc-evidence-card .tc-parallel .tc-node + .tc-node {margin-left:0}
+.tc-evidence-card .tc-parallel .tc-node + .tc-node strong::before {content:none}
+.tc-evidence-card .tc-swipe {display:none;margin:.2rem 0 .55rem;color:var(--wb-muted);font-size:.86em}
+.tc-evidence-card .tc-table-scroll {border:1px solid var(--wb-border);border-radius:var(--wb-radius-control)}
+.tc-evidence-card .tc-table-scroll table {width:100%;min-width:670px;margin:0;border-collapse:collapse}
+.tc-evidence-card .tc-table-scroll :is(td,th) {vertical-align:top;text-align:left}
+.tc-evidence-card .tc-table-scroll td:last-child {min-width:8.3rem}
+.tc-evidence-card .tc-structure {
+  margin-top:.55rem;
+  padding:.75rem;
+  border:1px solid var(--wb-border);
+  border-radius:var(--wb-radius-control);
+  background:var(--wb-surface);
+}
+.tc-evidence-card .tc-structure details + details {margin-top:.65rem;border-top:1px solid var(--wb-border)}
+.tc-evidence-card .tc-structure summary {cursor:pointer;font-weight:650;padding:.35rem 0}
+.tc-evidence-card .tc-structure details p {margin:.35rem 0 .55rem}
+.tc-evidence-card .tc-domains {
+  grid-template-columns:auto repeat(var(--tc-columns), minmax(0,1fr)) auto;
+  align-items:center;
+  padding:.55rem .1rem;
+}
+.tc-evidence-card .tc-domains .tc-domain {
+  display:grid;
+  place-items:center;
+  min-height:3.45rem;
+  padding:.5rem;
+  text-align:center;
+  border-radius:5px;
+  border:1px solid #b5c5d3;
+  background:#e8eff5;
+}
+.tc-evidence-card .tc-domains .tc-domain:nth-child(odd) {background:#e1eaf2}
+.tc-evidence-card .tc-structure-note {font-size:.9em;color:var(--wb-muted)}
+.tc-evidence-card .tc-links {display:flex;flex-wrap:wrap;gap:.4em .85rem;margin:.55rem 0}
+.tc-evidence-card .tc-atlas-links {display:grid;gap:.55rem;margin:.4rem 0 0;padding:0;list-style:none}
+.tc-evidence-card .tc-atlas-links a {font-weight:650}
+@media(max-width:740px) {
+  .tc-evidence-card .tc-swipe {display:block}
+  .tc-evidence-card .tc-node {padding:.58rem .65rem}
+}
+

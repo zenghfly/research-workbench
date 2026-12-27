@@ -1,0 +1,45 @@
+
+.wb-context-box {
+  min-inline-size:0;
+  padding:.74rem .86rem;
+  margin-block:.7rem .9rem;
+  color:var(--wb-box-ink);
+  background:var(--lg-reading,#fdfdfe);
+  border:1px solid var(--lg-hairline,var(--wb-box-edge));
+  border-radius:13px;
+  line-height:1.45;
+}
+.wb-context-top,.wb-context-actions,.wb-context-related,.wb-context-banner {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.42rem .68rem;
+}
+.wb-context-top {justify-content:space-between}
+.wb-context-heading {min-inline-size:0}
+.wb-context-heading strong {display:block;color:var(--wb-box-title);font-size:.93rem}
+.wb-context-caption {color:var(--wb-box-muted);font-size:.84rem;overflow-wrap:anywhere}
+.wb-context-actions :is(button,a),.wb-context-banner :is(button,a) {
+  display:inline-flex;
+  align-items:center;
+  padding:.28rem .65rem;
+  min-block-size:34px;
+  border:1px solid var(--lg-edge,var(--wb-box-edge));
+  border-radius:999px;
+  color:var(--wb-box-title);
+  background:var(--lg-control,#f3f3f5);
+  font:inherit;
+  font-size:.86rem;
+  text-decoration:none;
+  transition:var(--wb-motion-control-transition);
+}
+.wb-context-actions :is(button,a):hover,.wb-context-banner :is(button,a):hover {background:var(--lg-control-hot,#e8e8eb)}
+.wb-context-related {padding-block-start:.55rem;font-size:.85rem}
+.wb-context-related:empty {display:none}
+.wb-context-related a {color:var(--wb-box-link);overflow-wrap:anywhere;text-underline-offset:.18em}
+.wb-context-banner[hidden] {display:none}
+.wb-context-banner .wb-context-caption {margin-inline-end:auto}
+@media (max-width:560px),(pointer:coarse) {
+  .wb-context-actions :is(button,a),.wb-context-banner :is(button,a) {min-block-size:42px}
+  .wb-context-box {padding:.65rem .71rem}
+}

@@ -1,0 +1,63 @@
+
+/* The three existing edge-evidence dialogs share one shell. The scientific
+   graph, notes, positioning rules and native popover lifecycle stay in place. */
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  html[data-gp][data-study-glass] .nm-widget :is(
+    #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+  ) {
+    --glass-paper: #fafaf8;
+    --glass-face: rgb(250 251 248 / .87);
+    --glass-ink: var(--wb-text-black, #000);
+    --glass-edge: var(--sg-overlay-rim);
+    --glass-shadow: var(--sg-overlay-shadow);
+    border-radius: 20px;
+    color: var(--sg-overlay-ink);
+  }
+
+  @layer wbOpticalSkin {
+    html[data-gp][data-study-glass]:not([data-wb-less-transparency]) .nm-widget :is(
+      #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+    ) {
+      border-color: var(--sg-overlay-line) !important;
+    }
+  }
+
+  html[data-gp][data-study-glass] .nm-widget :is(
+    #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+  ) > .cm-step-heading {
+    border-block-end-color: var(--sg-overlay-line, rgb(18 22 20 / .085));
+    background: #fafaf8;
+  }
+
+  html[data-gp][data-study-glass] .nm-widget :is(
+    #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+  ) [data-cm-dismiss] {
+    background: var(--sg-overlay-control, #fff);
+    color: var(--sg-overlay-ink, #171918);
+    border-color: var(--sg-overlay-line, rgb(18 22 20 / .085));
+  }
+}
+
+@media screen and (max-width: 560px) {
+  html[data-gp][data-study-glass] .nm-widget :is(
+    #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+  ) {
+    inset-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+    inline-size: auto !important;
+    margin: 0 !important;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  html[data-gp][data-study-glass]:not([data-wb-less-motion]) .nm-widget :is(
+    #atlas-node-maps-edge-evidence, #oncology-node-maps-edge-evidence, #erk-node-maps-edge-evidence
+  ):not([hidden]) {
+    animation: study-reader-arrive 200ms cubic-bezier(.17, .77, .22, 1) both;
+  }
+}
+
+@keyframes study-reader-arrive {
+  from { opacity: .6; transform: scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+

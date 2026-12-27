@@ -1,0 +1,8 @@
+services:
+  app:
+    volumes:
+      - type: bind
+        source: ./restore/new-store
+        target: /var/lib/workbench
+        bind:
+          create_host_path: false

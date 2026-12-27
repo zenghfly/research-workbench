@@ -1,0 +1,115 @@
+#protein-interactions {
+  --ppi-ink:var(--wb-text-black, #000); --ppi-muted:var(--wb-text-black, #000); --ppi-accent:#86482f;
+  --ppi-rule:#dcd8d0; --ppi-paper:#fffefa; --ppi-tint:#f4efe7; --ppi-bar-height:90px;
+  min-width:0;
+}
+#protein-interactions .ppi-mast.result-page-head {
+  display:grid!important; grid-template-columns:minmax(0,1fr) minmax(130px,225px); align-items:center; gap:.3rem 1.5rem;
+  margin:0!important; padding:clamp(20px,3vw,40px) 0 clamp(20px,2.4vw,30px)!important;
+  border:0!important; background:transparent!important; box-shadow:none!important;
+}
+#protein-interactions .ppi-mast:before,#protein-interactions .ppi-mast:after {display:none}
+#protein-interactions .ppi-mast> :is(h2,.ppi-lead,.ppi-resource-links) {grid-column:1;min-width:0}
+#protein-interactions #ppi-page-title {
+  margin:0!important; padding:0!important; color:var(--ppi-ink); line-height:1.22;
+  font-size:clamp(1.7rem,2.6vw,2.65rem)!important; letter-spacing:-.035em;
+}
+#protein-interactions .ppi-mast .ppi-lead {color:var(--ppi-muted); max-width:39em; margin:.3rem 0; line-height:1.6}
+#protein-interactions .ppi-resource-links {display:flex; flex-wrap:wrap; gap:.15rem 1.35rem}
+#protein-interactions .ppi-resource-links a,#protein-interactions .ppi-interface-plate {
+  text-decoration:none; color:var(--ppi-accent); font-size:.85rem; font-weight:600;
+}
+#protein-interactions .ppi-resource-links a {padding:.25rem 0}
+#protein-interactions .ppi-resource-links a span {margin-inline-start:.22em}
+#protein-interactions .ppi-resource-links a:hover,#protein-interactions .ppi-interface-plate:hover span {text-decoration:underline;text-underline-offset:3px}
+#protein-interactions .ppi-interface-plate {grid-column:2;grid-row:1 / span 3; text-align:right; line-height:1.4}
+#protein-interactions .ppi-interface-plate svg {display:block; width:100%; height:auto; margin-bottom:-.48rem}
+#protein-interactions .ppi-interface-plate span {padding-right:.55rem;font-size:.77rem}
+#protein-interactions .ppi-interface-plate b {font-weight:500}
+#protein-interactions .ppi-chapterbar {
+  position:sticky; top:calc(var(--layout-header,0px) + var(--layout-toolbar,56px) + 14px); z-index:4;
+  box-sizing:border-box; background:var(--ppi-paper); border-block:1px solid var(--ppi-rule);
+  margin:0 0 1rem; padding-inline:clamp(8px,1.15vw,18px); color:var(--ppi-ink);
+}
+#protein-interactions .ppi-views,#protein-interactions #ppi-entries {
+  display:flex; align-items:stretch; gap:clamp(8px,1.7vw,24px); flex-wrap:wrap;
+}
+#protein-interactions .ppi-views {border-bottom:1px solid #e9e5de}
+#protein-interactions .ppi-views a,#protein-interactions #ppi-entries a {
+  display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+  position:relative; text-decoration:none!important; color:var(--ppi-muted); line-height:1.25; font-weight:560;
+}
+#protein-interactions .ppi-views a {min-height:46px; padding:.45rem .25rem; font-size:.97rem}
+#protein-interactions .ppi-chapterbar .ppi-views a,
+#protein-interactions .ppi-chapterbar .ppi-views a:is([aria-current],:focus,:hover) {
+  background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;
+}
+#protein-interactions .ppi-views a[aria-current] {color:var(--ppi-ink); font-weight:720}
+#protein-interactions .ppi-views a[aria-current]:after {
+  content:""; position:absolute; bottom:-1px; left:0; right:0; height:3px; background:var(--ppi-accent);
+}
+#protein-interactions #ppi-entries {gap:4px; padding:4px 0}
+#protein-interactions #ppi-entries a {min-height:34px; padding:.35rem .78rem; border-radius:5px; font-size:.85rem}
+#protein-interactions #ppi-entries a:after {content:attr(data-short-title)}
+#protein-interactions #ppi-entries a[aria-current] {color:var(--ppi-accent); background:var(--ppi-tint); font-weight:680}
+#protein-interactions #ppi-entries a:hover,#protein-interactions .ppi-views a:hover {color:var(--ppi-accent)}
+#protein-interactions .ppi-nav-full {position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+#protein-interactions #ppi-entries a[hidden],#protein-interactions>article[hidden] {display:none!important}
+#protein-interactions :is(a,button,summary,select,textarea,input,[tabindex]):focus-visible {outline:2px solid var(--ppi-accent);outline-offset:2px}
+#protein-interactions>article.card[id],#protein-interactions .ppi-case[id],#protein-interactions #ppi-cherry {
+  scroll-margin-top:calc(var(--ppi-bar-height) + 12px)!important;
+}
+#protein-interactions>article.card:not(details) {
+  box-sizing:border-box;min-width:0;max-width:100%;
+  padding:clamp(16px,2.15vw,32px)!important; margin:0 0 1.25rem!important;
+  border:1px solid var(--ppi-rule)!important;border-radius:12px!important;
+  background:var(--ppi-paper)!important; box-shadow:none!important;
+}
+#protein-interactions>article.card h3 {margin-top:0;line-height:1.4;letter-spacing:-.02em}
+@layer workbenchTypography {
+  #protein-interactions>article.card h3 {font-size:clamp(1.25rem,1.8vw,1.6rem)!important}
+  #ppi-figures .paper-panel h4 {font-size:1.16rem!important}
+}
+#protein-interactions>article:not(#ppi-design-engine)>p:not(.ppi-refs) {line-height:1.8;max-width:72em}
+#protein-interactions .ppi-note {color:var(--ppi-ink);border-color:#b18368;background:#f6f2eb;border-radius:0 6px 6px 0}
+#protein-interactions .ppi-refs {color:var(--ppi-muted)}
+#protein-interactions :is(.ppi-refs,.ppi-table,.ppi-bib,figcaption) a {color:var(--ppi-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.21em}
+#protein-interactions .ppi-scroll {background:#fff;border:1px solid var(--ppi-rule);border-radius:8px}
+#protein-interactions .ppi-table thead th {background:#f2efea;color:var(--ppi-ink)}
+#protein-interactions .ppi-table tbody th {font-weight:650;color:var(--ppi-ink)}
+#protein-interactions .ppi-columns>div {border-top:2px solid #b3a392; padding:.45rem 0}
+#protein-interactions .ppi-worksheet {margin-top:1rem}
+#protein-interactions .ppi-worksheet :is(input,select),#protein-interactions #ppi-prompt {
+  border:1px solid #c7c2b9; border-radius:6px; background:#fff; color:var(--ppi-ink);
+}
+#protein-interactions .ppi-worksheet :is(input,select),#protein-interactions .ppi-buttons button {min-height:44px}
+@media(max-width:880px) {
+  #protein-interactions .ppi-mast.result-page-head {grid-template-columns:minmax(0,1fr) 145px}
+}
+@media(max-width:660px) {
+  #protein-interactions .ppi-mast.result-page-head {grid-template-columns:minmax(0,1fr);padding:18px 2px 14px!important}
+  #protein-interactions .ppi-interface-plate {display:none}
+  #protein-interactions .ppi-views {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+  #protein-interactions .ppi-views a {font-size:.89rem;min-height:44px}
+  #protein-interactions #ppi-entries {gap:2px;padding:1px 0}
+  #protein-interactions #ppi-entries a {min-height:42px;padding:.3rem .65rem}
+  #protein-interactions>article.card:not(details) {padding:14px!important;border-radius:8px!important}
+  #protein-interactions .ppi-resource-links a {min-height:32px;display:inline-flex;align-items:center}
+  #protein-interactions #ppi-models .ppi-table {display:block;width:100%;min-width:0}
+  #protein-interactions #ppi-models .ppi-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #protein-interactions #ppi-models .ppi-table tbody {display:block}
+  #protein-interactions #ppi-models .ppi-table tbody tr {display:block;padding:1rem 0;border-top:1px solid var(--ppi-rule)}
+  #protein-interactions #ppi-models .ppi-table tbody :is(th,td) {display:block;width:auto;min-width:0;padding:.25rem 0;border:0;white-space:normal}
+  #protein-interactions #ppi-models .ppi-table tbody th {font-size:1.05em}
+  #protein-interactions #ppi-models .ppi-table td[data-column]:before {content:attr(data-column);display:block;margin:.3rem 0;color:var(--ppi-accent);font-weight:650;font-size:.88em}
+}
+@media(max-height:520px) {
+  #protein-interactions .ppi-chapterbar {position:static}
+  #protein-interactions>article.card[id],#protein-interactions .ppi-case[id],#protein-interactions #ppi-cherry {scroll-margin-top:10px!important}
+}
+@media print {
+  #protein-interactions .ppi-mast .ppi-interface-plate,#protein-interactions .ppi-resource-links,#protein-interactions .ppi-chapterbar {display:none!important}
+  body:not(.ppi-engine-print) #protein-interactions:not([hidden])>article.card[hidden] {display:block!important}
+  #protein-interactions>article.card:not(details) {padding:0!important;border:0!important}
+  #protein-interactions .ppi-mast.result-page-head {padding:0 0 1rem!important}
+}

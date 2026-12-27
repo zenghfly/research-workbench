@@ -1,0 +1,35 @@
+
+#tp53-myc > .tc-evidence-card[hidden],
+#tc-quant-topic[hidden] {display:none !important}
+.tc-oncology-nav {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.55rem;
+  margin:.55rem 0 var(--wb-panel-gap);
+}
+.tc-oncology-nav a {
+  padding:.45rem .73rem;
+  border:1px solid var(--wb-control-border);
+  border-radius:var(--wb-radius-control);
+  color:var(--wb-ink);
+  background:var(--wb-surface);
+  text-decoration:none;
+  font-weight:650;
+}
+.tc-oncology-nav a[aria-current="true"] {background:var(--wb-hover);border-color:var(--wb-focus)}
+.tc-evidence-card .tc-topic-bridge {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem .8rem;
+  align-items:center;
+  margin:.65rem 0;
+}
+.tc-evidence-card .tc-case-link {display:block;margin-top:.4rem}
+.tc-evidence-card .tc-case-link + .tc-case-link {margin-top:.18rem}
+.tc-evidence-card .tc-shared-records {margin:.65rem 0 0;color:var(--wb-muted)}
+.tc-evidence-card .tc-related-summary {margin:.75rem 0;color:var(--wb-muted)}
+.tc-evidence-card .tc-related-summary summary {cursor:pointer;font-weight:650}
+.tc-evidence-card .tc-related-summary ul {margin:.45rem 0;padding-inline-start:1.3em}
+.tc-evidence-card .tc-related-summary li + li {margin-top:.35rem}
+

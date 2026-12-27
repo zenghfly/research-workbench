@@ -1,0 +1,175 @@
+{
+  "schema": "workbench.engineering-tests/v1",
+  "purpose": "20 条工程回归样例，全部为人工构造的虚拟元数据；标识与图号仅供测试，不作科研证据或人工抽查结论。",
+  "cases": [
+    {
+      "id": "Q01",
+      "title": "实测同口径",
+      "override": {},
+      "expected": "COMPARABLE"
+    },
+    {
+      "id": "Q02",
+      "title": "相同口径相反方向",
+      "override": {
+        "direction_claim": "DECREASE"
+      },
+      "expected": "CONFLICT"
+    },
+    {
+      "id": "Q03",
+      "title": "不同细胞背景",
+      "override": {
+        "cell_background_id": "c2"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q04",
+      "title": "不同扰动",
+      "override": {
+        "perturbation_protocol_id": "design-2"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q05",
+      "title": "时间点缺失",
+      "override": {
+        "timepoint_hours": ""
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q06",
+      "title": "不同检测方法",
+      "override": {
+        "readout_assay_type": "other-readout"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q07",
+      "title": "不同终点类别",
+      "override": {
+        "endpoint_class": "marker"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q08",
+      "title": "不同单位",
+      "override": {
+        "unit": "alternate units"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q09",
+      "title": "同名但实体不同",
+      "override": {
+        "entity_id": "HGNC:99999"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q10",
+      "title": "同名但物种不同",
+      "override": {
+        "species": "10090"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q11",
+      "title": "不同变体",
+      "override": {
+        "variant": "example-mutant"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q12",
+      "title": "修饰状态未知",
+      "override": {
+        "ptm_state": "unknown"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q13",
+      "title": "原图子图齐全",
+      "override": {
+        "source_kind": "literature_panel",
+        "doi": "10.0000/engineering-fixture",
+        "figure_panel": "Fig. 2a"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q14",
+      "title": "原图缺子图字母",
+      "override": {
+        "source_kind": "literature_panel",
+        "doi": "10.0000/engineering-fixture",
+        "figure_panel": "Fig. 2"
+      },
+      "expected": "MISSING"
+    },
+    {
+      "id": "Q15",
+      "title": "来源图号完整但 DOI 缺失",
+      "override": {
+        "source_kind": "literature_panel",
+        "doi": "",
+        "figure_panel": "Fig. 2a"
+      },
+      "expected": "MISSING"
+    },
+    {
+      "id": "Q16",
+      "title": "模型元数据不完整",
+      "override": {
+        "source_kind": "prediction",
+        "model_version": "fixture-v1",
+        "uncertainty": ""
+      },
+      "expected": "MISSING"
+    },
+    {
+      "id": "Q17",
+      "title": "模型版本和不确定性登记",
+      "override": {
+        "source_kind": "prediction",
+        "model_version": "fixture-v1",
+        "uncertainty": "0.5"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q18",
+      "title": "模拟样本",
+      "override": {
+        "source_kind": "synthetic_mock"
+      },
+      "expected": "SIDE_BY_SIDE_ONLY"
+    },
+    {
+      "id": "Q19",
+      "title": "不可升格的替代读数",
+      "override": {
+        "readout_assay_type": "metabolic assay",
+        "endpoint_class": "death"
+      },
+      "expected": "MISSING"
+    },
+    {
+      "id": "Q20",
+      "title": "源记录带污染标记",
+      "override": {
+        "taint_flags": "[\"SIMULATED_DATA\"]"
+      },
+      "expected": "MISSING"
+    }
+  ]
+}

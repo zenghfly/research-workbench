@@ -1,0 +1,64 @@
+
+/* Shared by the workbench and every srcdoc module. Standard controls, native
+   details, dialogs and popovers inherit these rules. Use role="tabpanel"
+   with hidden for tabs, or data-wb-motion="view" on a custom switchable view.
+   In the main page, call workbenchMotion.enter(region) after committing a
+   user-triggered redraw. Apply it to the updated region, not its scroll owner. */
+:root {
+  --wb-motion-feedback:135ms;
+  --wb-motion-content:160ms;
+  --wb-motion-page:210ms;
+  --wb-motion-overlay:255ms;
+  --wb-motion-ease:cubic-bezier(.22,1,.36,1);
+  --wb-motion-distance:4px;
+  --wb-motion-control-transition:
+    color var(--wb-motion-feedback) var(--wb-motion-ease),
+    background-color var(--wb-motion-feedback) var(--wb-motion-ease),
+    border-color var(--wb-motion-feedback) var(--wb-motion-ease),
+    box-shadow var(--wb-motion-feedback) var(--wb-motion-ease),
+    scale var(--wb-motion-feedback) var(--wb-motion-ease);
+}
+:where(button, summary, [role="tab"], [role="button"], input, select, textarea,
+  .tc-audit-index a, .tc-audit-links a, .tc-oncology-nav a, .tc-case-link, .mechanism-jump, .map-jumps a) {
+  transition:var(--wb-motion-control-transition);
+}
+:where(.tc-audit-index a, .tc-audit-links a, .tc-case-link):focus-visible {
+  outline:2px solid var(--wb-focus,#4c6258);
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  :where(button:not(:disabled), summary, [role="button"]:not(svg, svg *), [role="tab"]):not([aria-disabled="true"]):active {
+    scale:var(--wb-motion-press-scale,.982);
+  }
+  :where(dialog[open], [popover]:popover-open) {
+    animation:wb-motion-overlay-in var(--wb-motion-overlay) var(--wb-motion-ease) both;
+  }
+  :where([role="tabpanel"], [data-wb-motion="view"]):not([hidden]) {
+    animation:wb-motion-content-in var(--wb-motion-content) var(--wb-motion-ease) both;
+  }
+  @supports selector(details::details-content) {
+    details:not(.wb-page-outline)::details-content {
+      opacity:.86;
+      transition:opacity var(--wb-motion-content) var(--wb-motion-ease);
+    }
+    details[open]:not(.wb-page-outline)::details-content {opacity:1}
+  }
+}
+@media (pointer:coarse) {:root {--wb-motion-press-scale:.962}}
+@keyframes wb-motion-content-in {
+  from {opacity:.84}
+}
+@keyframes wb-motion-overlay-in {
+  from {opacity:.82; translate:0 var(--wb-motion-offset,var(--wb-motion-distance)); scale:.978}
+  to {opacity:1; translate:none; scale:none}
+}
+html[data-wb-less-motion] :where([role="tabpanel"],[data-wb-motion="view"],dialog[open],[popover]:popover-open) {
+  animation:none!important;
+}
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after, *::backdrop {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+}

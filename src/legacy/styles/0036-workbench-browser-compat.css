@@ -1,0 +1,14 @@
+
+/* Final theme is parsed before any visible page content in Chrome and Edge. */
+html{overflow-y:scroll;scrollbar-gutter:stable}
+@supports(scrollbar-gutter:stable){html{overflow-y:auto}}
+.edition-shell>main,.edition-top-inner,.edition-brand,.research-toolbar>*,.coupling-filters>*{min-width:0}
+input,select,textarea,button{max-width:100%}
+.edition-brand>.edition-symbol{aspect-ratio:1 / 1}
+.table-wrap,.md-table-wrap,.scientific-scroll,.main-vector-scroll{overscroll-behavior-x:contain}
+iframe[data-module]{width:100%;max-width:100%;border:0}
+iframe[data-module][data-module-loading]{visibility:hidden}
+@supports not (backdrop-filter:blur(1px)){.edition-top{background:#faf5f2}}
+@media(max-width:630px){.research-toolbar,.coupling-filters{min-width:0}.research-toolbar label{max-width:100%}.research-toolbar input,.research-toolbar select{min-width:0;max-width:100%}}
+#workbench-startup{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

@@ -1,0 +1,16 @@
+
+@media (min-width: 901px) {
+  .edition-side {
+    position: sticky;
+    top: 68px;
+    align-self: start;
+    box-sizing: border-box;
+    height: calc(100vh - 68px);
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+  .edition-nav { overflow: visible; }
+}

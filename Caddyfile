@@ -1,0 +1,29 @@
+{
+    admin off
+    servers {
+        protocols h1 h2
+    }
+}
+
+https://{$WORKBENCH_DOMAIN} {
+    header {
+        -Server
+        Strict-Transport-Security "max-age=31536000"
+        Referrer-Policy no-referrer
+    }
+
+    route {
+        basic_auth bcrypt {
+            {$WORKBENCH_WEB_USER} {$WORKBENCH_WEB_PASSWORD_HASH}
+        }
+
+        encode zstd gzip
+
+        reverse_proxy app:8080 {
+            header_up -Authorization
+            header_up X-Forwarded-Proto https
+            header_up X-Workbench-Gateway-Token {env.WORKBENCH_GATEWAY_TOKEN}
+            header_up X-Workbench-Actor {http.auth.user.id}
+        }
+    }
+}

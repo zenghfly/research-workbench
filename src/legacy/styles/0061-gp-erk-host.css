@@ -1,0 +1,133 @@
+
+/* ERK host page. Scientific SVG geometry and semantic colour come from the original module. */
+@media screen {
+  [data-gp] #erk {
+    --erk-gap:clamp(.68rem,1.35vw,1rem);
+    min-inline-size:0;
+  }
+  [data-gp] #erk .nm-widget {
+    box-sizing:border-box;
+    min-inline-size:0;
+    max-inline-size:100%;
+    margin-block:var(--erk-gap);
+    padding:clamp(.76rem,2vw,1.42rem);
+    border:1px solid var(--gp-line,#d9dce1);
+    border-radius:var(--gp-radius,1rem);
+    color:var(--gp-ink,#242830);
+    background:var(--gp-paper,#fff);
+  }
+  [data-gp] #erk .nm-widget > h3 {
+    margin-block:0 .42rem;
+    color:var(--gp-ink,#242830);
+  }
+  [data-gp] #erk .nm-widget .cm-summary {
+    margin-block:0 var(--erk-gap);
+    line-height:1.55;
+  }
+  [data-gp] #erk .nm-widget .nm-controls {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1fr) auto;
+    align-items:end;
+    gap:.55rem;
+    min-inline-size:0;
+    padding:.62rem;
+    background:var(--gp-card,#f5f6f8);
+    border:1px solid var(--gp-line,#d9dce1);
+  }
+  [data-gp] #erk .nm-controls label {
+    min-inline-size:0;
+    gap:.28rem;
+  }
+  [data-gp] #erk .nm-controls select {
+    inline-size:100%;
+    max-inline-size:100%;
+  }
+  [data-gp] #erk .nm-widget :is(.nm-step,.cm-map-tools) {
+    min-inline-size:0;
+    justify-content:flex-start;
+    gap:.36rem;
+  }
+  [data-gp] #erk .nm-widget :is(.nm-step,.cm-map-tools,.cm-modes) button {
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    white-space:normal;
+  }
+  [data-gp] #erk .nm-widget :is(.cm-viewbar,.cm-map-footer) {
+    min-inline-size:0;
+    margin-block:.65rem;
+    gap:.48rem .75rem;
+  }
+  [data-gp] #erk .nm-widget .nm-status {overflow-wrap:anywhere;}
+  [data-gp] #erk .nm-widget .nm-scroll {
+    box-sizing:border-box;
+    inline-size:100%;
+    max-inline-size:100%;
+    min-inline-size:0;
+    padding:clamp(.22rem,.7vw,.48rem);
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:thin;
+    background-color:#fff;
+    border:1px solid var(--gp-line,#d9dce1);
+    border-radius:clamp(.55rem,1vw,.85rem);
+  }
+  [data-gp] #erk .nm-widget .nm-scroll:focus-visible {
+    outline:2px solid var(--gp-ink,#242830);
+    outline-offset:2px;
+  }
+  [data-gp] #erk .nm-widget .cm-legend {
+    padding-block:.47rem;
+    border-block-start:1px solid var(--gp-line,#d9dce1);
+    column-gap:1rem;
+    row-gap:.28rem;
+  }
+  [data-gp] #erk .nm-widget .nm-notes {
+    min-inline-size:0;
+    padding:clamp(.62rem,1.7vw,1.05rem);
+    background:var(--gp-paper,#fff);
+    border:1px solid var(--gp-line,#d9dce1);
+    overflow-wrap:anywhere;
+  }
+  [data-gp] #erk .nm-widget .cm-all {margin-block-start:var(--erk-gap);}
+  [data-gp] #erk > .md-design-note {
+    margin-block:var(--erk-gap);
+    padding:.61rem .75rem;
+    border:1px solid var(--gp-line,#d9dce1);
+    background:var(--gp-paper,#fff);
+    border-radius:.65rem;
+    color:var(--gp-muted,#505761);
+    overflow-wrap:anywhere;
+  }
+  [data-gp] #erk > iframe[data-module="erk"] {
+    display:block;
+    box-sizing:border-box;
+    inline-size:100%;
+    min-inline-size:0;
+    max-inline-size:100%;
+    border:1px solid var(--gp-line,#d9dce1);
+    border-radius:var(--gp-radius,1rem);
+    background:var(--gp-paper,#fff);
+  }
+}
+@media screen and (max-width:700px) {
+  [data-gp] #erk .nm-widget .nm-controls {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-gp] #erk .nm-widget :is(.nm-controls,.cm-map-tools,.cm-modes) :is(button,select) {
+    min-block-size:44px;
+  }
+  [data-gp] #erk .nm-widget .nm-step {grid-column:1/-1;}
+}
+@media screen and (max-width:450px) {
+  [data-gp] #erk .nm-widget .nm-controls {grid-template-columns:minmax(0,1fr);}
+  [data-gp] #erk .nm-widget .nm-step {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  [data-gp] #erk .nm-widget .cm-modes {inline-size:100%;}
+  [data-gp] #erk .nm-widget .cm-viewbar .nm-status {flex-basis:100%;}
+}
+
+

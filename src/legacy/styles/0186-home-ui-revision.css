@@ -1,0 +1,150 @@
+
+#home .home-research-flow,
+#home .home-references {
+  min-width: 0;
+  scroll-margin-top: calc(var(--layout-toolbar, 56px) + 16px);
+}
+#home .home-research-flow {
+  container: workbench-home / inline-size;
+  margin: 0 0 16px;
+  padding: clamp(14px, 2.2vw, 25px);
+  border: 1px solid #dde4df;
+  border-radius: 14px;
+  background: #fdfefd;
+}
+#home .home-research-flow header { margin: 0 0 13px; }
+#home .home-research-flow header h3 { margin: 0 0 .25em; color: var(--wb-text-black, #000); }
+#home .home-research-flow header p { margin: 0; color: var(--wb-text-black, #000); }
+#home .home-flow-steps,
+#home .home-flow-steps ul,
+#home .home-reference-catalog ul {
+  list-style: none;
+  padding: 0;
+}
+#home .home-flow-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  margin: 0;
+}
+#home .home-flow-steps > li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: .72rem .75rem;
+  border: 1px solid #e1e7e2;
+  border-radius: 10px;
+  background: #f6f9f6;
+}
+#home .home-flow-steps h4 {
+  margin: 0 0 .12em;
+  color: var(--wb-text-black, #000);
+  font-size: 1rem;
+  font-weight: 680;
+}
+#home .home-flow-steps .home-flow-scope {
+  margin: 0 0 .36rem;
+  color: var(--wb-text-black, #000);
+  font-size: .82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#home .home-flow-steps ul {
+  display: grid;
+  gap: .15rem;
+  margin: 0;
+}
+#home .home-flow-steps ul li { margin: 0; min-width: 0; }
+#home .home-flow-steps a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  gap: .4rem;
+  padding: .27rem .45rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--wb-text-black, #000);
+  font-size: .9rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#home .home-flow-steps a::after {
+  content: "";
+  width: .34rem;
+  height: .34rem;
+  flex: none;
+  margin-right: .25rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+  opacity: .76;
+}
+#home .home-flow-steps a:hover {
+  background: #fff;
+  border-color: #d7e0d9;
+}
+#home .home-flow-steps a:focus-visible,
+#home .home-flow-related a:focus-visible,
+#home .home-references a:focus-visible,
+#home .home-references > summary:focus-visible {
+  outline: 2px solid #52716a;
+  outline-offset: 2px;
+}
+#home .home-flow-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  margin: .8rem 0 0;
+  font-size: .86rem;
+  line-height: 1.6;
+}
+#home .home-flow-related a,
+#home .home-reference-catalog a { text-underline-offset: .16em; }
+#home .home-references { margin: 18px 0 25px; min-width: 0; }
+#home .home-references > summary { overflow-wrap: anywhere; }
+#home .home-reference-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: .65rem 1.1rem;
+  margin: .55rem 0 1rem;
+}
+#home .home-reference-catalog section {
+  min-width: 0;
+  padding: .58rem .72rem;
+  border: 1px solid #e2e7e3;
+  border-radius: 10px;
+  background: #fafbf9;
+}
+#home .home-reference-catalog h3 { margin: 0 0 .3rem; }
+#home .home-reference-catalog ul { display: grid; gap: .2rem; margin: 0; }
+#home .home-reference-catalog li { margin: 0; min-width: 0; }
+#home .home-reference-catalog a {
+  display: block;
+  min-height: 30px;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+#home .home-references .highlights > article { min-width: 0; }
+#home .home-references .u-home { margin-top: 12px; }
+
+@container workbench-home (min-width: 720px) {
+  #home .home-flow-steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+  #home .home-flow-steps > li + li::before {
+    content: "";
+    position: absolute;
+    top: 1.2rem;
+    right: calc(100% + 9px);
+    width: .45rem;
+    height: .45rem;
+    border: solid #748782;
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+  }
+}
+
+@media (max-width: 760px) {
+  #home .home-flow-steps a { min-height: 39px; }
+  #home .home-reference-catalog a { min-height: 36px; }
+}
+

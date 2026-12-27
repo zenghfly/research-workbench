@@ -1,0 +1,26 @@
+{
+  "schema": "workbench.extensions/v1",
+  "modules": [
+    "maintenance-guide.js",
+    "model-inventory.js",
+    "kinome-resource.js",
+    "model-discovery.js",
+    "model-observatory.css",
+    "model-observatory.js",
+    "review-access.css",
+    "portable-draft.css",
+    "portable-draft.js",
+    "xirang-receipt.css",
+    "xirang-receipt.js",
+    "evidence-crosswalk.js",
+    "evidence-crosswalk-ui.css",
+    "evidence-crosswalk-ui.js",
+    "workspace.css",
+    "workspace.js",
+    "review-library.js",
+    "review-workspace.css",
+    "review-workspace.js",
+    "compute-readiness.js",
+    "system-materials.css"
+  ]
+}

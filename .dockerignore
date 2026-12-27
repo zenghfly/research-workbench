@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.lock
+!workbench/
+workbench/*
+!workbench/*.py

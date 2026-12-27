@@ -1,0 +1,105 @@
+
+.vr-entry, .vr-pin-controls {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-block:10px;
+}
+.vr-pin-controls > span {
+  margin-inline-end:4px;
+  color:var(--gp-muted,#505854);
+  font-size:.85rem;
+}
+html[data-gp] body.compact-workspace .vr-entry a.vr-route,
+html[data-gp] body.compact-workspace .vr-pin-controls button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.6em;
+  min-height:36px;
+  margin:0;
+  padding:6px 12px;
+  border-radius:11px;
+  border:1px solid var(--sg-line,#d4dbd6);
+  background:var(--sg-overlay,#f6f7f5);
+  color:var(--sg-ink,#171918);
+  font:600 .85rem/1.4 var(--gp-ui,system-ui,sans-serif);
+  text-decoration:none;
+  cursor:pointer;
+}
+.vr-entry a::after {content:'→';}
+.vr-entry a:focus-visible,.vr-pin-controls button:focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:2px;
+}
+@media (hover:hover) {
+  html[data-gp] .vr-entry a.vr-route:hover,html[data-gp] .vr-pin-controls button:hover {
+    border-color:#939d96;
+    background:#fff;
+  }
+}
+@media (pointer:coarse) {
+  html[data-gp] body.compact-workspace :is(.vr-entry a.vr-route,.vr-pin-controls button) {min-height:44px;}
+}
+[id="sn-pair-view"],[id="dv-pair-view"] {scroll-margin-top:90px;}
+#vr-network-sheet {
+  inset:auto 0 0;
+  margin:0 auto;
+  box-sizing:border-box;
+  width:100%;
+  max-width:640px;
+  max-height:76vh;
+  max-height:76dvh;
+  padding:0 16px max(16px,env(safe-area-inset-bottom));
+  border:1px solid var(--sg-line,#ddd);
+  border-radius:22px 22px 0 0;
+  background:#fafbf9;
+  color:var(--wb-text-black, #000);
+  overflow:auto;
+  overscroll-behavior:contain;
+  box-shadow:0 -10px 40px rgb(20 26 22 / .12);
+}
+#vr-network-sheet:not([open]) {display:none;}
+#vr-network-sheet::backdrop {background:rgb(18 22 21 / .28);}
+#vr-network-sheet > header {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  position:sticky;top:0;z-index:1;padding:7px 0;
+  background:#fafbf9;border-bottom:1px solid var(--sg-line,#dedede);
+}
+#vr-network-sheet > header button {padding:6px 11px;min-height:44px;}
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-wb-less-motion]) #vr-network-sheet[open] {animation:vr-rise 175ms cubic-bezier(.22,1,.36,1);}
+}
+@keyframes vr-rise {from {opacity:.65;translate:0 8px;}to {opacity:1;translate:0 0;}}
+.vr-reach,.vr-matrix {
+  min-width:0;
+  margin:16px 0;
+  color:var(--sg-ink,#202522);
+}
+.vr-reach figcaption,.vr-matrix h4 {font-size:1rem;font-weight:650;margin:0;}
+.vr-reach-bar {display:flex;gap:2px;height:11px;border-radius:6px;overflow:hidden;margin:10px 0;}
+.vr-reach [data-class="0"] {background:#647d88;}
+.vr-reach [data-class="1"] {background:repeating-linear-gradient(125deg,#495e57 0 4px,#788c80 4px 7px);}
+.vr-reach [data-class="2"] {background:#ac856b;}
+.vr-reach .vr-reach-key {display:flex;flex-wrap:wrap;gap:6px 15px;list-style:none;margin:0;padding:0;}
+.vr-reach .vr-reach-key li {display:inline-flex;align-items:center;gap:.4em;font-size:.83rem;}
+.vr-reach-key i {display:block;width:.7em;height:.7em;border-radius:2px;}
+.vr-matrix {border-top:1px solid var(--sg-line,#ddd);padding-top:16px;}
+.vr-matrix header {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;}
+.vr-matrix p,.vr-matrix .vr-count {font-size:.87rem;color:var(--gp-muted,#505854);}
+.vr-matrix .vr-filter {display:inline-flex;align-items:center;gap:.45em;margin:3px 0 10px;font-size:.87rem;cursor:pointer;}
+.vr-filter input {margin:0;}
+.vr-table-scroll {overflow-x:auto;max-width:100%;border-radius:10px;border:1px solid var(--sg-line,#ddd);}
+.vr-matrix .vr-condition-table {border-collapse:collapse;width:100%;min-width:490px;background:white;line-height:1.55;}
+.vr-condition-table th,.vr-condition-table td {padding:9px 10px;text-align:start;vertical-align:top;border-bottom:1px solid var(--sg-line,#ddd);}
+.vr-condition-table thead th {background:#f1f4f2;font-size:.8rem;color:var(--wb-text-black, #000);white-space:nowrap;}
+.vr-condition-table td.vr-index {text-align:center;color:var(--wb-text-black, #000);}
+.vr-condition-table small {display:block;font-size:.8rem;font-weight:400;color:var(--sg-muted,#505854);overflow-wrap:anywhere;}
+.vr-condition-table a {text-underline-offset:.17em;}
+.vr-condition-table tbody th {width:48%;}
+.vr-accessible {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media (forced-colors:active) {
+  .vr-reach-bar span,.vr-reach-key i {border:1px solid CanvasText;}
+}
+

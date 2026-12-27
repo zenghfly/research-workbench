@@ -1,0 +1,350 @@
+
+/* The reading layer stays legible beneath the floating interaction layer.
+   Main controls and custom floating panels share these material tokens. */
+
+body.compact-workspace {
+  --compact-paper:#f3f3f5;
+  --compact-side:var(--lg-solid);
+  --compact-divider:var(--lg-hairline);
+  --wb-raised:var(--lg-reading);
+  --wb-border:var(--lg-hairline);
+  --wb-radius-panel:18px;
+}
+@layer workbenchSkin {
+  body.compact-workspace {
+    background:
+      radial-gradient(ellipse at 8% 0%,#ffffff 0%,transparent 42%),
+      radial-gradient(ellipse at 96% 23%,#e8e8ed 0%,transparent 46%),
+      #f3f3f5 !important;
+    background-attachment:fixed !important;
+  }
+  body.compact-workspace #compact-toolbar,
+  body.compact-workspace #workbench-sidebar,
+  body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list),
+  body.compact-workspace #edition-search-dialog,
+  body main .nm-widget .cm-step-card {
+    background:var(--lg-sheen) var(--lg-surface,var(--lg-solid)) !important;
+    border:1px solid var(--lg-edge) !important;
+    border-top-color:var(--lg-rim) !important;
+    box-shadow:var(--lg-edge-light),var(--lg-shadow) !important;
+  }
+  body.compact-workspace main > section[data-panel]:not(#home) > .result-page-head {
+    background:linear-gradient(140deg,#fff,#f5f5f7) !important;
+  }
+  body.compact-workspace #workbench-sidebar .ux-nav-search,
+  body.compact-workspace #compact-toolbar .edition-search {
+    background:var(--lg-control) !important;
+    border-color:var(--lg-edge) !important;
+  }
+  body.compact-workspace #compact-toolbar .edition-search:hover {
+    background:var(--lg-control-hot) !important;
+  }
+  body.compact-workspace #workbench-sidebar .edition-nav a[aria-current="page"],
+  body.compact-workspace #edition-search-dialog :is([data-wb-scope][aria-pressed="true"],.research-search-hit[aria-selected="true"]) {
+    background:var(--lg-control-active) !important;
+    border-color:var(--lg-edge) !important;
+    box-shadow:var(--lg-edge-light),0 2px 6px rgb(21 24 31 / .07) !important;
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+    body.compact-workspace #compact-toolbar,
+    body.compact-workspace #workbench-sidebar,
+    body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list),
+    body.compact-workspace #edition-search-dialog,
+    body main .nm-widget .cm-step-card {
+      background:var(--lg-solid) !important;
+      border-color:var(--lg-solid-edge,#a5a5ab) !important;
+      backdrop-filter:none !important;
+      -webkit-backdrop-filter:none !important;
+    }
+  }
+  @media(forced-colors:active) {
+    :root {--lg-solid-edge:CanvasText}
+  }
+}
+
+@supports (backdrop-filter:blur(1px)) {
+  body.compact-workspace #compact-toolbar,
+  body.compact-workspace #workbench-sidebar,
+  body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list),
+  body #edition-search-dialog,
+  body main .nm-widget .cm-step-card {
+    --lg-surface:var(--lg-plate);
+    -webkit-backdrop-filter:var(--lg-glass) !important;
+    backdrop-filter:var(--lg-glass) !important;
+  }
+  body.compact-workspace #workbench-sidebar {--lg-surface:var(--lg-rail)}
+  body.compact-workspace #compact-toolbar[data-lg-scrolled] {
+    --lg-surface:rgb(249 249 252 / .92);
+  }
+}
+
+body.compact-workspace #compact-toolbar {
+  inset-block-start:var(--lg-inset) !important;
+  margin:var(--lg-inset) var(--lg-inset) 0;
+  border-radius:var(--lg-panel-radius) !important;
+  min-inline-size:0;
+  transition:background-color var(--wb-motion-content) var(--wb-motion-ease),
+    box-shadow var(--wb-motion-content) var(--wb-motion-ease);
+}
+body.compact-workspace #workbench-sidebar {
+  inset-block-start:var(--lg-inset) !important;
+  block-size:calc(100dvh - 2 * var(--lg-inset)) !important;
+  max-block-size:calc(100dvh - 2 * var(--lg-inset)) !important;
+  margin:var(--lg-inset) 0 var(--lg-inset) var(--lg-inset);
+  border-radius:var(--lg-panel-radius) !important;
+}
+body.compact-workspace #workbench-sidebar .ux-nav-search {
+  background:var(--lg-control) !important;
+  box-shadow:var(--lg-edge-light);
+  border-radius:12px;
+}
+body.compact-workspace #workbench-sidebar .edition-nav a {
+  border-radius:11px;
+}
+body.compact-workspace #workbench-sidebar .edition-nav a[aria-current="page"],
+body.compact-workspace #workbench-sidebar .edition-nav a[aria-current="page"]:hover {
+  background:var(--lg-control-active) !important;
+  border-color:var(--lg-edge) !important;
+  box-shadow:var(--lg-edge-light),0 2px 6px rgb(21 24 31 / .07) !important;
+}
+
+body.compact-workspace #compact-toolbar :is(.ux-menu,.edition-search,.wb-page-trigger,.layout-options > summary) {
+  background:var(--lg-control) !important;
+  border:1px solid var(--lg-edge) !important;
+  border-top-color:var(--lg-rim) !important;
+  border-radius:999px !important;
+  box-shadow:var(--lg-edge-light) !important;
+}
+body.compact-workspace #compact-toolbar :is(.ux-menu,.edition-search,.wb-page-trigger,.layout-options > summary):hover,
+body.compact-workspace #compact-toolbar :is(.layout-options[open] > summary,.wb-page-outline[open] > summary) {
+  background:var(--lg-control-hot) !important;
+}
+body.compact-workspace #compact-toolbar :is(.wb-outline-panel,.layout-options-list) {
+  border-radius:19px !important;
+  --wb-motion-offset:-5px;
+}
+body.compact-workspace #compact-toolbar .layout-options[open] .layout-options-list {
+  animation:wb-motion-overlay-in var(--wb-motion-overlay) var(--wb-motion-ease) both;
+  transform-origin:top right;
+}
+body #edition-search-dialog {
+  border-radius:24px !important;
+  --wb-motion-offset:-7px;
+  transform-origin:top center;
+}
+body #edition-search-dialog::backdrop {background:rgb(25 26 30 / .24)}
+body #edition-search-dialog .wb-search-field {
+  background:var(--lg-control);
+  border-color:var(--lg-edge);
+  border-radius:15px;
+}
+body #edition-search-dialog .research-search-hit[aria-selected="true"] {
+  background:var(--lg-control-active) !important;
+  border-color:var(--lg-edge);
+  box-shadow:var(--lg-edge-light);
+}
+body main .nm-widget .cm-step-card {
+  border-radius:21px;
+  transform-origin:bottom right;
+}
+body main .nm-widget .cm-step-card .cm-step-heading {
+  background:var(--lg-solid);
+  border-block-end-color:var(--lg-hairline);
+}
+
+body.compact-workspace main > section[data-panel] > .result-page-head {
+  color:var(--wb-box-title);
+  background:transparent;
+}
+body.compact-workspace :is(.layout-home-index .result-workflows > a,.result-related > a),
+body.compact-workspace #tc-oncology-nav > a[data-tc-topic] {
+  background:var(--lg-control);
+  border-color:var(--lg-edge);
+  border-radius:12px;
+  box-shadow:var(--lg-edge-light);
+}
+body.compact-workspace :is(.layout-home-index .result-workflows > a,.result-related > a):hover,
+body.compact-workspace #tc-oncology-nav > a[data-tc-topic][aria-current="true"] {
+  background:var(--lg-control-hot);
+  border-color:#aeb0b6;
+}
+
+/* Equal-width native segments move the highlight when their ARIA state changes. */
+body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs) {
+  --lg-segments:2;
+
+  position:relative;
+  display:inline-grid;
+  grid-template-columns:repeat(var(--lg-segments),minmax(0,1fr));
+  gap:0;
+  min-inline-size:0;
+  max-inline-size:100%;
+  isolation:isolate;
+  padding:3px;
+  border:1px solid var(--lg-hairline);
+  border-radius:999px;
+  background:rgb(229 229 234 / .68);
+  box-shadow:inset 0 1px 3px rgb(28 30 37 / .06);
+}
+body main #skill-center .sc-tabs {--lg-segments:4;display:grid}
+body main .cm-modes:has(> button:nth-child(2)[aria-pressed="true"]),
+body main #skill-center .sc-tabs:has(> button:nth-child(2)[aria-selected="true"]) {--lg-index:1}
+body main #skill-center .sc-tabs:has(> button:nth-child(3)[aria-selected="true"]) {--lg-index:2}
+body main #skill-center .sc-tabs:has(> button:nth-child(4)[aria-selected="true"]) {--lg-index:3}
+body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs)::before {
+  content:"";
+  position:absolute;
+  inset:3px auto 3px 3px;
+  inline-size:calc((100% - 6px) / var(--lg-segments));
+  border-radius:999px;
+  border:1px solid var(--lg-rim);
+  box-sizing:border-box;
+  background:var(--lg-control-active);
+  box-shadow:var(--lg-edge-light),0 2px 5px rgb(24 25 32 / .10);
+  pointer-events:none;
+  transform:translateX(calc(var(--lg-index,0) * 100%));
+  transition:transform var(--wb-motion-overlay) var(--wb-motion-ease);
+}
+body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs) > button {
+  position:relative;
+  min-inline-size:0;
+  text-align:center;
+  border-color:transparent !important;
+  border-radius:999px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body main .nm-widget .cm-modes > button[data-cm-mode][aria-pressed="true"],
+body main #skill-center .sc-tabs > button[aria-selected="true"] {
+  background:transparent !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs) > button:hover {
+  background:rgb(38 40 45 / .055) !important;
+}
+
+@media (max-width:760px) {
+  :root {--lg-inset:8px;--lg-glass:blur(19px) saturate(1.1)}
+  body.compact-workspace #compact-toolbar {padding-inline:6px;gap:4px}
+  body.compact-workspace #workbench-sidebar {
+    inset:var(--lg-inset) auto var(--lg-inset) var(--lg-inset) !important;
+    inline-size:min(310px,calc(100vw - 2 * var(--lg-inset) - 22px)) !important;
+    margin:0;
+    transform:translateX(calc(-100% - 2 * var(--lg-inset))) scale(.98);
+    transform-origin:left center;
+    transition:transform var(--wb-motion-overlay) var(--wb-motion-ease),
+      visibility 0s linear var(--wb-motion-overlay);
+  }
+  body.compact-workspace.ux-menu-open #workbench-sidebar {transform:none;transition-delay:0s}
+  body.compact-workspace.ux-menu-open .ux-shade {
+    background:rgb(28 30 35 / .25);
+  }
+  body main .nm-widget .cm-step-card {transform-origin:bottom center}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  body #edition-search-dialog::backdrop {
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs)::before {
+    background:#fff;
+    border-color:#a5a5ab;
+  }
+}
+@media (forced-colors:active) {
+  body main :is(.nm-widget .cm-modes,#skill-center .sc-tabs)::before {border-color:Highlight}
+}
+
+html body #home {
+  --home-ink:var(--wb-box-title);
+  --home-muted:var(--wb-box-muted);
+  --home-line:var(--lg-hairline);
+  --home-paper:var(--lg-reading);
+  --home-wash:#f4f4f6;
+  --home-hover:#ebebef;
+  --home-accent:var(--wb-box-link);
+  --home-focus:#53545a;
+}
+html body.compact-workspace main > section#home > .result-page-head {
+  background:linear-gradient(145deg,#fff,#f3f3f6);
+}
+html body #home .home-flow-steps > li {
+  background:#f8f8fa;
+  border-color:var(--lg-hairline);
+}
+html body #home .home-flow-steps > li:nth-child(2) {background:#f0f0f3}
+html body #home .home-flow-steps .home-flow-scope {border-color:var(--lg-hairline)}
+html body #home .home-flow-steps a::after {color:var(--wb-box-link)}
+
+body #edition-search-dialog .wb-search-field:focus-within {
+  border-color:#777982;
+  outline:2px solid rgb(47 50 61 / .27);
+  outline-offset:1px;
+}
+@layer workbenchSkin {
+  body #edition-search-dialog #edition-query:focus-visible {
+    outline:none !important;
+    box-shadow:none !important;
+  }
+  body.compact-workspace #compact-toolbar :is(.ux-menu,.edition-search,.wb-page-trigger,.layout-options > summary) {
+    border-radius:999px !important;
+  }
+}
+
+/* Keep the native dialog lifecycle immediate while the composited surface fades out. */
+@supports (transition-behavior:allow-discrete) and (overlay:auto) {
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog {
+      --search-surface-duration:180ms;
+      opacity:0;
+      translate:0 -4px;
+      pointer-events:none;
+      transition:opacity var(--search-surface-duration) ease-out,
+        translate var(--search-surface-duration) var(--wb-motion-ease),
+        display var(--search-surface-duration) allow-discrete,
+        overlay var(--search-surface-duration) allow-discrete;
+    }
+    html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog[open] {
+      opacity:1; translate:0; pointer-events:auto; animation:none;
+    }
+    html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog::backdrop {
+      opacity:0; pointer-events:none;
+      transition:opacity 180ms ease-out,display 180ms allow-discrete,overlay 180ms allow-discrete;
+    }
+    html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog[open]::backdrop {
+      opacity:1; pointer-events:auto;
+    }
+    @starting-style {
+      html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog[open] {
+        opacity:0; translate:0 -4px;
+      }
+      html:not([data-wb-less-motion]) body.compact-workspace #edition-search-dialog[open]::backdrop {opacity:0}
+    }
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  html:not([data-wb-less-motion]) body.compact-workspace .ux-shade {
+    display:block; position:fixed; inset:0; z-index:62;
+    background:rgb(28 30 35 / .25); opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity 180ms ease-out,visibility 0s linear 180ms;
+  }
+  html:not([data-wb-less-motion]) body.compact-workspace.ux-menu-open .ux-shade {
+    visibility:visible; opacity:1; pointer-events:auto; animation:none; transition-delay:0s;
+  }
+}
+@supports selector(details::details-content) and (transition-behavior:allow-discrete) {
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-wb-less-motion]) #compact-toolbar :is(.wb-page-outline,.layout-options)::details-content {
+      opacity:0;
+      transition:opacity 170ms ease-out,content-visibility 170ms allow-discrete;
+    }
+    /* Expose controls on the opening keystroke. Only defer hiding while fading out. */
+    html:not([data-wb-less-motion]) #compact-toolbar :is(.wb-page-outline,.layout-options)[open]::details-content {
+      opacity:1;
+      content-visibility:visible;
+      transition:opacity 170ms ease-out;
+    }
+    html:not([data-wb-less-motion]) #compact-toolbar details:not([open]) > :is(.wb-outline-panel,.layout-options-list) {pointer-events:none}
+  }
+}

@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+backups/
+restore/
+.venv/
+build/
+.platform-release.lock
+.platform-local.json

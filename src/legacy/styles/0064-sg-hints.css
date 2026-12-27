@@ -1,0 +1,59 @@
+
+html[data-gp][data-study-glass] #study-glass-hint {
+  position: fixed;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid rgb(18 22 20 / .13);
+  border-radius: 11px;
+  color: var(--wb-text-black, #000);
+  background: linear-gradient(152deg, #fff, #f4f5f2);
+  box-shadow: inset 0 1px .75px #fff, 0 8px 22px -12px rgb(16 20 18 / .22);
+  font: 500 12px/1.4 var(--sg-overlay-font, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  user-select: none;
+  animation: study-hint-appear 140ms cubic-bezier(.22, .8, .28, 1) both;
+}
+
+html[data-gp][data-study-glass] #study-glass-hint[hidden] {
+  display: none;
+}
+
+html[data-gp][data-study-glass] #study-glass-hint kbd {
+  box-sizing: border-box;
+  padding: 1px 4px;
+  border: 1px solid rgb(18 22 20 / .13);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: 500 11px/1.2 ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+}
+
+@keyframes study-hint-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-gp][data-study-glass][data-wb-less-motion] #study-glass-hint {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-gp][data-study-glass] #study-glass-hint { animation: none; }
+}
+
+@media (forced-colors: active) {
+  html[data-gp][data-study-glass] #study-glass-hint,
+  html[data-gp][data-study-glass] #study-glass-hint kbd {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}
+

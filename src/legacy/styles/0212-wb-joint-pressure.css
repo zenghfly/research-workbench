@@ -1,0 +1,56 @@
+
+#joint-pressure {
+  scroll-margin-block-start: 3rem;
+  --jp-edge: var(--lg-edge, #d8d8d8);
+  --jp-surface: var(--lg-control, rgba(255,255,255,.75));
+  --jp-ink: var(--wb-box-title, #232323);
+  --jp-subtle: var(--wb-box-muted, #555);
+}
+#joint-pressure .jp-header {display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:1rem}
+#joint-pressure .jp-header h3 {margin:0 0 .45rem}
+#joint-pressure .jp-header p {margin:0;max-inline-size:46rem}
+#joint-pressure .jp-controls {display:flex;flex-wrap:wrap;gap:.65rem}
+#joint-pressure label {display:grid;gap:.3rem}
+#joint-pressure select {min-inline-size:0;max-inline-size:100%;min-block-size:2.45rem;padding:.25rem .55rem}
+#joint-pressure .jp-flow {
+  display:grid;
+  grid-template-columns:minmax(11rem,1.45fr) auto minmax(5.5rem,.48fr) auto minmax(8rem,1fr);
+  gap:clamp(.45rem,1.4vw,1rem);
+  align-items:center;
+  margin-block:1rem;
+}
+#joint-pressure .jp-inputs {display:grid;gap:.55rem}
+#joint-pressure :is(.jp-factor,.jp-gate,.jp-output) {
+  min-inline-size:0;
+  padding:.75rem;
+  border:1px solid var(--jp-edge);
+  border-radius:var(--wb-box-radius,12px);
+  color:var(--jp-ink);
+  background:var(--jp-surface);
+}
+#joint-pressure .jp-factor[hidden] {display:none}
+#joint-pressure :is(.jp-factor span,.jp-gate span,.jp-output-label,#jp-result-detail,.jp-evidence) {
+  color:var(--jp-subtle);
+  font-size:.92em;
+}
+#joint-pressure :is(.jp-gate,.jp-output) {display:grid;justify-items:center;gap:.25rem;text-align:center}
+#joint-pressure :is(.jp-gate strong,#jp-result) {font-size:clamp(1.05rem,2vw,1.35rem)}
+#joint-pressure #jp-formula {font-family:var(--mono,monospace)}
+#joint-pressure .jp-output {transition:var(--wb-motion-control-transition,background-color .18s ease)}
+#joint-pressure .jp-output:is([data-result="1"],[data-result="0"]) {border-color:var(--jp-subtle)}
+#joint-pressure .jp-arrow {color:var(--jp-subtle);text-align:center}
+#joint-pressure .jp-truth {padding:.7rem;border:1px solid var(--jp-edge);border-radius:var(--wb-box-radius,12px)}
+#joint-pressure .jp-truth summary {cursor:pointer}
+#joint-pressure .jp-truth table {inline-size:100%;margin-block-start:.55rem}
+#joint-pressure :is(th,td) {padding:.45rem;text-align:start;overflow-wrap:anywhere}
+#joint-pressure caption {padding-block-end:.35rem;color:var(--jp-subtle);text-align:start}
+#joint-pressure tr[aria-current="true"] {background:var(--lg-control-hot,#ececec)}
+#joint-pressure :is(select,summary):focus-visible {outline:2px solid var(--jp-subtle);outline-offset:2px}
+#joint-pressure .jp-evidence {margin:.75rem 0}
+@media(max-width:720px) {
+  #joint-pressure .jp-flow {grid-template-columns:minmax(0,1fr)}
+  #joint-pressure .jp-arrow {transform:rotate(90deg)}
+}
+@media(prefers-reduced-motion:reduce) {
+  #joint-pressure .jp-output {transition:none}
+}
